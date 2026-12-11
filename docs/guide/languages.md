@@ -30,4 +30,10 @@ npm test
 
 The generator only fills keys that are missing from a language file: existing entries are treated as reviewed translations and kept. English is translated from French, other languages from English, and Traditional Chinese is converted from Simplified Chinese. Keys that no longer exist in `fr.json` are removed. `npm test` checks that every language has every key with the same placeholders.
 
+Machine output is a draft, never a finished translation. The first catalogs were committed straight from the generator, and a full review later had to rewrite more than half of every language: wrong word senses ("motifs" as reasons instead of patterns, "barrette" as a bar instead of a memory module, "clé USB" as a key), nonsense, truncated sentences and lost placeholders. Before committing generated entries, read each one against the French and the English, in context:
+- keep one term per concept across the catalog;
+- keep upper-case `_eyebrow` labels upper case;
+- keep raw field names such as `PartNumber` or `MaxCapacity` as they are in `fr.json`;
+- check that keys joined around a value (for example `history.report_quote_open` and `history.deleted_computer_export_before_deleting`) still form one sentence.
+
 The generator requires `ctranslate2`, `sentencepiece`, `sacremoses`, `subword-nmt` and `opencc-python-reimplemented`. Use an isolated development Python environment, such as a Python 3.12 container, with model caches in `/tmp/computy-models`. Generation calls no translation API and sends no user text or hardware information to third parties.

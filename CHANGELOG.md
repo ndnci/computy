@@ -31,6 +31,13 @@ commits and locally built packages, not from previously published store releases
 
 ### Fixed
 
+- Every translation was reviewed against the original French. The catalogs
+  had been machine-translated and were often wrong or meaningless: "DEINE
+  ANTWORTUNGEN" in German, "Hakkında About About About" in Turkish, the CPU
+  called a "crime prevention unit" in Arabic, Secure Boot a "safety boot" in
+  Chinese, and in several languages sentences that said the opposite of the
+  original. More than half of the entries of each language were rewritten,
+  lost placeholders were restored, and units read GiB and MiB everywhere.
 - About sixty engine messages were shown in French whatever the language:
   errors, preferences, report comparison and the Windows memory diagnostic.
   They are now translated in every language, like the "Removable" disk label

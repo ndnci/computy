@@ -532,7 +532,7 @@
   "engine.service.smart_read_interrupted": "Lecture SMART interrompue ou périphériques indisponibles.",
   "engine.service.smartctl_missing": "smartctl absent : installez smartmontools pour lire les indicateurs des disques.",
   "engine.service.smartctl_output_unreadable": "Sortie smartctl illisible.",
-  "engine.service.stop_active_diagnostic_before_erasing": "Stop the active diagnostic before erasing data.",
+  "engine.service.stop_active_diagnostic_before_erasing": "Arrêtez le diagnostic en cours avant d’effacer les données.",
   "engine.service.stopping": "Arrêt en cours…",
   "engine.smart.disk_reports_anomaly_save_data": "Le disque signale une anomalie : sauvegardez vos données et examinez le rapport.",
   "engine.smart.no_warnings_smart_indicators_available": "Aucune alerte dans les indicateurs SMART disponibles.",
