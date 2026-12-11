@@ -160,7 +160,8 @@ impl AppService {
                 service.update(|job| {
                     job.running = false;
                     job.error = Some(
-                        "The engine interrupted the diagnostic. No passing result was recorded.".into(),
+                        "The engine interrupted the diagnostic. No passing result was recorded."
+                            .into(),
                     );
                 });
             }
