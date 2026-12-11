@@ -810,14 +810,19 @@ pub fn render(app: &mut Computy, _window: &mut Window, cx: &mut Context<Computy>
                 );
             }
             if let Some(target) = targets.iter().find(|t| t.id == selected).cloned() {
-                let destination = format!("{} : ", tx("offline.destination_verified"));
-                let tail = format!(" — {}", target.mount);
+                // The label is set in bold wherever the language places it in the sentence.
+                let sentence = tp(
+                    "offline.destination_verified_on",
+                    &[("target", "\u{0}".into())],
+                );
+                let (before, after) = sentence.split_once('\u{0}').unwrap_or((&sentence, ""));
+                let tail = format!("{after} — {}", target.mount);
                 body.push(
                     notice(
                         NoticeTone::Info,
                         vec![
                             crate::components::rich(
-                                &[(&destination, false), (&target.label, true), (&tail, false)],
+                                &[(before, false), (&target.label, true), (&tail, false)],
                                 notice_bold(NoticeTone::Info),
                             )
                             .into_any_element(),

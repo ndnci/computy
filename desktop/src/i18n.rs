@@ -8,7 +8,7 @@
 // Language names are written in their own language; the tests below use French
 // engine text written by earlier versions.
 // cspell:ignore التحقق Français Español Português Italiano Nederlands Polski Türkçe Tiếng Việt Bahasa Kiswahili Русский Українська עברית اردو العربية فارسی हिन्दी
-// cspell:ignore Aucune dans incohérence testée inconnue sauvegardé disque plein erreur corrigée valeur
+// cspell:ignore Aucune dans incohérence testée inconnue sauvegardé disque plein erreur corrigée valeur Testordner nicht zugänglich
 use std::{
     collections::HashMap,
     sync::{OnceLock, RwLock},
@@ -543,6 +543,21 @@ mod tests {
             tx("Report not saved: disk full"),
             translate_in("fr", "engine.service.report_not_saved").replace("{error}", "disk full")
         );
+        // Reports written by versions up to 0.4 hold French text with values in it.
+        assert_eq!(
+            tx("Dossier de test inaccessible : permission denied"),
+            "Dossier de test inaccessible : permission denied"
+        );
+        set_language("de");
+        assert_eq!(
+            tx("Dossier de test inaccessible : permission denied"),
+            "Testordner nicht zugänglich: permission denied"
+        );
+        assert_eq!(
+            tx("Test folder not accessible: permission denied"),
+            "Testordner nicht zugänglich: permission denied"
+        );
+        set_language("fr");
         // Shared English texts resolve to the key with a real translation.
         assert_eq!(
             tx("Unknown"),

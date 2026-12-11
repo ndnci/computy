@@ -6,7 +6,7 @@ use crate::{
         spinner, status_badge, text_button,
     },
     forms::{option, select, text_input},
-    i18n::{tn, tx},
+    i18n::{tn, tp, tx},
     intl,
     model::Report,
     theme::{self, c, hex},
@@ -624,7 +624,10 @@ pub fn render(app: &mut Computy, window: &mut Window, cx: &mut Context<Computy>)
                         )))
                         .child(div().flex_1())
                         .child(text(
-                            format!("{} : {}", tx("history.results"), tn(count as f64)),
+                            tp(
+                                "history.results_count",
+                                &[("number", (count as f64).into())],
+                            ),
                             10.,
                             400.,
                             hex(0xa5b097),
