@@ -628,6 +628,7 @@ fn storage(app: &Computy) -> Vec<AnyElement> {
             .child(
                 div()
                     .flex_1()
+                    .min_w_0()
                     .flex()
                     .flex_col()
                     .child(spaced(tx(title), 12., 650., c(theme::HEADING), -0.2, 16.))

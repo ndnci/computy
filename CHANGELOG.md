@@ -54,6 +54,8 @@ commits and locally built packages, not from previously published store releases
   destination, and the engine error for an inaccessible test folder. A single
   pass now reads "1 pass", and the memory page says "No module identified by
   the firmware." instead of "None module(s)".
+- The descriptions of the two additional storage checks wrap instead of being
+  cut off at the edge of their card.
 
 ## [0.4.0] - 2026-11-17
 
