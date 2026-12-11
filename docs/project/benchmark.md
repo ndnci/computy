@@ -32,8 +32,8 @@ The 0.3.0 binary is larger because it statically contains the interface,
 fonts, icons and GPU renderer that 0.2.0 loaded from the system's WebKitGTK
 (about 130 MiB of WebKitGTK, JavaScriptCore and GTK libraries on this machine, not counted in its package size).
 
-Raw results: [`benchmarks/0.2.0-tauri.json`](benchmarks/0.2.0-tauri.json) and
-[`benchmarks/0.3.0-gpui.json`](benchmarks/0.3.0-gpui.json).
+Raw results: [`benchmarks/0.2.0-tauri.json`](https://github.com/ndnci/computy/blob/main/docs/project/benchmarks/0.2.0-tauri.json) and
+[`benchmarks/0.3.0-gpui.json`](https://github.com/ndnci/computy/blob/main/docs/project/benchmarks/0.3.0-gpui.json).
 
 ## Why it is lighter
 

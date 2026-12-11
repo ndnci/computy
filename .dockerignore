@@ -12,5 +12,5 @@ dist
 release
 release-assets
 tests/visual
-docs/screenshots
+docs/public/screenshots
 *.log

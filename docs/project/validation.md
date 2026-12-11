@@ -14,7 +14,7 @@ Validated on Linux on October 29, 2026 (0.2.x, WebKit interface). The 0.3.0 nati
 | Build | Linux `.deb`, native CLI and desktop checks in Docker |
 | JavaScript dependencies | `npm audit`: no reported vulnerability advisory at validation time |
 
-Automated UI results are recorded in [`capture-results.json`](screenshots/capture-results.json), [`locales-results.json`](screenshots/locales-results.json), [`native-results.json`](screenshots/native-results.json) and [`history-monitor-results.json`](screenshots/history-monitor-results.json). Style scenarios are recorded in [`tray-style-results.json`](screenshots/tray-style-results.json). Validation scripts generate these records without simulated health measurements.
+Automated UI results are recorded in [`capture-results.json`](https://github.com/ndnci/computy/blob/main/docs/project/results/capture-results.json), [`locales-results.json`](https://github.com/ndnci/computy/blob/main/docs/project/results/locales-results.json), [`native-results.json`](https://github.com/ndnci/computy/blob/main/docs/project/results/native-results.json) and [`history-monitor-results.json`](https://github.com/ndnci/computy/blob/main/docs/project/results/history-monitor-results.json). Style scenarios are recorded in [`tray-style-results.json`](https://github.com/ndnci/computy/blob/main/docs/project/results/tray-style-results.json). Validation scripts generate these records without simulated health measurements.
 
 The 0.1.5 icon regression first crashed the native application with a valid D-Bus-only desktop fixture. After nullable executable handling was added, the same fixture passed and the application stayed open on the Ubuntu host. Separate private sessions verified dock, indicator-menu and in-app quit routes. No host data was erased or application uninstalled. `actionlint` validated both restored workflows; remote platform builds are reported by GitHub Actions.
 
@@ -48,7 +48,7 @@ On November 16, 2026, 176 captures were compared: the median share of differing 
 
 ## Resource benchmark
 
-`npm run benchmark -- --binary <path> --label <name>` starts the binary in a private D-Bus session with a temporary data directory, then measures the whole process tree (PSS, RSS, USS, CPU, threads). Method and results are in [BENCHMARK.md](BENCHMARK.md).
+`npm run benchmark -- --binary <path> --label <name>` starts the binary in a private D-Bus session with a temporary data directory, then measures the whole process tree (PSS, RSS, USS, CPU, threads). Method and results are in the [resource benchmark](./benchmark).
 
 The GRUB generator test uses another isolated image. It replaces probes only in the container's ephemeral filesystem and runs no program against real devices:
 
@@ -67,9 +67,9 @@ To also test the host GRUB library, mount that single file read-only at `/refere
 
 Windows and macOS have adapters and a CI build matrix, but their packages, startup integration and the Windows diagnostic have not been physically executed in this Linux environment. SMBIOS and Windows parsers, including boot result events, are tested with fixtures. GitHub Actions are enabled; remote platform results must be checked on the actual workflow run.
 
-Successful builds and tests do not certify every component's health. Screenshots retain unknown or inaccessible checks. Coverage, firmware, cache and telemetry limitations appear in reports and the [methodology](DIAGNOSTICS.md).
+Successful builds and tests do not certify every component's health. Screenshots retain unknown or inaccessible checks. Coverage, firmware, cache and telemetry limitations appear in reports and the [methodology](../guide/diagnostics).
 
-The guided workflow and preboot component are detailed in [BOOT-DIAGNOSTICS.md](BOOT-DIAGNOSTICS.md). Validation does not schedule real GRUB boots or prepare real USB drives on the host.
+The guided workflow and preboot component are detailed in [Preboot memory test](../guide/preboot). Validation does not schedule real GRUB boots or prepare real USB drives on the host.
 
 
 ## 0.2 maintenance validation

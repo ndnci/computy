@@ -1,0 +1,95 @@
+# Captures the screens of the desktop application, in English, light and dark, from the
+# fictional demo machine (scripts/screenshots/demo-fixture.json). Runs only when the interface,
+# its translations, the demo data or the capture scripts change: on pull requests (previews in
+# the PR description) and after a merge to main (the README and documentation images).
+#
+# This workflow has no write access, so it is safe for pull requests from forks: it uploads the
+# images as an artifact and "Publish screenshots" (screenshots-publish.yml) stores them on the
+# `screenshots` branch. Nothing is ever committed to main.
+name: Screenshots
+
+on:
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - 'native/**'
+      - 'locales/**'
+      - 'vendor/**'
+      - 'Dockerfile'
+      - 'scripts/gpui-docker.sh'
+      - 'scripts/screenshots/**'
+      - 'scripts/visual/capture-gpui.py'
+      - '.github/workflows/screenshots*.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - 'native/**'
+      - 'locales/**'
+      - 'vendor/**'
+      - 'Dockerfile'
+      - 'scripts/gpui-docker.sh'
+      - 'scripts/screenshots/**'
+      - 'scripts/visual/capture-gpui.py'
+      - '.github/workflows/screenshots*.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # After a merge, the pull request's preview already shows this exact tree when the branch
+      # was up to date: reuse it instead of building again.
+      - name: Reuse the pull request's captures
+        id: reuse
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/captures"
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty' || true)
+          [ -n "$pr" ] && git fetch -q --depth 1 origin screenshots || exit 0
+          # Only previews captured from a branch of this repository are reused, never a fork's.
+          tree=$(git show "FETCH_HEAD:pr-$pr/meta.json" 2>/dev/null |
+            python3 -c 'import json, sys; m = json.load(sys.stdin); print(m["tree"] if m.get("trusted") else "")' || true)
+          if [ -n "$tree" ] && [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then
+            git archive FETCH_HEAD "pr-$pr/after" | tar -x -C "$RUNNER_TEMP"
+            mv "$RUNNER_TEMP/pr-$pr/after/"*.png "$RUNNER_TEMP/captures/"
+            echo "Reusing the captures of #$pr."
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache@v4
+        if: steps.reuse.outputs.done != 'true'
+        with:
+          path: desktop/target
+          key: screenshots-${{ hashFiles('desktop/Cargo.lock', 'native/Cargo.lock', 'Dockerfile') }}
+          restore-keys: screenshots-
+      - name: Build the desktop application in the GPUI toolchain container
+        if: steps.reuse.outputs.done != 'true'
+        run: scripts/gpui-docker.sh cargo build --locked --release --manifest-path desktop/Cargo.toml
+      - name: Capture the screens
+        if: steps.reuse.outputs.done != 'true'
+        run: |
+          scripts/gpui-docker.sh python3 scripts/screenshots/capture.py \
+            --binary desktop/target/release/computy --output desktop/target/screenshots
+          mkdir -p "$RUNNER_TEMP/captures"
+          cp desktop/target/screenshots/*.png "$RUNNER_TEMP/captures/"
+      - name: Describe the capture
+        run: |
+          printf '{"tree": "%s"}\n' "$(git rev-parse 'HEAD^{tree}')" > "$RUNNER_TEMP/captures/meta.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/captures
+          retention-days: 7

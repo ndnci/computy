@@ -1,9 +1,12 @@
-# Releases, installation and stores
+# Installation and updates
+
+To install Computy, see [Getting started](./getting-started#download). This page covers how
+releases are built, in-app updates, stores and uninstalling.
 
 ## GitHub downloads
 
 `.github/workflows/checks.yml` builds and tests the project on Linux, Windows,
-Intel macOS and Apple Silicon. Pushes to `main` and pull requests validate builds;
+Intel macOS and Apple Silicon. Pushes to `main` and pull requests that touch code validate builds (documentation-only changes are skipped);
 manual runs also produce downloadable workflow artifacts. The same workflow is reused for releases.
 
 | Target | Installer | CLI asset suffix |
@@ -34,7 +37,7 @@ To publish a release:
 1. Update `package.json`/lockfile and the `native` and `desktop` Rust package
    versions/lockfiles to the same version (`scripts/check-release.mjs` checks them).
 2. Add a dated section to root `CHANGELOG.md`; keep future changes in `Unreleased`.
-3. Run the relevant checks and commit/push the version.
+3. Run the relevant checks and merge the version change through a pull request.
 4. In GitHub **Releases → Draft a new release**, choose the matching tag, for
    example `v0.2.0`, and the intended commit. Copy the corresponding changelog
    section into the release notes, then publish the release.
