@@ -4,7 +4,7 @@ use std::{
     sync::{Arc, RwLock},
     time::Duration,
 };
-use zbus::blocking::{Connection, connection::Builder};
+use zbus::{Connection, block_on, connection::Builder};
 pub type Activation = Arc<dyn Fn(String, String, String, i32, i32) + Send + Sync>;
 type IconPixmaps = Vec<(i32, i32, Vec<u8>)>;
 type ToolTip = (String, IconPixmaps, String, String);
@@ -23,7 +23,7 @@ pub struct ItemData {
 struct Item {
     data: Arc<RwLock<ItemData>>,
     activate: Activation,
-    menu_path: zbus::zvariant::OwnedObjectPath,
+    menu_path: zbus::OwnedObjectPath,
 }
 #[zbus::interface(name = "org.kde.StatusNotifierItem")]
 impl Item {
@@ -122,7 +122,7 @@ impl Item {
         0
     }
     #[zbus(property)]
-    fn menu(&self) -> zbus::zvariant::OwnedObjectPath {
+    fn menu(&self) -> zbus::OwnedObjectPath {
         self.menu_path.clone()
     }
     fn activate(&self, x: i32, y: i32) {
@@ -153,12 +153,15 @@ pub struct LinuxIndicators {
     activate: Activation,
 }
 impl LinuxIndicators {
-    pub fn new(activate: Activation) -> Result<Self, String> {
-        let connection = Builder::session()
-            .map_err(|e| e.to_string())?
+    async fn connect() -> Result<Connection, String> {
+        Builder::session()
             .method_timeout(Duration::from_millis(1200))
             .build()
-            .map_err(|e| e.to_string())?;
+            .await
+            .map_err(|e| e.to_string())
+    }
+    pub fn new(activate: Activation) -> Result<Self, String> {
+        let connection = block_on(Self::connect())?;
         Ok(Self {
             connection,
             items: BTreeMap::new(),
@@ -166,7 +169,12 @@ impl LinuxIndicators {
             activate,
         })
     }
+    /// Runs on the tray thread, which also serves the exported objects while it
+    /// waits here: no lock on item data may be held across an `await`.
     pub fn sync(&mut self, values: Vec<ItemData>) -> Result<usize, String> {
+        block_on(self.update(values))
+    }
+    async fn update(&mut self, values: Vec<ItemData>) -> Result<usize, String> {
         let owner = self
             .connection
             .call_method(
@@ -176,6 +184,7 @@ impl LinuxIndicators {
                 "GetNameOwner",
                 &("org.kde.StatusNotifierWatcher",),
             )
+            .await
             .ok()
             .and_then(|r| r.body().deserialize::<String>().ok())
             .unwrap_or_default();
@@ -191,26 +200,28 @@ impl LinuxIndicators {
                     "RegisteredStatusNotifierItems",
                 ),
             )
+            .await
             .ok()
-            .and_then(|reply| {
-                reply
-                    .body()
-                    .deserialize::<zbus::zvariant::OwnedValue>()
-                    .ok()
-            })
+            .and_then(|reply| reply.body().deserialize::<zbus::OwnedVariant>().ok())
             .and_then(|value| Vec::<String>::try_from(value).ok());
         for (id, registration) in &self.items {
             if !values.iter().any(|v| &v.id == id) {
-                let mut data = registration.data.write().unwrap_or_else(|e| e.into_inner());
-                if data.active {
-                    data.active = false;
-                    drop(data);
+                let deactivated = std::mem::replace(
+                    &mut registration
+                        .data
+                        .write()
+                        .unwrap_or_else(|e| e.into_inner())
+                        .active,
+                    false,
+                );
+                if deactivated {
                     Self::signal(
                         &registration.connection,
                         &registration.path,
                         "NewStatus",
                         &("Passive",),
-                    );
+                    )
+                    .await;
                 }
             }
         }
@@ -226,11 +237,7 @@ impl LinuxIndicators {
                 );
                 self.next += 1;
                 let path = "/StatusNotifierItem".to_owned();
-                let connection = Builder::session()
-                    .map_err(|e| e.to_string())?
-                    .method_timeout(Duration::from_millis(1200))
-                    .build()
-                    .map_err(|e| e.to_string())?;
+                let connection = Self::connect().await?;
                 let data = Arc::new(RwLock::new(value.clone()));
                 connection
                     .object_server()
@@ -242,6 +249,7 @@ impl LinuxIndicators {
                             menu_path: format!("{path}/Menu").try_into().unwrap(),
                         },
                     )
+                    .await
                     .map_err(|e| e.to_string())?;
                 connection
                     .object_server()
@@ -252,9 +260,11 @@ impl LinuxIndicators {
                             activate: self.activate.clone(),
                         },
                     )
+                    .await
                     .map_err(|e| e.to_string())?;
                 connection
                     .request_name(service.as_str())
+                    .await
                     .map_err(|e| e.to_string())?;
                 self.items.insert(
                     id.clone(),
@@ -302,6 +312,7 @@ impl LinuxIndicators {
                         "RegisterStatusNotifierItem",
                         &(registration.service.as_str(),),
                     )
+                    .await
                     .is_ok()
             {
                 registration.registered_owner = owner.clone();
@@ -312,33 +323,40 @@ impl LinuxIndicators {
                     &path,
                     "NewStatus",
                     &(if value.active { "Active" } else { "Passive" },),
-                );
+                )
+                .await;
             }
             if before.pixels != value.pixels {
-                Self::signal(&registration.connection, &path, "NewIcon", &());
+                Self::signal(&registration.connection, &path, "NewIcon", &()).await;
             }
             if before.title != value.title {
-                Self::signal(&registration.connection, &path, "NewTitle", &());
-                Self::signal(&registration.connection, &path, "NewToolTip", &());
+                Self::signal(&registration.connection, &path, "NewTitle", &()).await;
+                Self::signal(&registration.connection, &path, "NewToolTip", &()).await;
             }
             if before.menu.len() != value.menu.len() {
-                let _ = registration.connection.emit_signal(
-                    None::<&str>,
-                    format!("{path}/Menu"),
-                    "com.canonical.dbusmenu",
-                    "LayoutUpdated",
-                    &(value.revision, 0i32),
-                );
+                let _ = registration
+                    .connection
+                    .emit_signal(
+                        None::<&str>,
+                        format!("{path}/Menu"),
+                        "com.canonical.dbusmenu",
+                        "LayoutUpdated",
+                        &(value.revision, 0i32),
+                    )
+                    .await;
             } else if before.menu != value.menu {
                 let changed: Vec<_> = value.menu.iter().map(|r| (r.id, r.properties())).collect();
                 let removed: Vec<(i32, Vec<String>)> = vec![];
-                let _ = registration.connection.emit_signal(
-                    None::<&str>,
-                    format!("{path}/Menu"),
-                    "com.canonical.dbusmenu",
-                    "ItemsPropertiesUpdated",
-                    &(changed, removed),
-                );
+                let _ = registration
+                    .connection
+                    .emit_signal(
+                        None::<&str>,
+                        format!("{path}/Menu"),
+                        "com.canonical.dbusmenu",
+                        "ItemsPropertiesUpdated",
+                        &(changed, removed),
+                    )
+                    .await;
             }
             if before.label != value.label {
                 Self::signal(
@@ -346,7 +364,8 @@ impl LinuxIndicators {
                     &path,
                     "XAyatanaNewLabel",
                     &(value.label.as_str(), "100%"),
-                );
+                )
+                .await;
             }
         }
         Ok(if owner.is_empty() {
@@ -361,14 +380,15 @@ impl LinuxIndicators {
                 .count()
         })
     }
-    fn signal<T: serde::Serialize + zbus::zvariant::DynamicType>(
+    async fn signal<T: serde::Serialize + zbus::DynamicType>(
         connection: &Connection,
         path: &str,
         name: &str,
         body: &T,
     ) {
-        let _ =
-            connection.emit_signal(None::<&str>, path, "org.kde.StatusNotifierItem", name, body);
+        let _ = connection
+            .emit_signal(None::<&str>, path, "org.kde.StatusNotifierItem", name, body)
+            .await;
     }
 }
 #[cfg(test)]
@@ -393,14 +413,14 @@ mod tests {
     fn repeated_disable_enable_keeps_exported_identity_and_real_activation() {
         assert!(std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_some());
         let registrations = Arc::new(std::sync::Mutex::new(vec![]));
-        let watcher = Connection::session().unwrap();
-        watcher
-            .request_name("org.kde.StatusNotifierWatcher")
-            .unwrap();
-        watcher
-            .object_server()
-            .at("/StatusNotifierWatcher", Watcher(registrations.clone()))
-            .unwrap();
+        let watcher = block_on(Connection::session()).unwrap();
+        block_on(watcher.request_name("org.kde.StatusNotifierWatcher")).unwrap();
+        block_on(
+            watcher
+                .object_server()
+                .at("/StatusNotifierWatcher", Watcher(registrations.clone())),
+        )
+        .unwrap();
         let activated = Arc::new(std::sync::atomic::AtomicBool::new(false));
         let flag = activated.clone();
         let mut client = LinuxIndicators::new(Arc::new(move |_, metric, _, _, _| {
@@ -423,7 +443,7 @@ mod tests {
             assert_eq!(client.entries()[0]["path"], before);
         }
         let path = client.entries()[0]["path"].as_str().unwrap().to_owned();
-        let proxy = zbus::blocking::Proxy::new(
+        let proxy = block_on(zbus::Proxy::new(
             &watcher,
             client
                 .items
@@ -436,11 +456,14 @@ mod tests {
                 .as_str(),
             path.as_str(),
             "org.kde.StatusNotifierItem",
-        )
+        ))
         .unwrap();
-        assert_eq!(proxy.get_property::<String>("Status").unwrap(), "Active");
-        assert!(!proxy.get_property::<bool>("ItemIsMenu").unwrap());
-        let _: () = proxy.call("Activate", &(100i32, 24i32)).unwrap();
+        assert_eq!(
+            block_on(proxy.get_property::<String>("Status")).unwrap(),
+            "Active"
+        );
+        assert!(!block_on(proxy.get_property::<bool>("ItemIsMenu")).unwrap());
+        let _: () = block_on(proxy.call("Activate", &(100i32, 24i32))).unwrap();
         assert!(activated.load(std::sync::atomic::Ordering::SeqCst));
         assert!(registrations.lock().unwrap().len() >= 3);
     }
