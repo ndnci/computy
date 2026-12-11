@@ -52,9 +52,7 @@ class NativeBridge {
           ];
     const executable = candidates.find(existsSync);
     if (!executable)
-      throw new Error(
-        'Rust engine not found. Run "npm run build:engine", then restart Computy.',
-      );
+      throw new Error('Rust engine not found. Run "npm run build:engine", then restart Computy.');
     const dataDir =
       this.options.dataDir || process.env.COMPUTY_DATA_DIR || path.join(root, '.computy');
     this.child = spawn(executable, ['--data-dir', dataDir, 'rpc'], {
