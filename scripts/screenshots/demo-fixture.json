@@ -5,57 +5,57 @@
    "arch": "x86_64",
    "captured_at": 1794748957939,
    "cpu": {
-    "frequency_mhz": 4080,
+    "frequency_mhz": 3600,
     "logical_cores": 16,
-    "name": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+    "name": "Demo 8-Core Processor @ 2.40GHz",
     "physical_cores": 8,
     "usage_percent": null,
-    "vendor": "GenuineIntel"
+    "vendor": "DemoCPU"
    },
    "disks": [
     {
-     "available_bytes": 87687655424,
+     "available_bytes": 120259084288,
      "file_system": "ext4",
      "kind": "SSD",
      "mount_point": "/",
-     "name": "/dev/nvme1n1p1",
+     "name": "/dev/nvme0n1p2",
      "removable": false,
-     "total_bytes": 489997189120
+     "total_bytes": 499963174912
     },
     {
-     "available_bytes": 1118298112,
+     "available_bytes": 1066401792,
      "file_system": "vfat",
      "kind": "SSD",
      "mount_point": "/boot/efi",
-     "name": "/dev/nvme1n1p2",
+     "name": "/dev/nvme0n1p1",
      "removable": false,
-     "total_bytes": 1124999168
+     "total_bytes": 1073741824
     }
    ],
    "host_name": "demo-workstation",
-   "kernel": "7.0.0-43-generic",
+   "kernel": "7.0.0-12-generic",
    "machine_id": "5f2c9a1e7b3d4c60",
    "memory": {
-    "available_bytes": 18015956992,
+    "available_bytes": 19327352832,
     "ecc_corrected": null,
     "ecc_uncorrected": null,
     "max_capacity_bytes": null,
     "max_supported_speed_mts": null,
     "modules": [],
     "notes": [
-     "Détails SMBIOS non accessibles : dmidecode requiert généralement des droits administrateur.",
-     "Capacité maximale : déclaration du firmware, à confirmer avec la documentation du fabricant.",
-     "La vitesse nominale d’une barrette ne prouve pas la vitesse maximale prise en charge par la carte mère et le CPU. Les débits DDR sont exprimés en MT/s.",
-     "Le format DIMM / SODIMM indique un module généralement remplaçable ; confirmez l’accès physique dans le manuel du modèle."
+     "SMBIOS details not accessible: dmidecode usually requires administrator rights.",
+     "Maximum capacity: declared by the firmware, to be confirmed with the manufacturer's documentation.",
+     "A module's rated speed does not prove the maximum speed supported by the motherboard and the CPU. DDR transfer rates are given in MT/s.",
+     "The DIMM / SODIMM form factor usually means a replaceable module; confirm physical access in the model's manual."
     ],
     "slots": null,
-    "source": "OS Linux",
-    "test_budget_bytes": 6005318997,
-    "total_bytes": 32875548672
+    "source": "Linux OS",
+    "test_budget_bytes": 6442450944,
+    "total_bytes": 33285996544
    },
    "model": "Demo Laptop 15",
    "notes": [
-    "Les informations décrivent la machine qui exécute le moteur natif. Dans une VM ou un conteneur, le matériel visible peut être virtuel."
+    "This information describes the machine that runs the native engine. In a VM or a container, the visible hardware may be virtual."
    ],
    "os": "Ubuntu",
    "os_version": "26.04",
@@ -63,69 +63,14 @@
    "smart_available": false,
    "temperatures": [
     {
-     "celsius": 46,
-     "critical_celsius": null,
-     "name": "iwlwifi_1 temp1"
-    },
-    {
-     "celsius": 26,
-     "critical_celsius": null,
-     "name": "alienware_wmi GPU"
-    },
-    {
-     "celsius": 56,
-     "critical_celsius": null,
-     "name": "alienware_wmi CPU"
-    },
-    {
-     "celsius": 37.849998474121094,
-     "critical_celsius": null,
-     "name": "nvme Sensor 1 Samsung SSD 980 500GB"
-    },
-    {
-     "celsius": 37.849998474121094,
-     "critical_celsius": 84.8499984741211,
-     "name": "nvme Composite Samsung SSD 980 500GB"
-    },
-    {
-     "celsius": 44.849998474121094,
-     "critical_celsius": null,
-     "name": "nvme Sensor 2 Samsung SSD 980 500GB"
-    },
-    {
-     "celsius": 75,
-     "critical_celsius": 100,
-     "name": "coretemp Core 6"
-    },
-    {
-     "celsius": 69,
-     "critical_celsius": 100,
-     "name": "coretemp Core 5"
-    },
-    {
-     "celsius": 83,
-     "critical_celsius": 100,
-     "name": "coretemp Core 4"
-    },
-    {
-     "celsius": 63,
-     "critical_celsius": 100,
-     "name": "coretemp Core 7"
-    },
-    {
-     "celsius": 64,
-     "critical_celsius": 100,
-     "name": "coretemp Core 0"
-    },
-    {
-     "celsius": 83,
+     "celsius": 62,
      "critical_celsius": 100,
      "name": "coretemp Package id 0"
     },
     {
-     "celsius": 61,
+     "celsius": 58,
      "critical_celsius": 100,
-     "name": "coretemp Core 3"
+     "name": "coretemp Core 0"
     },
     {
      "celsius": 60,
@@ -133,52 +78,57 @@
      "name": "coretemp Core 1"
     },
     {
-     "celsius": 75,
+     "celsius": 57,
      "critical_celsius": 100,
      "name": "coretemp Core 2"
     },
     {
-     "celsius": 55,
-     "critical_celsius": null,
-     "name": "dell_smm temp1"
+     "celsius": 61,
+     "critical_celsius": 100,
+     "name": "coretemp Core 3"
     },
     {
-     "celsius": 52,
-     "critical_celsius": null,
-     "name": "dell_smm temp4"
+     "celsius": 59,
+     "critical_celsius": 100,
+     "name": "coretemp Core 4"
     },
     {
-     "celsius": 26,
-     "critical_celsius": null,
-     "name": "dell_smm temp5"
+     "celsius": 56,
+     "critical_celsius": 100,
+     "name": "coretemp Core 5"
     },
     {
-     "celsius": 55,
-     "critical_celsius": null,
-     "name": "dell_smm temp3"
+     "celsius": 60,
+     "critical_celsius": 100,
+     "name": "coretemp Core 6"
     },
     {
-     "celsius": 52,
-     "critical_celsius": null,
-     "name": "dell_smm temp2"
+     "celsius": 58,
+     "critical_celsius": 100,
+     "name": "coretemp Core 7"
     },
     {
-     "celsius": 53,
-     "critical_celsius": null,
-     "name": "dell_smm temp6"
+     "celsius": 38.85,
+     "critical_celsius": 84.85,
+     "name": "nvme Composite Demo NVMe SSD 500GB"
     },
     {
-     "celsius": 57,
+     "celsius": 38.85,
      "critical_celsius": null,
-     "name": "pch_cometlake temp1"
+     "name": "nvme Sensor 1 Demo NVMe SSD 500GB"
     },
     {
-     "celsius": 41.849998474121094,
-     "critical_celsius": 84.8499984741211,
-     "name": "nvme Composite OM3PDP3-AD NVMe KDI 512GB"
+     "celsius": 45,
+     "critical_celsius": null,
+     "name": "acpitz temp1"
+    },
+    {
+     "celsius": 41,
+     "critical_celsius": null,
+     "name": "iwlwifi_1 temp1"
     }
    ],
-   "uptime_seconds": 18154
+   "uptime_seconds": 7260
   },
   "history": {
    "reports": [
@@ -189,12 +139,12 @@
        "duration_ms": 309,
        "id": "memory-patterns",
        "limitations": [
-        "Test en espace utilisateur : seule l’allocation indiquée est vérifiée, pas toute la RAM physique.",
-        "Les caches CPU restent actifs ; ce contrôle ne remplace pas un test autonome au démarrage.",
-        "Une erreur peut aussi provenir du contrôleur mémoire, du CPU ou de ses réglages.",
-        "Verrouillage physique refusé : certaines pages peuvent passer par le swap."
+        "User-space test: only the requested allocation is checked, not all physical RAM.",
+        "CPU caches stay active; this check does not replace a standalone test at startup.",
+        "An error can also come from the memory controller, the CPU or its settings.",
+        "Physical locking refused: some pages may be swapped out."
        ],
-       "message": "Aucune incohérence dans la zone testée.",
+       "message": "No inconsistency in the tested area.",
        "metrics": {
         "allocated_bytes": 67108864,
         "errors": 0,
@@ -205,7 +155,7 @@
         "patterns_planned": 5,
         "verified_bytes": 671088640
        },
-       "name": "Intégrité mémoire · motifs & inversions",
+       "name": "Memory integrity · patterns & inversions",
        "status": "passed"
       },
       {
@@ -213,11 +163,11 @@
        "duration_ms": 0,
        "id": "memory-ecc",
        "limitations": [
-        "Compteurs EDAC depuis le démarrage du système, pas uniquement pendant ce diagnostic."
+        "EDAC counters since the system started, not only during this diagnostic."
        ],
-       "message": "Compteurs ECC non exposés par ce système.",
+       "message": "ECC counters are not exposed by this system.",
        "metrics": {},
-       "name": "Compteurs d’erreurs ECC",
+       "name": "ECC error counters",
        "status": "unavailable"
       },
       {
@@ -225,9 +175,9 @@
        "duration_ms": 0,
        "id": "smart",
        "limitations": [],
-       "message": "smartctl absent : installez smartmontools pour lire les indicateurs des disques.",
+       "message": "smartctl missing: install smartmontools to read the disk indicators.",
        "metrics": {},
-       "name": "Télémétrie SMART / NVMe",
+       "name": "SMART / NVMe telemetry",
        "status": "unavailable"
       },
       {
@@ -235,10 +185,10 @@
        "duration_ms": 73,
        "id": "disk-roundtrip",
        "limitations": [
-        "Vérifie uniquement un fichier sur le volume des données de Computy, pas tous les secteurs ni tous les disques.",
-        "Les caches de l’OS et du contrôleur peuvent influencer les mesures. Ce contrôle n’est pas un benchmark matériel."
+        "Checks only one file on the volume that holds Computy's data, not every sector or every disk.",
+        "OS and controller caches can influence the measurements. This check is not a hardware benchmark."
        ],
-       "message": "Tous les octets relus correspondent aux motifs écrits.",
+       "message": "Every byte read back matches the written patterns.",
        "metrics": {
         "cache_eviction_advised": true,
         "directory": "/home/demo/Desktop/Dev/Personal/computy/.computy/scratch",
@@ -248,7 +198,7 @@
         "verified_bytes": 16777216,
         "write_ms": 47
        },
-       "name": "Intégrité du fichier temporaire",
+       "name": "Temporary file integrity",
        "status": "passed"
       }
      ],
@@ -260,57 +210,57 @@
       "arch": "x86_64",
       "captured_at": 1793216055144,
       "cpu": {
-       "frequency_mhz": 900,
+       "frequency_mhz": 2400,
        "logical_cores": 16,
-       "name": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+       "name": "Demo 8-Core Processor @ 2.40GHz",
        "physical_cores": 8,
        "usage_percent": 0,
-       "vendor": "GenuineIntel"
+       "vendor": "DemoCPU"
       },
       "disks": [
        {
-        "available_bytes": 42796421120,
+        "available_bytes": 150323855360,
         "file_system": "ext4",
         "kind": "SSD",
         "mount_point": "/",
-        "name": "/dev/nvme1n1p1",
+        "name": "/dev/nvme0n1p2",
         "removable": false,
-        "total_bytes": 489997189120
+        "total_bytes": 499963174912
        },
        {
-        "available_bytes": 1118298112,
+        "available_bytes": 1066401792,
         "file_system": "vfat",
         "kind": "SSD",
         "mount_point": "/boot/efi",
-        "name": "/dev/nvme1n1p2",
+        "name": "/dev/nvme0n1p1",
         "removable": false,
-        "total_bytes": 1124999168
+        "total_bytes": 1073741824
        }
       ],
       "host_name": "demo-workstation",
-      "kernel": "7.0.0-38-generic",
+      "kernel": "7.0.0-10-generic",
       "machine_id": "5f2c9a1e7b3d4c60",
       "memory": {
-       "available_bytes": 3643650048,
+       "available_bytes": 3758096384,
        "ecc_corrected": null,
        "ecc_uncorrected": null,
        "max_capacity_bytes": null,
        "max_supported_speed_mts": null,
        "modules": [],
        "notes": [
-        "Détails SMBIOS non accessibles : dmidecode requiert généralement des droits administrateur.",
-        "Capacité maximale : déclaration du firmware, à confirmer avec la documentation du fabricant.",
-        "La vitesse nominale d’une barrette ne prouve pas la vitesse maximale prise en charge par la carte mère et le CPU. Les débits DDR sont exprimés en MT/s.",
-        "Le format DIMM / SODIMM indique un module généralement remplaçable ; confirmez l’accès physique dans le manuel du modèle."
+        "SMBIOS details not accessible: dmidecode usually requires administrator rights.",
+        "Maximum capacity: declared by the firmware, to be confirmed with the manufacturer's documentation.",
+        "A module's rated speed does not prove the maximum speed supported by the motherboard and the CPU. DDR transfer rates are given in MT/s.",
+        "The DIMM / SODIMM form factor usually means a replaceable module; confirm physical access in the model's manual."
        ],
        "slots": null,
-       "source": "OS Linux",
+       "source": "Linux OS",
        "test_budget_bytes": 0,
-       "total_bytes": 15989313536
+       "total_bytes": 16642998272
       },
       "model": "Demo Laptop 15",
       "notes": [
-       "Les informations décrivent la machine qui exécute le moteur natif. Dans une VM ou un conteneur, le matériel visible peut être virtuel."
+       "This information describes the machine that runs the native engine. In a VM or a container, the visible hardware may be virtual."
       ],
       "os": "Ubuntu",
       "os_version": "26.04",
@@ -318,122 +268,72 @@
       "smart_available": false,
       "temperatures": [
        {
-        "celsius": 39,
-        "critical_celsius": null,
-        "name": "iwlwifi_1_6 temp1"
-       },
-       {
-        "celsius": 26,
-        "critical_celsius": null,
-        "name": "alienware_wmi GPU"
-       },
-       {
-        "celsius": 69,
-        "critical_celsius": null,
-        "name": "alienware_wmi CPU"
-       },
-       {
-        "celsius": 39.849998474121094,
-        "critical_celsius": 84.8499984741211,
-        "name": "nvme Composite OM3PDP3-AD NVMe KDI 512GB"
-       },
-       {
-        "celsius": 59,
-        "critical_celsius": 100,
-        "name": "coretemp Core 6"
-       },
-       {
-        "celsius": 78,
-        "critical_celsius": 100,
-        "name": "coretemp Core 0"
-       },
-       {
-        "celsius": 59,
-        "critical_celsius": 100,
-        "name": "coretemp Core 7"
-       },
-       {
-        "celsius": 62,
-        "critical_celsius": 100,
-        "name": "coretemp Core 1"
-       },
-       {
-        "celsius": 60,
-        "critical_celsius": 100,
-        "name": "coretemp Core 4"
-       },
-       {
-        "celsius": 62,
-        "critical_celsius": 100,
-        "name": "coretemp Core 2"
-       },
-       {
         "celsius": 58,
-        "critical_celsius": 100,
-        "name": "coretemp Core 5"
-       },
-       {
-        "celsius": 78,
         "critical_celsius": 100,
         "name": "coretemp Package id 0"
        },
        {
-        "celsius": 60,
+        "celsius": 54,
+        "critical_celsius": 100,
+        "name": "coretemp Core 0"
+       },
+       {
+        "celsius": 56,
+        "critical_celsius": 100,
+        "name": "coretemp Core 1"
+       },
+       {
+        "celsius": 53,
+        "critical_celsius": 100,
+        "name": "coretemp Core 2"
+       },
+       {
+        "celsius": 57,
         "critical_celsius": 100,
         "name": "coretemp Core 3"
        },
        {
-        "celsius": 56,
-        "critical_celsius": null,
-        "name": "dell_smm temp3"
+        "celsius": 55,
+        "critical_celsius": 100,
+        "name": "coretemp Core 4"
        },
        {
         "celsius": 52,
-        "critical_celsius": null,
-        "name": "dell_smm temp4"
-       },
-       {
-        "celsius": 64,
-        "critical_celsius": null,
-        "name": "dell_smm temp1"
-       },
-       {
-        "celsius": 26,
-        "critical_celsius": null,
-        "name": "dell_smm temp5"
-       },
-       {
-        "celsius": 55,
-        "critical_celsius": null,
-        "name": "dell_smm temp2"
+        "critical_celsius": 100,
+        "name": "coretemp Core 5"
        },
        {
         "celsius": 56,
-        "critical_celsius": null,
-        "name": "dell_smm temp6"
+        "critical_celsius": 100,
+        "name": "coretemp Core 6"
        },
        {
-        "celsius": 56,
-        "critical_celsius": null,
-        "name": "pch_cometlake_2 temp1"
+        "celsius": 54,
+        "critical_celsius": 100,
+        "name": "coretemp Core 7"
        },
        {
-        "celsius": 46.849998474121094,
-        "critical_celsius": null,
-        "name": "nvme Sensor 2 Samsung SSD 980 500GB"
+        "celsius": 34.85,
+        "critical_celsius": 84.85,
+        "name": "nvme Composite Demo NVMe SSD 500GB"
        },
        {
-        "celsius": 37.849998474121094,
+        "celsius": 34.85,
         "critical_celsius": null,
-        "name": "nvme Sensor 1 Samsung SSD 980 500GB"
+        "name": "nvme Sensor 1 Demo NVMe SSD 500GB"
        },
        {
-        "celsius": 37.849998474121094,
-        "critical_celsius": 84.8499984741211,
-        "name": "nvme Composite Samsung SSD 980 500GB"
+        "celsius": 41,
+        "critical_celsius": null,
+        "name": "acpitz temp1"
+       },
+       {
+        "celsius": 37,
+        "critical_celsius": null,
+        "name": "iwlwifi_1 temp1"
        }
       ],
-      "uptime_seconds": 128452
+      "uptime_seconds": 86520
      },
      "label": "Before the RAM upgrade",
      "options": {
@@ -443,7 +343,7 @@
       ],
       "cpu_seconds": 2,
       "disk_mib": 16,
-      "label": "Vérification locale · RAM et disque",
+      "label": "Local check · RAM and disk",
       "memory_mib": 64,
       "passes": 1
      },
@@ -464,12 +364,12 @@
        "duration_ms": 297,
        "id": "memory-patterns",
        "limitations": [
-        "Test en espace utilisateur : seule l’allocation indiquée est vérifiée, pas toute la RAM physique.",
-        "Les caches CPU restent actifs ; ce contrôle ne remplace pas un test autonome au démarrage.",
-        "Une erreur peut aussi provenir du contrôleur mémoire, du CPU ou de ses réglages.",
-        "Verrouillage physique refusé : certaines pages peuvent passer par le swap."
+        "User-space test: only the requested allocation is checked, not all physical RAM.",
+        "CPU caches stay active; this check does not replace a standalone test at startup.",
+        "An error can also come from the memory controller, the CPU or its settings.",
+        "Physical locking refused: some pages may be swapped out."
        ],
-       "message": "Aucune incohérence dans la zone testée.",
+       "message": "No inconsistency in the tested area.",
        "metrics": {
         "allocated_bytes": 67108864,
         "errors": 0,
@@ -480,7 +380,7 @@
         "patterns_planned": 5,
         "verified_bytes": 671088640
        },
-       "name": "Intégrité mémoire · motifs & inversions",
+       "name": "Memory integrity · patterns & inversions",
        "status": "passed"
       },
       {
@@ -488,11 +388,11 @@
        "duration_ms": 0,
        "id": "memory-ecc",
        "limitations": [
-        "Compteurs EDAC depuis le démarrage du système, pas uniquement pendant ce diagnostic."
+        "EDAC counters since the system started, not only during this diagnostic."
        ],
-       "message": "Compteurs ECC non exposés par ce système.",
+       "message": "ECC counters are not exposed by this system.",
        "metrics": {},
-       "name": "Compteurs d’erreurs ECC",
+       "name": "ECC error counters",
        "status": "unavailable"
       },
       {
@@ -500,9 +400,9 @@
        "duration_ms": 0,
        "id": "smart",
        "limitations": [],
-       "message": "smartctl absent : installez smartmontools pour lire les indicateurs des disques.",
+       "message": "smartctl missing: install smartmontools to read the disk indicators.",
        "metrics": {},
-       "name": "Télémétrie SMART / NVMe",
+       "name": "SMART / NVMe telemetry",
        "status": "unavailable"
       },
       {
@@ -510,10 +410,10 @@
        "duration_ms": 78,
        "id": "disk-roundtrip",
        "limitations": [
-        "Vérifie uniquement un fichier sur le volume des données de Computy, pas tous les secteurs ni tous les disques.",
-        "Les caches de l’OS et du contrôleur peuvent influencer les mesures. Ce contrôle n’est pas un benchmark matériel."
+        "Checks only one file on the volume that holds Computy's data, not every sector or every disk.",
+        "OS and controller caches can influence the measurements. This check is not a hardware benchmark."
        ],
-       "message": "Tous les octets relus correspondent aux motifs écrits.",
+       "message": "Every byte read back matches the written patterns.",
        "metrics": {
         "cache_eviction_advised": true,
         "directory": "/home/demo/Desktop/Dev/Personal/computy/.computy/scratch",
@@ -523,7 +423,7 @@
         "verified_bytes": 16777216,
         "write_ms": 53
        },
-       "name": "Intégrité du fichier temporaire",
+       "name": "Temporary file integrity",
        "status": "passed"
       },
       {
@@ -531,18 +431,18 @@
        "duration_ms": 2004,
        "id": "cpu-known-answers",
        "limitations": [
-        "Contrôle de calcul borné : ne couvre pas toutes les instructions, le GPU ou la stabilité thermique prolongée.",
-        "Un résultat correct pendant ce test ne certifie pas l’absence de défaut matériel."
+        "Bounded calculation check: it does not cover every instruction, the GPU or long-term thermal stability.",
+        "A correct result during this test does not prove that the hardware is free of defects."
        ],
-       "message": "Tous les calculs vérifiés correspondent aux valeurs attendues.",
+       "message": "Every verified calculation matches the expected values.",
        "metrics": {
-        "algorithm": "SHA-256 KAT million-a + somme entière 0..9999",
+        "algorithm": "SHA-256 KAT million-a + integer sum 0..9999",
         "errors": 0,
         "hashed_bytes": 1960000000,
         "iterations": 1960,
         "workers": 4
        },
-       "name": "Calculs vérifiés · SHA-256 & entiers",
+       "name": "Verified calculations · SHA-256 & integers",
        "status": "passed"
       }
      ],
@@ -554,57 +454,57 @@
       "arch": "x86_64",
       "captured_at": 1793216051556,
       "cpu": {
-       "frequency_mhz": 4399,
+       "frequency_mhz": 2400,
        "logical_cores": 16,
-       "name": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+       "name": "Demo 8-Core Processor @ 2.40GHz",
        "physical_cores": 8,
        "usage_percent": 0,
-       "vendor": "GenuineIntel"
+       "vendor": "DemoCPU"
       },
       "disks": [
        {
-        "available_bytes": 42796974080,
+        "available_bytes": 150323855360,
         "file_system": "ext4",
         "kind": "SSD",
         "mount_point": "/",
-        "name": "/dev/nvme1n1p1",
+        "name": "/dev/nvme0n1p2",
         "removable": false,
-        "total_bytes": 489997189120
+        "total_bytes": 499963174912
        },
        {
-        "available_bytes": 1118298112,
+        "available_bytes": 1066401792,
         "file_system": "vfat",
         "kind": "SSD",
         "mount_point": "/boot/efi",
-        "name": "/dev/nvme1n1p2",
+        "name": "/dev/nvme0n1p1",
         "removable": false,
-        "total_bytes": 1124999168
+        "total_bytes": 1073741824
        }
       ],
       "host_name": "demo-workstation",
-      "kernel": "7.0.0-38-generic",
+      "kernel": "7.0.0-10-generic",
       "machine_id": "5f2c9a1e7b3d4c60",
       "memory": {
-       "available_bytes": 3577839616,
+       "available_bytes": 3758096384,
        "ecc_corrected": null,
        "ecc_uncorrected": null,
        "max_capacity_bytes": null,
        "max_supported_speed_mts": null,
        "modules": [],
        "notes": [
-        "Détails SMBIOS non accessibles : dmidecode requiert généralement des droits administrateur.",
-        "Capacité maximale : déclaration du firmware, à confirmer avec la documentation du fabricant.",
-        "La vitesse nominale d’une barrette ne prouve pas la vitesse maximale prise en charge par la carte mère et le CPU. Les débits DDR sont exprimés en MT/s.",
-        "Le format DIMM / SODIMM indique un module généralement remplaçable ; confirmez l’accès physique dans le manuel du modèle."
+        "SMBIOS details not accessible: dmidecode usually requires administrator rights.",
+        "Maximum capacity: declared by the firmware, to be confirmed with the manufacturer's documentation.",
+        "A module's rated speed does not prove the maximum speed supported by the motherboard and the CPU. DDR transfer rates are given in MT/s.",
+        "The DIMM / SODIMM form factor usually means a replaceable module; confirm physical access in the model's manual."
        ],
        "slots": null,
-       "source": "OS Linux",
+       "source": "Linux OS",
        "test_budget_bytes": 0,
-       "total_bytes": 15989313536
+       "total_bytes": 16642998272
       },
       "model": "Demo Laptop 15",
       "notes": [
-       "Les informations décrivent la machine qui exécute le moteur natif. Dans une VM ou un conteneur, le matériel visible peut être virtuel."
+       "This information describes the machine that runs the native engine. In a VM or a container, the visible hardware may be virtual."
       ],
       "os": "Ubuntu",
       "os_version": "26.04",
@@ -612,122 +512,72 @@
       "smart_available": false,
       "temperatures": [
        {
-        "celsius": 40,
-        "critical_celsius": null,
-        "name": "iwlwifi_1_6 temp1"
-       },
-       {
-        "celsius": 74,
-        "critical_celsius": null,
-        "name": "alienware_wmi CPU"
-       },
-       {
-        "celsius": 26,
-        "critical_celsius": null,
-        "name": "alienware_wmi GPU"
-       },
-       {
-        "celsius": 39.849998474121094,
-        "critical_celsius": 84.8499984741211,
-        "name": "nvme Composite OM3PDP3-AD NVMe KDI 512GB"
-       },
-       {
-        "celsius": 62,
-        "critical_celsius": 100,
-        "name": "coretemp Core 6"
-       },
-       {
-        "celsius": 63,
-        "critical_celsius": 100,
-        "name": "coretemp Core 2"
-       },
-       {
-        "celsius": 59,
-        "critical_celsius": 100,
-        "name": "coretemp Core 7"
-       },
-       {
-        "celsius": 61,
-        "critical_celsius": 100,
-        "name": "coretemp Core 4"
-       },
-       {
-        "celsius": 59,
-        "critical_celsius": 100,
-        "name": "coretemp Core 5"
-       },
-       {
-        "celsius": 74,
-        "critical_celsius": 100,
-        "name": "coretemp Core 0"
-       },
-       {
-        "celsius": 62,
-        "critical_celsius": 100,
-        "name": "coretemp Core 3"
-       },
-       {
-        "celsius": 65,
-        "critical_celsius": 100,
-        "name": "coretemp Core 1"
-       },
-       {
-        "celsius": 74,
+        "celsius": 58,
         "critical_celsius": 100,
         "name": "coretemp Package id 0"
        },
        {
-        "celsius": 52,
-        "critical_celsius": null,
-        "name": "dell_smm temp4"
+        "celsius": 54,
+        "critical_celsius": 100,
+        "name": "coretemp Core 0"
+       },
+       {
+        "celsius": 56,
+        "critical_celsius": 100,
+        "name": "coretemp Core 1"
+       },
+       {
+        "celsius": 53,
+        "critical_celsius": 100,
+        "name": "coretemp Core 2"
+       },
+       {
+        "celsius": 57,
+        "critical_celsius": 100,
+        "name": "coretemp Core 3"
        },
        {
         "celsius": 55,
-        "critical_celsius": null,
-        "name": "dell_smm temp6"
+        "critical_celsius": 100,
+        "name": "coretemp Core 4"
        },
        {
-        "celsius": 61,
-        "critical_celsius": null,
-        "name": "dell_smm temp1"
+        "celsius": 52,
+        "critical_celsius": 100,
+        "name": "coretemp Core 5"
        },
        {
-        "celsius": 26,
-        "critical_celsius": null,
-        "name": "dell_smm temp5"
+        "celsius": 56,
+        "critical_celsius": 100,
+        "name": "coretemp Core 6"
        },
        {
         "celsius": 54,
-        "critical_celsius": null,
-        "name": "dell_smm temp2"
+        "critical_celsius": 100,
+        "name": "coretemp Core 7"
        },
        {
-        "celsius": 56,
-        "critical_celsius": null,
-        "name": "dell_smm temp3"
+        "celsius": 34.85,
+        "critical_celsius": 84.85,
+        "name": "nvme Composite Demo NVMe SSD 500GB"
        },
        {
-        "celsius": 56,
+        "celsius": 34.85,
         "critical_celsius": null,
-        "name": "pch_cometlake_2 temp1"
+        "name": "nvme Sensor 1 Demo NVMe SSD 500GB"
        },
        {
-        "celsius": 37.849998474121094,
-        "critical_celsius": 84.8499984741211,
-        "name": "nvme Composite Samsung SSD 980 500GB"
+        "celsius": 41,
+        "critical_celsius": null,
+        "name": "acpitz temp1"
        },
        {
-        "celsius": 46.849998474121094,
+        "celsius": 37,
         "critical_celsius": null,
-        "name": "nvme Sensor 2 Samsung SSD 980 500GB"
-       },
-       {
-        "celsius": 37.849998474121094,
-        "critical_celsius": null,
-        "name": "nvme Sensor 1 Samsung SSD 980 500GB"
+        "name": "iwlwifi_1 temp1"
        }
       ],
-      "uptime_seconds": 128449
+      "uptime_seconds": 86520
      },
      "label": "Complete check",
      "options": {
@@ -738,7 +588,7 @@
       ],
       "cpu_seconds": 2,
       "disk_mib": 16,
-      "label": "Vérification locale · complète",
+      "label": "Local check · complete",
       "memory_mib": 64,
       "passes": 1
      },
@@ -825,19 +675,6 @@
     {
      "can_remove_data": false,
      "can_uninstall": true,
-     "id": "deb:bluez",
-     "launch_target": null,
-     "launcher": null,
-     "location": null,
-     "manager": "deb",
-     "name": "bluez",
-     "package": "bluez",
-     "system": true,
-     "version": "5.85-4ubuntu0.4"
-    },
-    {
-     "can_remove_data": false,
-     "can_uninstall": true,
      "id": "deb:gnome-calculator",
      "launch_target": null,
      "launcher": "/usr/share/applications/org.gnome.Calculator.desktop",
@@ -877,6 +714,19 @@
     {
      "can_remove_data": false,
      "can_uninstall": true,
+     "id": "deb:gnome-characters",
+     "launch_target": null,
+     "launcher": "/usr/share/applications/org.gnome.Characters.desktop",
+     "location": "/usr/bin",
+     "manager": "deb",
+     "name": "Characters",
+     "package": "gnome-characters",
+     "system": false,
+     "version": "50.0-1"
+    },
+    {
+     "can_remove_data": false,
+     "can_uninstall": true,
      "id": "deb:gnome-clocks",
      "launch_target": null,
      "launcher": "/usr/share/applications/org.gnome.clocks.desktop",
@@ -899,19 +749,6 @@
      "package": "computy",
      "system": false,
      "version": "0.2.0"
-    },
-    {
-     "can_remove_data": false,
-     "can_uninstall": true,
-     "id": "deb:containerd.io",
-     "launch_target": null,
-     "launcher": null,
-     "location": null,
-     "manager": "deb",
-     "name": "containerd.io",
-     "package": "containerd.io",
-     "system": true,
-     "version": "1.7.27-1"
     },
     {
      "can_remove_data": true,
@@ -981,19 +818,6 @@
     {
      "can_remove_data": false,
      "can_uninstall": true,
-     "id": "deb:docker-ce",
-     "launch_target": null,
-     "launcher": null,
-     "location": null,
-     "manager": "deb",
-     "name": "docker-ce",
-     "package": "docker-ce",
-     "system": true,
-     "version": "5:28.3.3-1~ubuntu.24.04~noble"
-    },
-    {
-     "can_remove_data": false,
-     "can_uninstall": true,
      "id": "deb:papers",
      "launch_target": null,
      "launcher": "/usr/share/applications/org.gnome.Papers.desktop",
@@ -1016,32 +840,6 @@
      "package": "nautilus",
      "system": false,
      "version": "1:50.2.2-0ubuntu0.2"
-    },
-    {
-     "can_remove_data": false,
-     "can_uninstall": true,
-     "id": "deb:filezilla",
-     "launch_target": null,
-     "launcher": "/usr/share/applications/filezilla.desktop",
-     "location": "/usr/bin",
-     "manager": "deb",
-     "name": "FileZilla",
-     "package": "filezilla",
-     "system": false,
-     "version": "3.69.6-1"
-    },
-    {
-     "can_remove_data": false,
-     "can_uninstall": true,
-     "id": "deb:firefox",
-     "launch_target": null,
-     "launcher": null,
-     "location": null,
-     "manager": "deb",
-     "name": "firefox",
-     "package": "firefox",
-     "system": true,
-     "version": "1:1snap1-0ubuntu9.1"
     },
     {
      "can_remove_data": true,
@@ -1083,32 +881,6 @@
      "version": "1:2.53.0-1ubuntu1.1"
     },
     {
-     "can_remove_data": false,
-     "can_uninstall": true,
-     "id": "deb:google-chrome-stable",
-     "launch_target": null,
-     "launcher": "/usr/share/applications/google-chrome.desktop",
-     "location": "/opt/google/chrome",
-     "manager": "deb",
-     "name": "Google Chrome",
-     "package": "google-chrome-stable",
-     "system": false,
-     "version": "157.0.8103.78-1"
-    },
-    {
-     "can_remove_data": true,
-     "can_uninstall": true,
-     "id": "snap:gradia",
-     "launch_target": null,
-     "launcher": null,
-     "location": "/snap/gradia",
-     "manager": "snap",
-     "name": "gradia",
-     "package": "gradia",
-     "system": false,
-     "version": "1.12.0"
-    },
-    {
      "can_remove_data": true,
      "can_uninstall": true,
      "id": "snap:gtk-common-themes",
@@ -1146,32 +918,6 @@
      "package": "loupe",
      "system": false,
      "version": "50.0-0ubuntu2"
-    },
-    {
-     "can_remove_data": true,
-     "can_uninstall": true,
-     "id": "snap:inkscape",
-     "launch_target": null,
-     "launcher": null,
-     "location": "/snap/inkscape",
-     "manager": "snap",
-     "name": "inkscape",
-     "package": "inkscape",
-     "system": false,
-     "version": "1.4.4-dcaf3e7d9e-2026-05-05"
-    },
-    {
-     "can_remove_data": true,
-     "can_uninstall": true,
-     "id": "snap:insomnia",
-     "launch_target": null,
-     "launcher": null,
-     "location": "/snap/insomnia",
-     "manager": "snap",
-     "name": "insomnia",
-     "package": "insomnia",
-     "system": false,
-     "version": "13.4.0"
     },
     {
      "can_remove_data": false,
@@ -1280,6 +1026,19 @@
     {
      "can_remove_data": false,
      "can_uninstall": true,
+     "id": "deb:gnome-system-monitor",
+     "launch_target": null,
+     "launcher": "/usr/share/applications/org.gnome.SystemMonitor.desktop",
+     "location": "/usr/bin",
+     "manager": "deb",
+     "name": "System Monitor",
+     "package": "gnome-system-monitor",
+     "system": false,
+     "version": "50.0-1"
+    },
+    {
+     "can_remove_data": false,
+     "can_uninstall": true,
      "id": "deb:gnome-terminal",
      "launch_target": null,
      "launcher": "/usr/share/applications/org.gnome.Terminal.desktop",
@@ -1328,32 +1087,6 @@
      "package": "",
      "system": false,
      "version": ""
-    },
-    {
-     "can_remove_data": false,
-     "can_uninstall": true,
-     "id": "deb:transmission-gtk",
-     "launch_target": null,
-     "launcher": "/usr/share/applications/transmission-gtk.desktop",
-     "location": "/usr/bin",
-     "manager": "deb",
-     "name": "Transmission",
-     "package": "transmission-gtk",
-     "system": false,
-     "version": "4.1.1+dfsg-1ubuntu1.1"
-    },
-    {
-     "can_remove_data": false,
-     "can_uninstall": true,
-     "id": "deb:code",
-     "launch_target": null,
-     "launcher": "/usr/share/applications/com.microsoft.VSCode.desktop",
-     "location": "/usr/share/code",
-     "manager": "deb",
-     "name": "Visual Studio Code",
-     "package": "code",
-     "system": false,
-     "version": "1.146.0-1794340865"
     }
    ],
    "warnings": []
@@ -1362,40 +1095,22 @@
    "control_available": false,
    "fans": [
     {
-     "driver": "alienware_wmi",
-     "id": "/sys/class/hwmon/hwmon6:1",
+     "driver": "nct6775",
+     "id": "/sys/class/hwmon/hwmon3:1",
      "manual_supported": false,
      "mode": null,
      "name": "CPU Fan",
-     "pwm_percent": null,
-     "rpm": 779
+     "pwm_percent": 45.1,
+     "rpm": 1850
     },
     {
-     "driver": "alienware_wmi",
-     "id": "/sys/class/hwmon/hwmon6:2",
+     "driver": "nct6775",
+     "id": "/sys/class/hwmon/hwmon3:2",
      "manual_supported": false,
      "mode": null,
-     "name": "GPU Fan",
-     "pwm_percent": null,
-     "rpm": 864
-    },
-    {
-     "driver": "dell_smm",
-     "id": "/sys/class/hwmon/hwmon7:1",
-     "manual_supported": false,
-     "mode": null,
-     "name": "dell_smm · 1",
-     "pwm_percent": 50.19607843137255,
-     "rpm": 779
-    },
-    {
-     "driver": "dell_smm",
-     "id": "/sys/class/hwmon/hwmon7:2",
-     "manual_supported": false,
-     "mode": null,
-     "name": "dell_smm · 2",
-     "pwm_percent": 50.19607843137255,
-     "rpm": 864
+     "name": "System Fan",
+     "pwm_percent": 32.9,
+     "rpm": 1240
     }
    ],
    "reason": "vendor_adapter_required"
@@ -1414,251 +1129,31 @@
    "disks": [
     {
      "id": "/",
-     "name": "/dev/nvme1n1p1",
+     "name": "/dev/nvme0n1p2",
      "read_bytes_per_second": 0,
      "used_percent": 82.10445913180017,
      "written_bytes_per_second": 3167.437583546773
     },
     {
      "id": "/boot/efi",
-     "name": "/dev/nvme1n1p2",
+     "name": "/dev/nvme0n1p1",
      "read_bytes_per_second": 0,
      "used_percent": 0.5956498627383874,
      "written_bytes_per_second": 0
     }
    ],
    "gpu_percent": 3,
-   "gpu_source": "GPU · sysfs / NVIDIA",
+   "gpu_source": "GPU · sysfs",
    "memory_percent": 45.605865847555094,
    "processes": [
     {
-     "cpu_percent": 0,
+     "cpu_percent": 6.377799034118652,
      "gpu_memory_bytes": null,
      "io_percent": 0,
-     "memory_bytes": 14110720,
-     "memory_percent": 0.04292162585872842,
-     "name": "gsd-print-notif",
-     "pid": 5930,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "cpuhp/10",
-     "pid": 76,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 4427776,
-     "memory_percent": 0.013468295371055277,
-     "name": "mpris-proxy",
-     "pid": 5270,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "nv_queue",
-     "pid": 893,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/5:0H-kblockd",
-     "pid": 51,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 15122432,
-     "memory_percent": 0.04599902544859952,
-     "name": "systemd",
-     "pid": 5236,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 5832704,
-     "memory_percent": 0.017741769295451168,
-     "name": "dbus-daemon",
-     "pid": 5845,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "irq/201-AudioDSP",
-     "pid": 2771,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/u64:11-flush-259:7",
-     "pid": 156085,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 8871936,
-     "memory_percent": 0.026986427172715752,
-     "name": "gvfsd",
-     "pid": 5773,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 8122368,
-     "memory_percent": 0.024706410472527855,
-     "name": "gcr-ssh-agent",
-     "pid": 5760,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "migration/4",
-     "pid": 42,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/R-edac-poller",
-     "pid": 138,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/R-ext4-rsv-conversion",
-     "pid": 315,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": 2035712,
-     "memory_percent": 0.0061921765026960885,
-     "name": "run-cups-browse",
-     "pid": 1807,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": 3604480,
-     "memory_percent": 0.01096401473314398,
-     "name": "uuidd",
-     "pid": 8482,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0.04868549108505249,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "nvidia-modeset/kthread_q",
-     "pid": 915,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/R-blkcg_punt_bio",
-     "pid": 126,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0.04868549108505249,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "ksoftirqd/0",
-     "pid": 14,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "idle_inject/14",
-     "pid": 101,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 10125312,
-     "memory_percent": 0.030798914114013545,
-     "name": "gsd-color",
-     "pid": 5909,
+     "memory_bytes": 559394816,
+     "memory_percent": 1.7015527910456894,
+     "name": "firefox",
+     "pid": 2400,
      "read_bytes_per_second": 0,
      "written_bytes_per_second": 0
     },
@@ -1668,65 +1163,10 @@
      "io_percent": 0,
      "memory_bytes": 148434944,
      "memory_percent": 0.4515056021754599,
-     "name": "ChatGPT",
-     "pid": 8532,
+     "name": "gnome-shell",
+     "pid": 2537,
      "read_bytes_per_second": 0,
      "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/13:1-events",
-     "pid": 134244,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 7008256,
-     "memory_percent": 0.02131753319137426,
-     "name": "glycin-image-rs",
-     "pid": 138571,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/6:2-events",
-     "pid": 155953,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 29470720,
-     "memory_percent": 0.08964327955110334,
-     "name": "update-notifier",
-     "pid": 5982,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "watchdogd",
-     "pid": 140,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
     },
     {
      "cpu_percent": 0,
@@ -1734,129 +1174,8 @@
      "io_percent": 0,
      "memory_bytes": 99364864,
      "memory_percent": 0.3022454925128861,
-     "name": "code",
-     "pid": 157820,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/R-inet_frag_wq",
-     "pid": 113,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "irq/196-iwlwifi:queue_14",
-     "pid": 748,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "irq/186-iwlwifi:queue_4",
-     "pid": 736,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/0:0H-kblockd",
-     "pid": 10,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 6.377799034118652,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 559394816,
-     "memory_percent": 1.7015527910456894,
-     "name": "code",
-     "pid": 165115,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 7925760,
-     "memory_percent": 0.024108373305265454,
-     "name": "at-spi2-registr",
-     "pid": 5847,
-     "read_bytes_per_second": 0,
-     "written_bytes_per_second": 0
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "hwrng",
-     "pid": 153,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "irq/126-pciehp",
-     "pid": 148,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "migration/13",
-     "pid": 96,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": null,
-     "memory_bytes": null,
-     "memory_percent": null,
-     "name": "kworker/1:0H-kblockd",
-     "pid": 27,
-     "read_bytes_per_second": null,
-     "written_bytes_per_second": null
-    },
-    {
-     "cpu_percent": 0,
-     "gpu_memory_bytes": null,
-     "io_percent": 0,
-     "memory_bytes": 20721664,
-     "memory_percent": 0.06303062560792658,
-     "name": "gnome-keyring-d",
-     "pid": 5269,
+     "name": "Isolated Web Co",
+     "pid": 2674,
      "read_bytes_per_second": 0,
      "written_bytes_per_second": 0
     },
@@ -1866,10 +1185,406 @@
      "io_percent": 0,
      "memory_bytes": 52809728,
      "memory_percent": 0.16063527494821062,
-     "name": "battery-notifie",
-     "pid": 6762,
+     "name": "thunderbird",
+     "pid": 2811,
      "read_bytes_per_second": 0,
      "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 29470720,
+     "memory_percent": 0.08964327955110334,
+     "name": "nautilus",
+     "pid": 2948,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 20721664,
+     "memory_percent": 0.06303062560792658,
+     "name": "Xwayland",
+     "pid": 3085,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 15122432,
+     "memory_percent": 0.04599902544859952,
+     "name": "computy",
+     "pid": 3222,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 14110720,
+     "memory_percent": 0.04292162585872842,
+     "name": "gnome-text-editor",
+     "pid": 3359,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 10125312,
+     "memory_percent": 0.030798914114013545,
+     "name": "pipewire",
+     "pid": 3496,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 8871936,
+     "memory_percent": 0.026986427172715752,
+     "name": "wireplumber",
+     "pid": 3633,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 8122368,
+     "memory_percent": 0.024706410472527855,
+     "name": "systemd",
+     "pid": 3770,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 7925760,
+     "memory_percent": 0.024108373305265454,
+     "name": "evolution-sourc",
+     "pid": 3907,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 7008256,
+     "memory_percent": 0.02131753319137426,
+     "name": "gsd-color",
+     "pid": 4044,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 5832704,
+     "memory_percent": 0.017741769295451168,
+     "name": "gvfsd",
+     "pid": 4181,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": 0,
+     "memory_bytes": 4427776,
+     "memory_percent": 0.013468295371055277,
+     "name": "at-spi2-registr",
+     "pid": 4318,
+     "read_bytes_per_second": 0,
+     "written_bytes_per_second": 0
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": 3604480,
+     "memory_percent": 0.01096401473314398,
+     "name": "gnome-keyring-d",
+     "pid": 4455,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": 2035712,
+     "memory_percent": 0.0061921765026960885,
+     "name": "snapd",
+     "pid": 4592,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "NetworkManager",
+     "pid": 4729,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "systemd-journal",
+     "pid": 4866,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "systemd-logind",
+     "pid": 5003,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "systemd-resolve",
+     "pid": 5140,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "polkitd",
+     "pid": 5277,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "cupsd",
+     "pid": 5414,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "dbus-daemon",
+     "pid": 5551,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "pipewire-pulse",
+     "pid": 5688,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0.04868549108505249,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "gsd-power",
+     "pid": 5825,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "gsd-media-keys",
+     "pid": 5962,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0.04868549108505249,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "tracker-miner-f",
+     "pid": 6099,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "xdg-desktop-por",
+     "pid": 6236,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "goa-daemon",
+     "pid": 6373,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "kworker/0:1-events",
+     "pid": 32,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "kworker/2:2-events",
+     "pid": 33,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "ksoftirqd/0",
+     "pid": 34,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "rcu_preempt",
+     "pid": 35,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "migration/0",
+     "pid": 36,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "kthreadd",
+     "pid": 37,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "irq/128-iwlwifi",
+     "pid": 38,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "kworker/u32:3-flush",
+     "pid": 39,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "idle_inject/0",
+     "pid": 40,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
+    },
+    {
+     "cpu_percent": 0,
+     "gpu_memory_bytes": null,
+     "io_percent": null,
+     "memory_bytes": null,
+     "memory_percent": null,
+     "name": "watchdogd",
+     "pid": 41,
+     "read_bytes_per_second": null,
+     "written_bytes_per_second": null
     }
    ]
   },
@@ -1938,12 +1653,12 @@
      "duration_ms": 309,
      "id": "memory-patterns",
      "limitations": [
-      "Test en espace utilisateur : seule l’allocation indiquée est vérifiée, pas toute la RAM physique.",
-      "Les caches CPU restent actifs ; ce contrôle ne remplace pas un test autonome au démarrage.",
-      "Une erreur peut aussi provenir du contrôleur mémoire, du CPU ou de ses réglages.",
-      "Verrouillage physique refusé : certaines pages peuvent passer par le swap."
+      "User-space test: only the requested allocation is checked, not all physical RAM.",
+      "CPU caches stay active; this check does not replace a standalone test at startup.",
+      "An error can also come from the memory controller, the CPU or its settings.",
+      "Physical locking refused: some pages may be swapped out."
      ],
-     "message": "Aucune incohérence dans la zone testée.",
+     "message": "No inconsistency in the tested area.",
      "metrics": {
       "allocated_bytes": 67108864,
       "errors": 0,
@@ -1954,7 +1669,7 @@
       "patterns_planned": 5,
       "verified_bytes": 671088640
      },
-     "name": "Intégrité mémoire · motifs & inversions",
+     "name": "Memory integrity · patterns & inversions",
      "status": "passed"
     },
     {
@@ -1962,11 +1677,11 @@
      "duration_ms": 0,
      "id": "memory-ecc",
      "limitations": [
-      "Compteurs EDAC depuis le démarrage du système, pas uniquement pendant ce diagnostic."
+      "EDAC counters since the system started, not only during this diagnostic."
      ],
-     "message": "Compteurs ECC non exposés par ce système.",
+     "message": "ECC counters are not exposed by this system.",
      "metrics": {},
-     "name": "Compteurs d’erreurs ECC",
+     "name": "ECC error counters",
      "status": "unavailable"
     },
     {
@@ -1974,9 +1689,9 @@
      "duration_ms": 0,
      "id": "smart",
      "limitations": [],
-     "message": "smartctl absent : installez smartmontools pour lire les indicateurs des disques.",
+     "message": "smartctl missing: install smartmontools to read the disk indicators.",
      "metrics": {},
-     "name": "Télémétrie SMART / NVMe",
+     "name": "SMART / NVMe telemetry",
      "status": "unavailable"
     },
     {
@@ -1984,10 +1699,10 @@
      "duration_ms": 73,
      "id": "disk-roundtrip",
      "limitations": [
-      "Vérifie uniquement un fichier sur le volume des données de Computy, pas tous les secteurs ni tous les disques.",
-      "Les caches de l’OS et du contrôleur peuvent influencer les mesures. Ce contrôle n’est pas un benchmark matériel."
+      "Checks only one file on the volume that holds Computy's data, not every sector or every disk.",
+      "OS and controller caches can influence the measurements. This check is not a hardware benchmark."
      ],
-     "message": "Tous les octets relus correspondent aux motifs écrits.",
+     "message": "Every byte read back matches the written patterns.",
      "metrics": {
       "cache_eviction_advised": true,
       "directory": "/home/demo/Desktop/Dev/Personal/computy/.computy/scratch",
@@ -1997,7 +1712,7 @@
       "verified_bytes": 16777216,
       "write_ms": 47
      },
-     "name": "Intégrité du fichier temporaire",
+     "name": "Temporary file integrity",
      "status": "passed"
     }
    ],
@@ -2009,57 +1724,57 @@
     "arch": "x86_64",
     "captured_at": 1793216055144,
     "cpu": {
-     "frequency_mhz": 900,
+     "frequency_mhz": 2400,
      "logical_cores": 16,
-     "name": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+     "name": "Demo 8-Core Processor @ 2.40GHz",
      "physical_cores": 8,
      "usage_percent": 0,
-     "vendor": "GenuineIntel"
+     "vendor": "DemoCPU"
     },
     "disks": [
      {
-      "available_bytes": 42796421120,
+      "available_bytes": 150323855360,
       "file_system": "ext4",
       "kind": "SSD",
       "mount_point": "/",
-      "name": "/dev/nvme1n1p1",
+      "name": "/dev/nvme0n1p2",
       "removable": false,
-      "total_bytes": 489997189120
+      "total_bytes": 499963174912
      },
      {
-      "available_bytes": 1118298112,
+      "available_bytes": 1066401792,
       "file_system": "vfat",
       "kind": "SSD",
       "mount_point": "/boot/efi",
-      "name": "/dev/nvme1n1p2",
+      "name": "/dev/nvme0n1p1",
       "removable": false,
-      "total_bytes": 1124999168
+      "total_bytes": 1073741824
      }
     ],
     "host_name": "demo-workstation",
-    "kernel": "7.0.0-38-generic",
+    "kernel": "7.0.0-10-generic",
     "machine_id": "5f2c9a1e7b3d4c60",
     "memory": {
-     "available_bytes": 3643650048,
+     "available_bytes": 3758096384,
      "ecc_corrected": null,
      "ecc_uncorrected": null,
      "max_capacity_bytes": null,
      "max_supported_speed_mts": null,
      "modules": [],
      "notes": [
-      "Détails SMBIOS non accessibles : dmidecode requiert généralement des droits administrateur.",
-      "Capacité maximale : déclaration du firmware, à confirmer avec la documentation du fabricant.",
-      "La vitesse nominale d’une barrette ne prouve pas la vitesse maximale prise en charge par la carte mère et le CPU. Les débits DDR sont exprimés en MT/s.",
-      "Le format DIMM / SODIMM indique un module généralement remplaçable ; confirmez l’accès physique dans le manuel du modèle."
+      "SMBIOS details not accessible: dmidecode usually requires administrator rights.",
+      "Maximum capacity: declared by the firmware, to be confirmed with the manufacturer's documentation.",
+      "A module's rated speed does not prove the maximum speed supported by the motherboard and the CPU. DDR transfer rates are given in MT/s.",
+      "The DIMM / SODIMM form factor usually means a replaceable module; confirm physical access in the model's manual."
      ],
      "slots": null,
-     "source": "OS Linux",
+     "source": "Linux OS",
      "test_budget_bytes": 0,
-     "total_bytes": 15989313536
+     "total_bytes": 16642998272
     },
     "model": "Demo Laptop 15",
     "notes": [
-     "Les informations décrivent la machine qui exécute le moteur natif. Dans une VM ou un conteneur, le matériel visible peut être virtuel."
+     "This information describes the machine that runs the native engine. In a VM or a container, the visible hardware may be virtual."
     ],
     "os": "Ubuntu",
     "os_version": "26.04",
@@ -2067,122 +1782,72 @@
     "smart_available": false,
     "temperatures": [
      {
-      "celsius": 39,
-      "critical_celsius": null,
-      "name": "iwlwifi_1_6 temp1"
-     },
-     {
-      "celsius": 26,
-      "critical_celsius": null,
-      "name": "alienware_wmi GPU"
-     },
-     {
-      "celsius": 69,
-      "critical_celsius": null,
-      "name": "alienware_wmi CPU"
-     },
-     {
-      "celsius": 39.849998474121094,
-      "critical_celsius": 84.8499984741211,
-      "name": "nvme Composite OM3PDP3-AD NVMe KDI 512GB"
-     },
-     {
-      "celsius": 59,
-      "critical_celsius": 100,
-      "name": "coretemp Core 6"
-     },
-     {
-      "celsius": 78,
-      "critical_celsius": 100,
-      "name": "coretemp Core 0"
-     },
-     {
-      "celsius": 59,
-      "critical_celsius": 100,
-      "name": "coretemp Core 7"
-     },
-     {
-      "celsius": 62,
-      "critical_celsius": 100,
-      "name": "coretemp Core 1"
-     },
-     {
-      "celsius": 60,
-      "critical_celsius": 100,
-      "name": "coretemp Core 4"
-     },
-     {
-      "celsius": 62,
-      "critical_celsius": 100,
-      "name": "coretemp Core 2"
-     },
-     {
       "celsius": 58,
-      "critical_celsius": 100,
-      "name": "coretemp Core 5"
-     },
-     {
-      "celsius": 78,
       "critical_celsius": 100,
       "name": "coretemp Package id 0"
      },
      {
-      "celsius": 60,
+      "celsius": 54,
+      "critical_celsius": 100,
+      "name": "coretemp Core 0"
+     },
+     {
+      "celsius": 56,
+      "critical_celsius": 100,
+      "name": "coretemp Core 1"
+     },
+     {
+      "celsius": 53,
+      "critical_celsius": 100,
+      "name": "coretemp Core 2"
+     },
+     {
+      "celsius": 57,
       "critical_celsius": 100,
       "name": "coretemp Core 3"
      },
      {
-      "celsius": 56,
-      "critical_celsius": null,
-      "name": "dell_smm temp3"
+      "celsius": 55,
+      "critical_celsius": 100,
+      "name": "coretemp Core 4"
      },
      {
       "celsius": 52,
-      "critical_celsius": null,
-      "name": "dell_smm temp4"
-     },
-     {
-      "celsius": 64,
-      "critical_celsius": null,
-      "name": "dell_smm temp1"
-     },
-     {
-      "celsius": 26,
-      "critical_celsius": null,
-      "name": "dell_smm temp5"
-     },
-     {
-      "celsius": 55,
-      "critical_celsius": null,
-      "name": "dell_smm temp2"
+      "critical_celsius": 100,
+      "name": "coretemp Core 5"
      },
      {
       "celsius": 56,
-      "critical_celsius": null,
-      "name": "dell_smm temp6"
+      "critical_celsius": 100,
+      "name": "coretemp Core 6"
      },
      {
-      "celsius": 56,
-      "critical_celsius": null,
-      "name": "pch_cometlake_2 temp1"
+      "celsius": 54,
+      "critical_celsius": 100,
+      "name": "coretemp Core 7"
      },
      {
-      "celsius": 46.849998474121094,
-      "critical_celsius": null,
-      "name": "nvme Sensor 2 Samsung SSD 980 500GB"
+      "celsius": 34.85,
+      "critical_celsius": 84.85,
+      "name": "nvme Composite Demo NVMe SSD 500GB"
      },
      {
-      "celsius": 37.849998474121094,
+      "celsius": 34.85,
       "critical_celsius": null,
-      "name": "nvme Sensor 1 Samsung SSD 980 500GB"
+      "name": "nvme Sensor 1 Demo NVMe SSD 500GB"
      },
      {
-      "celsius": 37.849998474121094,
-      "critical_celsius": 84.8499984741211,
-      "name": "nvme Composite Samsung SSD 980 500GB"
+      "celsius": 41,
+      "critical_celsius": null,
+      "name": "acpitz temp1"
+     },
+     {
+      "celsius": 37,
+      "critical_celsius": null,
+      "name": "iwlwifi_1 temp1"
      }
     ],
-    "uptime_seconds": 128452
+    "uptime_seconds": 86520
    },
    "label": "Before the RAM upgrade",
    "options": {
@@ -2192,7 +1857,7 @@
     ],
     "cpu_seconds": 2,
     "disk_mib": 16,
-    "label": "Vérification locale · RAM et disque",
+    "label": "Local check · RAM and disk",
     "memory_mib": 64,
     "passes": 1
    },
@@ -2213,12 +1878,12 @@
      "duration_ms": 297,
      "id": "memory-patterns",
      "limitations": [
-      "Test en espace utilisateur : seule l’allocation indiquée est vérifiée, pas toute la RAM physique.",
-      "Les caches CPU restent actifs ; ce contrôle ne remplace pas un test autonome au démarrage.",
-      "Une erreur peut aussi provenir du contrôleur mémoire, du CPU ou de ses réglages.",
-      "Verrouillage physique refusé : certaines pages peuvent passer par le swap."
+      "User-space test: only the requested allocation is checked, not all physical RAM.",
+      "CPU caches stay active; this check does not replace a standalone test at startup.",
+      "An error can also come from the memory controller, the CPU or its settings.",
+      "Physical locking refused: some pages may be swapped out."
      ],
-     "message": "Aucune incohérence dans la zone testée.",
+     "message": "No inconsistency in the tested area.",
      "metrics": {
       "allocated_bytes": 67108864,
       "errors": 0,
@@ -2229,7 +1894,7 @@
       "patterns_planned": 5,
       "verified_bytes": 671088640
      },
-     "name": "Intégrité mémoire · motifs & inversions",
+     "name": "Memory integrity · patterns & inversions",
      "status": "passed"
     },
     {
@@ -2237,11 +1902,11 @@
      "duration_ms": 0,
      "id": "memory-ecc",
      "limitations": [
-      "Compteurs EDAC depuis le démarrage du système, pas uniquement pendant ce diagnostic."
+      "EDAC counters since the system started, not only during this diagnostic."
      ],
-     "message": "Compteurs ECC non exposés par ce système.",
+     "message": "ECC counters are not exposed by this system.",
      "metrics": {},
-     "name": "Compteurs d’erreurs ECC",
+     "name": "ECC error counters",
      "status": "unavailable"
     },
     {
@@ -2249,9 +1914,9 @@
      "duration_ms": 0,
      "id": "smart",
      "limitations": [],
-     "message": "smartctl absent : installez smartmontools pour lire les indicateurs des disques.",
+     "message": "smartctl missing: install smartmontools to read the disk indicators.",
      "metrics": {},
-     "name": "Télémétrie SMART / NVMe",
+     "name": "SMART / NVMe telemetry",
      "status": "unavailable"
     },
     {
@@ -2259,10 +1924,10 @@
      "duration_ms": 78,
      "id": "disk-roundtrip",
      "limitations": [
-      "Vérifie uniquement un fichier sur le volume des données de Computy, pas tous les secteurs ni tous les disques.",
-      "Les caches de l’OS et du contrôleur peuvent influencer les mesures. Ce contrôle n’est pas un benchmark matériel."
+      "Checks only one file on the volume that holds Computy's data, not every sector or every disk.",
+      "OS and controller caches can influence the measurements. This check is not a hardware benchmark."
      ],
-     "message": "Tous les octets relus correspondent aux motifs écrits.",
+     "message": "Every byte read back matches the written patterns.",
      "metrics": {
       "cache_eviction_advised": true,
       "directory": "/home/demo/Desktop/Dev/Personal/computy/.computy/scratch",
@@ -2272,7 +1937,7 @@
       "verified_bytes": 16777216,
       "write_ms": 53
      },
-     "name": "Intégrité du fichier temporaire",
+     "name": "Temporary file integrity",
      "status": "passed"
     },
     {
@@ -2280,18 +1945,18 @@
      "duration_ms": 2004,
      "id": "cpu-known-answers",
      "limitations": [
-      "Contrôle de calcul borné : ne couvre pas toutes les instructions, le GPU ou la stabilité thermique prolongée.",
-      "Un résultat correct pendant ce test ne certifie pas l’absence de défaut matériel."
+      "Bounded calculation check: it does not cover every instruction, the GPU or long-term thermal stability.",
+      "A correct result during this test does not prove that the hardware is free of defects."
      ],
-     "message": "Tous les calculs vérifiés correspondent aux valeurs attendues.",
+     "message": "Every verified calculation matches the expected values.",
      "metrics": {
-      "algorithm": "SHA-256 KAT million-a + somme entière 0..9999",
+      "algorithm": "SHA-256 KAT million-a + integer sum 0..9999",
       "errors": 0,
       "hashed_bytes": 1960000000,
       "iterations": 1960,
       "workers": 4
      },
-     "name": "Calculs vérifiés · SHA-256 & entiers",
+     "name": "Verified calculations · SHA-256 & integers",
      "status": "passed"
     }
    ],
@@ -2303,57 +1968,57 @@
     "arch": "x86_64",
     "captured_at": 1793216051556,
     "cpu": {
-     "frequency_mhz": 4399,
+     "frequency_mhz": 2400,
      "logical_cores": 16,
-     "name": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+     "name": "Demo 8-Core Processor @ 2.40GHz",
      "physical_cores": 8,
      "usage_percent": 0,
-     "vendor": "GenuineIntel"
+     "vendor": "DemoCPU"
     },
     "disks": [
      {
-      "available_bytes": 42796974080,
+      "available_bytes": 150323855360,
       "file_system": "ext4",
       "kind": "SSD",
       "mount_point": "/",
-      "name": "/dev/nvme1n1p1",
+      "name": "/dev/nvme0n1p2",
       "removable": false,
-      "total_bytes": 489997189120
+      "total_bytes": 499963174912
      },
      {
-      "available_bytes": 1118298112,
+      "available_bytes": 1066401792,
       "file_system": "vfat",
       "kind": "SSD",
       "mount_point": "/boot/efi",
-      "name": "/dev/nvme1n1p2",
+      "name": "/dev/nvme0n1p1",
       "removable": false,
-      "total_bytes": 1124999168
+      "total_bytes": 1073741824
      }
     ],
     "host_name": "demo-workstation",
-    "kernel": "7.0.0-38-generic",
+    "kernel": "7.0.0-10-generic",
     "machine_id": "5f2c9a1e7b3d4c60",
     "memory": {
-     "available_bytes": 3577839616,
+     "available_bytes": 3758096384,
      "ecc_corrected": null,
      "ecc_uncorrected": null,
      "max_capacity_bytes": null,
      "max_supported_speed_mts": null,
      "modules": [],
      "notes": [
-      "Détails SMBIOS non accessibles : dmidecode requiert généralement des droits administrateur.",
-      "Capacité maximale : déclaration du firmware, à confirmer avec la documentation du fabricant.",
-      "La vitesse nominale d’une barrette ne prouve pas la vitesse maximale prise en charge par la carte mère et le CPU. Les débits DDR sont exprimés en MT/s.",
-      "Le format DIMM / SODIMM indique un module généralement remplaçable ; confirmez l’accès physique dans le manuel du modèle."
+      "SMBIOS details not accessible: dmidecode usually requires administrator rights.",
+      "Maximum capacity: declared by the firmware, to be confirmed with the manufacturer's documentation.",
+      "A module's rated speed does not prove the maximum speed supported by the motherboard and the CPU. DDR transfer rates are given in MT/s.",
+      "The DIMM / SODIMM form factor usually means a replaceable module; confirm physical access in the model's manual."
      ],
      "slots": null,
-     "source": "OS Linux",
+     "source": "Linux OS",
      "test_budget_bytes": 0,
-     "total_bytes": 15989313536
+     "total_bytes": 16642998272
     },
     "model": "Demo Laptop 15",
     "notes": [
-     "Les informations décrivent la machine qui exécute le moteur natif. Dans une VM ou un conteneur, le matériel visible peut être virtuel."
+     "This information describes the machine that runs the native engine. In a VM or a container, the visible hardware may be virtual."
     ],
     "os": "Ubuntu",
     "os_version": "26.04",
@@ -2361,122 +2026,72 @@
     "smart_available": false,
     "temperatures": [
      {
-      "celsius": 40,
-      "critical_celsius": null,
-      "name": "iwlwifi_1_6 temp1"
-     },
-     {
-      "celsius": 74,
-      "critical_celsius": null,
-      "name": "alienware_wmi CPU"
-     },
-     {
-      "celsius": 26,
-      "critical_celsius": null,
-      "name": "alienware_wmi GPU"
-     },
-     {
-      "celsius": 39.849998474121094,
-      "critical_celsius": 84.8499984741211,
-      "name": "nvme Composite OM3PDP3-AD NVMe KDI 512GB"
-     },
-     {
-      "celsius": 62,
-      "critical_celsius": 100,
-      "name": "coretemp Core 6"
-     },
-     {
-      "celsius": 63,
-      "critical_celsius": 100,
-      "name": "coretemp Core 2"
-     },
-     {
-      "celsius": 59,
-      "critical_celsius": 100,
-      "name": "coretemp Core 7"
-     },
-     {
-      "celsius": 61,
-      "critical_celsius": 100,
-      "name": "coretemp Core 4"
-     },
-     {
-      "celsius": 59,
-      "critical_celsius": 100,
-      "name": "coretemp Core 5"
-     },
-     {
-      "celsius": 74,
-      "critical_celsius": 100,
-      "name": "coretemp Core 0"
-     },
-     {
-      "celsius": 62,
-      "critical_celsius": 100,
-      "name": "coretemp Core 3"
-     },
-     {
-      "celsius": 65,
-      "critical_celsius": 100,
-      "name": "coretemp Core 1"
-     },
-     {
-      "celsius": 74,
+      "celsius": 58,
       "critical_celsius": 100,
       "name": "coretemp Package id 0"
      },
      {
-      "celsius": 52,
-      "critical_celsius": null,
-      "name": "dell_smm temp4"
+      "celsius": 54,
+      "critical_celsius": 100,
+      "name": "coretemp Core 0"
+     },
+     {
+      "celsius": 56,
+      "critical_celsius": 100,
+      "name": "coretemp Core 1"
+     },
+     {
+      "celsius": 53,
+      "critical_celsius": 100,
+      "name": "coretemp Core 2"
+     },
+     {
+      "celsius": 57,
+      "critical_celsius": 100,
+      "name": "coretemp Core 3"
      },
      {
       "celsius": 55,
-      "critical_celsius": null,
-      "name": "dell_smm temp6"
+      "critical_celsius": 100,
+      "name": "coretemp Core 4"
      },
      {
-      "celsius": 61,
-      "critical_celsius": null,
-      "name": "dell_smm temp1"
+      "celsius": 52,
+      "critical_celsius": 100,
+      "name": "coretemp Core 5"
      },
      {
-      "celsius": 26,
-      "critical_celsius": null,
-      "name": "dell_smm temp5"
+      "celsius": 56,
+      "critical_celsius": 100,
+      "name": "coretemp Core 6"
      },
      {
       "celsius": 54,
-      "critical_celsius": null,
-      "name": "dell_smm temp2"
+      "critical_celsius": 100,
+      "name": "coretemp Core 7"
      },
      {
-      "celsius": 56,
-      "critical_celsius": null,
-      "name": "dell_smm temp3"
+      "celsius": 34.85,
+      "critical_celsius": 84.85,
+      "name": "nvme Composite Demo NVMe SSD 500GB"
      },
      {
-      "celsius": 56,
+      "celsius": 34.85,
       "critical_celsius": null,
-      "name": "pch_cometlake_2 temp1"
+      "name": "nvme Sensor 1 Demo NVMe SSD 500GB"
      },
      {
-      "celsius": 37.849998474121094,
-      "critical_celsius": 84.8499984741211,
-      "name": "nvme Composite Samsung SSD 980 500GB"
+      "celsius": 41,
+      "critical_celsius": null,
+      "name": "acpitz temp1"
      },
      {
-      "celsius": 46.849998474121094,
+      "celsius": 37,
       "critical_celsius": null,
-      "name": "nvme Sensor 2 Samsung SSD 980 500GB"
-     },
-     {
-      "celsius": 37.849998474121094,
-      "critical_celsius": null,
-      "name": "nvme Sensor 1 Samsung SSD 980 500GB"
+      "name": "iwlwifi_1 temp1"
      }
     ],
-    "uptime_seconds": 128449
+    "uptime_seconds": 86520
    },
    "label": "Complete check",
    "options": {
@@ -2487,7 +2102,7 @@
     ],
     "cpu_seconds": 2,
     "disk_mib": 16,
-    "label": "Vérification locale · complète",
+    "label": "Local check · complete",
     "memory_mib": 64,
     "passes": 1
    },
