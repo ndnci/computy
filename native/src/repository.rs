@@ -35,13 +35,13 @@ impl FileRepository {
     }
     fn path(&self, id: &str) -> Result<PathBuf, String> {
         if id.is_empty() || id.len() > 100 || !id.bytes().all(|b| b.is_ascii_digit() || b == b'-') {
-            return Err("Identifiant de rapport invalide.".into());
+            return Err("Invalid report identifier.".into());
         }
         Ok(self.root.join(format!("{id}.json")))
     }
     pub fn rename(&self, id: &str, label: &str) -> Result<(), String> {
         if label.trim().is_empty() || label.chars().count() > 100 {
-            return Err("Nom attendu : 1 à 100 caractères.".into());
+            return Err("Expected name: 1 to 100 characters.".into());
         }
         let mut report: Report =
             serde_json::from_value(self.get(id)?).map_err(|e| e.to_string())?;
@@ -60,18 +60,18 @@ impl ReportRepository for FileRepository {
             || metadata.file_type().is_symlink()
             || metadata.len() > 8 * 1024 * 1024
         {
-            return Err("Rapport invalide ou trop volumineux.".into());
+            return Err("Report invalid or too large.".into());
         }
         let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
         let envelope: Envelope =
-            serde_json::from_slice(&bytes).map_err(|_| "Rapport illisible.")?;
+            serde_json::from_slice(&bytes).map_err(|_| "Unreadable report.")?;
         if format!("{:x}", Sha256::digest(envelope.payload.as_bytes())) != envelope.sha256 {
-            return Err("Empreinte du rapport invalide : fichier altéré.".into());
+            return Err("Invalid report fingerprint: the file was altered.".into());
         }
         let report: Report =
-            serde_json::from_str(&envelope.payload).map_err(|_| "Schéma de rapport invalide.")?;
+            serde_json::from_str(&envelope.payload).map_err(|_| "Invalid report schema.")?;
         if report.id != id || report.schema_version != 1 {
-            return Err("Version ou identité du rapport invalide.".into());
+            return Err("Invalid report version or identity.".into());
         }
         serde_json::to_value(report).map_err(|e| e.to_string())
     }
@@ -87,7 +87,7 @@ impl ReportRepository for FileRepository {
         };
         let bytes = serde_json::to_vec(&envelope).map_err(|e| e.to_string())?;
         if bytes.len() > 8 * 1024 * 1024 {
-            return Err("Rapport invalide ou trop volumineux.".into());
+            return Err("Report invalid or too large.".into());
         }
         let temporary = self.root.join(format!("{}.tmp", crate::domain::new_id()));
         let mut file = std::fs::OpenOptions::new()
@@ -146,7 +146,7 @@ impl ReportRepository for FileRepository {
                 match path
                     .file_stem()
                     .and_then(|s| s.to_str())
-                    .ok_or_else(|| "Nom invalide".to_owned())
+                    .ok_or_else(|| "Invalid name".to_owned())
                     .and_then(|id| self.get(id))
                     .and_then(|value| serde_json::from_value(value).map_err(|e| e.to_string()))
                 {

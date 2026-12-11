@@ -169,7 +169,7 @@ pub fn startup_status() -> bool {
 
 pub fn set_startup(service: &AppService, enabled: bool) -> Result<(), String> {
     if cfg!(debug_assertions) {
-        return Err("Activez le démarrage automatique depuis une version installée de Computy, pas depuis le mode développement.".into());
+        return Err("Turn on automatic startup from an installed version of Computy, not from development mode.".into());
     }
     let launcher = autolaunch()?;
     if enabled {
@@ -187,7 +187,7 @@ pub fn open_offline_tool(service: &Arc<AppService>) -> Result<(), String> {
         computy_engine::offline::prepare(service)?;
         Command::new("mdsched.exe")
             .spawn()
-            .map_err(|e| format!("Impossible d’ouvrir le diagnostic mémoire Windows : {e}"))?;
+            .map_err(|e| format!("Could not open the Windows Memory Diagnostic: {e}"))?;
         Ok(())
     }
     #[cfg(target_os = "linux")]
@@ -197,7 +197,7 @@ pub fn open_offline_tool(service: &Arc<AppService>) -> Result<(), String> {
     #[cfg(not(any(target_os = "windows", target_os = "linux")))]
     {
         let _ = service;
-        Err("Utilisez le parcours de test autonome indiqué pour votre système.".into())
+        Err("Use the standalone test path shown for your system.".into())
     }
 }
 
@@ -213,7 +213,7 @@ pub fn boot_action(action: &str) -> Result<serde_json::Value, String> {
     #[cfg(not(target_os = "linux"))]
     {
         let _ = action;
-        Err("Ce parcours automatique est disponible sous Linux.".into())
+        Err("This automatic path is available on Linux.".into())
     }
 }
 
@@ -236,7 +236,7 @@ pub fn prepare_usb(id: &str) -> Result<serde_json::Value, String> {
     #[cfg(not(target_os = "linux"))]
     {
         let _ = id;
-        Err("Préparation USB automatique disponible sous Linux.".into())
+        Err("Automatic USB preparation is available on Linux.".into())
     }
 }
 
@@ -272,11 +272,11 @@ pub fn installation() -> Result<(&'static str, PathBuf), String> {
 /// Uninstall through the platform's package owner, after explicit confirmation.
 pub fn uninstall(service: &AppService) -> Result<(), String> {
     if service.active_job().is_some_and(|j| j.running) {
-        return Err("Arrêtez le diagnostic avant de continuer.".into());
+        return Err("Stop the diagnostic before continuing.".into());
     }
     let (kind, path) = installation()?;
     if kind == "portable" {
-        return Err("Supprimez le fichier portable depuis votre gestionnaire de fichiers.".into());
+        return Err("Delete the portable file from your file manager.".into());
     }
     #[cfg(target_os = "linux")]
     {
@@ -286,7 +286,7 @@ pub fn uninstall(service: &AppService) -> Result<(), String> {
             .status()
             .map_err(|e| e.to_string())?;
         if !status.success() {
-            return Err("Désinstallation annulée ou refusée.".into());
+            return Err("Uninstall cancelled or refused.".into());
         }
     }
     #[cfg(target_os = "windows")]
@@ -301,7 +301,7 @@ pub fn uninstall(service: &AppService) -> Result<(), String> {
             .status()
             .map_err(|e| e.to_string())?;
         if !status.success() {
-            return Err("Désinstallation annulée ou refusée.".into());
+            return Err("Uninstall cancelled or refused.".into());
         }
     }
     if let Ok(launcher) = autolaunch()
@@ -321,8 +321,7 @@ pub fn install_update(path: &Path) -> Result<bool, String> {
         let _ = executable;
         if kind != "deb" {
             return Err(
-                "Cette copie n’a pas été installée par paquet : téléchargez la nouvelle version."
-                    .into(),
+                "This copy was not installed from a package: download the new version.".into(),
             );
         }
         // apt-get resolves new dependencies; pkexec asks for the system password.
@@ -332,7 +331,7 @@ pub fn install_update(path: &Path) -> Result<bool, String> {
             .status()
             .map_err(|e| e.to_string())?;
         if !status.success() {
-            return Err("Mise à jour annulée ou refusée.".into());
+            return Err("Update cancelled or refused.".into());
         }
         Ok(false)
     }
@@ -357,7 +356,7 @@ pub fn install_update(path: &Path) -> Result<bool, String> {
             .map_err(|e| e.to_string())?;
         let fresh = directory.join("Computy.exe");
         if !status.success() || !fresh.is_file() {
-            return Err("Archive de mise à jour illisible.".into());
+            return Err("Unreadable update archive.".into());
         }
         let previous = executable.with_extension("old.exe");
         let _ = std::fs::remove_file(&previous);
@@ -380,7 +379,7 @@ pub fn install_update(path: &Path) -> Result<bool, String> {
     #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
     {
         let _ = (kind, executable, path);
-        Err("Mises à jour indisponibles pour cette plateforme.".into())
+        Err("Updates are not available for this platform.".into())
     }
 }
 

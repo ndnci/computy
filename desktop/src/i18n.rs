@@ -1,9 +1,10 @@
 //! Interface catalogs: `locales/<language>.json` maps semantic English keys
 //! (`section.name`) to text. English is the fallback language.
 //!
-//! The engine, its CLI and saved reports keep French text. `tx` translates such
-//! text through the French catalog (exact messages and `{name}` templates), so
-//! reports written by earlier versions keep displaying in every language.
+//! The engine, its CLI and saved reports write English text. `tx` maps such text
+//! back to its key through the English catalog (exact messages and `{name}`
+//! templates). Versions up to 0.4 wrote French text: the French catalog is
+//! searched too, so their saved reports keep displaying in every language.
 // Language names are written in their own language; the tests below use French
 // engine text written by earlier versions.
 // cspell:ignore التحقق Français Español Português Italiano Nederlands Polski Türkçe Tiếng Việt Bahasa Kiswahili Русский Українська עברית اردو العربية فارسی हिन्दी
@@ -241,15 +242,36 @@ fn exists(key: &str) -> bool {
     state.catalog.contains_key(key) || load("en").contains_key(key)
 }
 
-/// Key of a French message produced by the engine or stored in a report.
+/// Key of a message produced by the engine or stored in a report: English, or
+/// French in reports saved by earlier versions.
 fn legacy_key(text: &str) -> Option<&'static str> {
     static REVERSE: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
     REVERSE
         .get_or_init(|| {
-            load("fr")
-                .iter()
-                .map(|(key, value)| (value.as_str(), key.as_str()))
-                .collect()
+            let french = load("fr");
+            let english = load("en");
+            // Several keys can share an English text ("Unknown"): prefer a key whose
+            // French text differs (a real message), then engine keys, then the first key.
+            let mut keys: Vec<&'static str> = english.keys().map(String::as_str).collect();
+            keys.sort_by_key(|key| {
+                (
+                    french.get(*key) == english.get(*key),
+                    !key.starts_with("engine."),
+                    *key,
+                )
+            });
+            let mut reverse = HashMap::new();
+            for key in keys {
+                reverse.entry(english[key].as_str()).or_insert(key);
+            }
+            // French texts are unique (tests/i18n.test.mjs) and win over English ones,
+            // except the untranslated ones, which are the English text itself.
+            for (key, value) in french {
+                if english.get(key) != Some(value) {
+                    reverse.insert(value.as_str(), key.as_str());
+                }
+            }
+            reverse
         })
         .get(text)
         .copied()
@@ -341,9 +363,11 @@ struct Template {
 fn templates() -> &'static [Template] {
     static TEMPLATES: OnceLock<Vec<Template>> = OnceLock::new();
     TEMPLATES.get_or_init(|| {
-        // Engine messages with `{name}` placeholders, matched on their French text.
-        let mut result: Vec<Template> = load("fr")
+        // Engine messages with `{name}` placeholders, matched on their English text
+        // or, for reports saved by earlier versions, on their French text.
+        let mut result: Vec<Template> = load("en")
             .iter()
+            .chain(load("fr").iter())
             .map(|(key, text)| (key.as_str(), text.as_str()))
             .filter(|(_, text)| !text.contains("{{"))
             .filter_map(|(key, text)| {
@@ -505,6 +529,32 @@ mod tests {
             "Rapport non sauvegardé : disque plein"
         );
         set_language("en");
+    }
+
+    #[test]
+    fn engine_text_is_translated_from_english() {
+        let _language = language_lock();
+        set_language("fr");
+        assert_eq!(
+            tx("No inconsistency in the tested area."),
+            translate_in("fr", "engine.memory.no_inconsistency_area_tested")
+        );
+        assert_eq!(
+            tx("Report not saved: disk full"),
+            translate_in("fr", "engine.service.report_not_saved").replace("{error}", "disk full")
+        );
+        // Shared English texts resolve to the key with a real translation.
+        assert_eq!(
+            tx("Unknown"),
+            translate_in("fr", "engine.inventory.unknown")
+        );
+        set_language("ja");
+        assert_eq!(
+            tx("Invalid preferences."),
+            translate_in("ja", "engine.preferences.invalid")
+        );
+        set_language("en");
+        assert_eq!(tx("Invalid preferences."), "Invalid preferences.");
     }
 
     #[test]

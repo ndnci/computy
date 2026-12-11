@@ -2,13 +2,13 @@ use crate::{domain::Report, repository::ReportRepository};
 use serde_json::{Value, json};
 pub fn compare(repository: &dyn ReportRepository, ids: &[String]) -> Result<Value, String> {
     if !(2..=4).contains(&ids.len()) {
-        return Err("Sélectionnez deux à quatre rapports.".into());
+        return Err("Select two to four reports.".into());
     }
     let mut unique = ids.to_vec();
     unique.sort();
     unique.dedup();
     if unique.len() != ids.len() {
-        return Err("Les rapports doivent être distincts.".into());
+        return Err("The reports must be different.".into());
     }
     let reports = ids
         .iter()
@@ -24,7 +24,7 @@ pub fn compare(repository: &dyn ReportRepository, ids: &[String]) -> Result<Valu
         .iter()
         .any(|r| r.inventory.machine_id != baseline.inventory.machine_id)
     {
-        warnings.push("Machines différentes ou identité système modifiée.");
+        warnings.push("Different machines or changed system identity.");
     }
     let protocol = |report: &Report| {
         let mut options = report.options.clone();
@@ -33,13 +33,13 @@ pub fn compare(repository: &dyn ReportRepository, ids: &[String]) -> Result<Valu
         json!({"source":report.source,"options":options})
     };
     if reports.iter().any(|r| protocol(r) != protocol(baseline)) {
-        warnings.push("Protocoles différents ; performances non directement comparables.");
+        warnings.push("Different protocols; performance is not directly comparable.");
     }
     if reports.iter().any(|r| !r.completed) {
-        warnings.push("Au moins un diagnostic est incomplet.");
+        warnings.push("At least one diagnostic is incomplete.");
     }
     let deltas=reports.iter().map(|r|json!({"id":r.id,"memory_bytes_delta":r.inventory.memory.total_bytes as i128-baseline.inventory.memory.total_bytes as i128,"duration_ms_delta":r.duration_ms as i128-baseline.duration_ms as i128})).collect::<Vec<_>>();
     Ok(
-        json!({"baseline_id":baseline.id,"warnings":warnings,"deltas":deltas,"reports":reports,"interpretation":"Un gain de capacité ou de performance n’est pas une preuve de meilleure santé."}),
+        json!({"baseline_id":baseline.id,"warnings":warnings,"deltas":deltas,"reports":reports,"interpretation":"A gain in capacity or performance is not proof of better health."}),
     )
 }

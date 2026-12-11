@@ -93,24 +93,6 @@
     "scripts/screenshots/demo-fixture.json",
     "desktop/src/intl.json",
     "scripts/locales-models.lock.json",
-    "docs/project/benchmarks/*.json",
-    "desktop/src/backend.rs",
-    "desktop/src/capture.rs",
-    "desktop/src/pages/compare.rs",
-    "desktop/src/pages/hardware.rs",
-    "desktop/src/pages/settings.rs",
-    "desktop/src/platform.rs",
-    "desktop/src/updater.rs",
-    "native/src/comparison.rs",
-    "native/src/diagnostics/*.rs",
-    "native/src/domain.rs",
-    "native/src/inventory.rs",
-    "native/src/offline.rs",
-    "native/src/preferences.rs",
-    "native/src/repository.rs",
-    "native/src/service.rs",
-    "native/src/transport.rs",
-    "native/src/updates.rs",
-    "scripts/native-bridge.cjs"
+    "docs/project/benchmarks/*.json"
   ]
 }

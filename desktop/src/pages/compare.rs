@@ -5,7 +5,7 @@ use crate::{
         self, ButtonKind, NoticeTone, Tone, badge, button, button_foreground, button_with,
         component_summary, empty_sized, notice, score, text_button,
     },
-    i18n::{tn, tx},
+    i18n::{tn, tp, tx},
     intl,
     model::Report,
     theme::{self, c, hex},
@@ -438,8 +438,12 @@ pub fn render(app: &mut Computy, _window: &mut Window, cx: &mut Context<Computy>
                             badge(Tone::Good, Some("pin"), tx("common.reference"))
                                 .into_any_element()
                         } else {
-                            badge(Tone::Muted, None, tx(&format!("Bilan {}", index + 1)))
-                                .into_any_element()
+                            badge(
+                                Tone::Muted,
+                                None,
+                                tp("compare.report_number", &[("number", (index + 1).into())]),
+                            )
+                            .into_any_element()
                         })
                         .child(
                             div()
