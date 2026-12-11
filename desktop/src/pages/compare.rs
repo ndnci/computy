@@ -135,7 +135,7 @@ fn rows() -> Vec<Line> {
                 } else {
                     values
                         .iter()
-                        .map(|v| format!("{} MT/s", intl::plain("fr", *v)))
+                        .map(|v| format!("{} MT/s", intl::plain(crate::i18n::locale(), *v)))
                         .collect::<Vec<_>>()
                         .join(" / ")
                 })
@@ -248,10 +248,10 @@ fn rows() -> Vec<Line> {
         row(
             "compare.cpu_calculations_verified",
             Box::new(|r| {
-                Value::Text(
-                    metric(r, "cpu-known-answers", "iterations")
-                        .map_or_else(|| tx("compare.not_implemented"), |v| intl::plain("fr", v)),
-                )
+                Value::Text(metric(r, "cpu-known-answers", "iterations").map_or_else(
+                    || tx("compare.not_implemented"),
+                    |v| intl::plain(crate::i18n::locale(), v),
+                ))
             }),
         ),
         row(

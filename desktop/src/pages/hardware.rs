@@ -732,7 +732,7 @@ fn cpu(app: &Computy) -> Vec<AnyElement> {
                             text(
                                 format!(
                                     "{}{}",
-                                    intl::number("fr", sensor.celsius.unwrap_or(0.), 1),
+                                    intl::number(locale, sensor.celsius.unwrap_or(0.), 1),
                                     tx(" hardware.celsius")
                                 ),
                                 25.,
