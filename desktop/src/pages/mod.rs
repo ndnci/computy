@@ -31,7 +31,7 @@ pub struct PageStates {
     pub clean: Option<clean::CleanState>,
     pub fans: Option<fans::FansState>,
     pub settings: Option<settings::SettingsState>,
-    /// Metric requested by the tray popover's « Voir tout ».
+    /// Metric requested by the tray popover's "See all".
     pub requested_metric: Option<String>,
 }
 

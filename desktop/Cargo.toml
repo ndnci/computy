@@ -2,7 +2,7 @@
 name = "computy-desktop"
 version = "0.4.0"
 license = "GPL-3.0-only"
-description = "Votre matériel, en clair."
+description = "Your hardware, clearly."
 authors = ["NDNCI"]
 edition = "2024"
 rust-version = "1.100"

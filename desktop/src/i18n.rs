@@ -4,6 +4,10 @@
 //! The engine, its CLI and saved reports keep French text. `tx` translates such
 //! text through the French catalog (exact messages and `{name}` templates), so
 //! reports written by earlier versions keep displaying in every language.
+// Language names are written in their own language; the tests below use French
+// engine text written by earlier versions.
+// cspell:ignore التحقق Français Español Português Italiano Nederlands Polski Türkçe Tiếng Việt Bahasa Kiswahili Русский Українська עברית اردو العربية فارسی हिन्दी
+// cspell:ignore Aucune dans incohérence testée inconnue sauvegardé disque plein erreur corrigée valeur
 use std::{
     collections::HashMap,
     sync::{OnceLock, RwLock},

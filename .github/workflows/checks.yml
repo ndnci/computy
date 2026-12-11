@@ -1,7 +1,7 @@
 name: Computy checks and packages
 # Pull requests always run this workflow, so that its required "CI ok" check always reports;
-# the "changes" job skips the four-platform build when only documentation, README or screenshot
-# files changed. Pushes to main skip it for those files as well.
+# the "changes" job skips the four-platform build when only documentation, README, screenshot,
+# spelling or commit-message tooling files changed. Pushes to main skip it for those files as well.
 on:
   push:
     branches: [main]
@@ -11,6 +11,11 @@ on:
       - 'scripts/screenshots/**'
       - '.github/workflows/docs.yml'
       - '.github/workflows/screenshots*.yml'
+      - '.github/workflows/pr-title.yml'
+      - '.github/scripts/**'
+      - '.githooks/commit-msg'
+      - '.cspell/**'
+      - 'cspell.json'
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -38,7 +43,7 @@ jobs:
             exit 0
           fi
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
-          if grep -Ev '^(docs/|scripts/screenshots/|\.github/workflows/(docs|screenshots[^/]*)\.yml$)|\.md$' files.txt; then
+          if grep -Ev '^(docs/|scripts/screenshots/|\.cspell/|\.github/workflows/(docs|screenshots[^/]*|pr-title)\.yml$|\.github/scripts/|\.githooks/commit-msg$|cspell\.json$)|\.md$' files.txt; then
             echo "code=true" >> "$GITHUB_OUTPUT"
           else
             echo "Only documentation and screenshot files changed."
@@ -102,9 +107,22 @@ jobs:
           path: release-assets/*
           if-no-files-found: error
           retention-days: 1
+  # Code, comments and documentation are written in English (cspell.json).
+  spelling:
+    name: Spelling
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sh .github/scripts/spellcheck.sh
+
   ok:
     name: CI ok
-    needs: [changes, native-and-desktop]
+    needs: [changes, native-and-desktop, spelling]
     if: always()
     runs-on: ubuntu-24.04
     steps:
