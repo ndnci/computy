@@ -19,3 +19,7 @@ desktop/target/
 # Private terms for scripts/check-privacy.mjs (one per line, never committed)
 .privacy-terms
 __pycache__/
+
+# Documentation site build output
+docs/.vitepress/dist/
+docs/.vitepress/cache/

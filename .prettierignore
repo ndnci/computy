@@ -4,6 +4,9 @@ native/target
 desktop/target
 locales/**/*.json
 scripts/locales-models.lock.json
-docs/screenshots
+docs/public/screenshots
+docs/.vitepress/dist
+docs/.vitepress/cache
+docs/package-lock.json
 package-lock.json
 tests/visual

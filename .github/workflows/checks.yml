@@ -1,8 +1,21 @@
 name: Computy checks and packages
+# Documentation, README and screenshot changes do not need the four-platform Rust build.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - 'scripts/screenshots/**'
+      - '.github/workflows/docs.yml'
+      - '.github/workflows/screenshots.yml'
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - 'scripts/screenshots/**'
+      - '.github/workflows/docs.yml'
+      - '.github/workflows/screenshots.yml'
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -29,6 +42,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22

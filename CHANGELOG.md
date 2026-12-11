@@ -8,6 +8,22 @@ commits and locally built packages, not from previously published store releases
 
 ## [Unreleased]
 
+### Added
+
+- Documentation site at <https://ndnci.github.io/computy/>: getting started,
+  a tour of the desktop application, diagnostics methodology, preboot test,
+  monitoring, cleanup, command line, MCP, security and the developer guide.
+- README and documentation screenshots are now taken by GitHub Actions from the
+  current code, in English, light and dark, on a fictional demo machine, and
+  refreshed whenever the interface or its translations change.
+
+### Changed
+
+- The README follows the layout of the other NDNCI projects: badges, a light/dark
+  presentation image and screenshots that follow the GitHub theme, with the
+  details moved to the documentation site.
+- Documentation-only changes no longer start the four-platform build.
+
 ## [0.4.0] - 2026-11-17
 
 ### Added

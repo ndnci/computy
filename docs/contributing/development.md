@@ -1,0 +1,108 @@
+# Developer guide
+
+## Repository layout
+
+```text
+native/             Domain, diagnostics, OS inventory, history, CLI, MCP
+desktop/            Native GPUI interface, tray indicators and OS integration
+locales/            25 language catalogs keyed by English identifiers (fr.json is the source)
+packaging/          Linux package metadata, GRUB entry, icons
+scripts/            Packaging, benchmark, screenshots, visual regression and offline localization
+tests/              Presentation contracts and CLI/MCP integration with the official SDK
+third_party/        The GPLv2 preboot memory test component and its sources
+docs/               This documentation site (VitePress)
+```
+
+## Building
+
+Docker provides Rust and the GPUI system libraries without installing a compiler on the host.
+
+```sh
+npm ci
+
+# Desktop application, built in the GPUI toolchain container
+npm run desktop
+desktop/target/release/computy
+
+# Linux .deb package, written to release/
+npm run package
+
+# Engine and CLI only
+npm run build:engine
+./native/target/release/computy-cli --help
+```
+
+For a host build you need Rust 1.100+ and the
+[GPUI platform libraries](https://github.com/zed-industries/zed/blob/main/docs/src/development/linux.md).
+macOS disk images come from `scripts/package-macos.sh`; Windows builds are distributed as a
+portable zip. Build Windows and macOS packages on their own operating systems — or let GitHub
+Actions do it.
+
+## Checks
+
+```sh
+npm test                 # Node contracts, catalogs, CLI/MCP integration
+npm run test:native      # Engine tests
+npm run test:desktop     # Desktop tests in the GPUI container
+npm run check:privacy    # No home paths, host names or private terms in tracked files
+npm run format:check
+
+# Everything in one container
+docker compose run --build --rm verify
+```
+
+**Red → Green → Refactor** cycles are recorded in the [RGR journal](../project/rgr). The
+[validation report](../project/validation) lists observed results and the platforms that still
+need testing on physical machines.
+
+## Continuous integration
+
+| Workflow | Runs on | Does |
+| --- | --- | --- |
+| **Computy checks and packages** (`checks.yml`) | Pull requests and pushes to `main` that touch code | Format, clippy, tests and packages on Linux, Windows, Intel Mac and Apple Silicon |
+| **Release downloads** (`release.yml`) | A published GitHub release | Validates versions and changelog, builds every platform and attaches the installers |
+| **Screenshots** (`screenshots.yml`) | Pushes to `main` that touch the interface, its translations or the demo data; manual runs | Captures every screen, light and dark, and commits them |
+| **Documentation site** (`docs.yml`) | Pushes to `main` that touch `docs/` or the changelog; manual runs | Builds this site and publishes it to GitHub Pages |
+
+Documentation-only changes never start the four-platform Rust build.
+
+## Screenshots
+
+The images in the README and on this site are never taken on a contributor's computer. The
+**Screenshots** workflow builds the desktop application in the GPUI container, starts it in its
+deterministic capture mode on a headless Wayland compositor, and loads
+`scripts/screenshots/demo-fixture.json` — a fictional machine with no personal data. Every screen
+is captured in English, light and dark, by `scripts/screenshots/capture.py`;
+`scripts/screenshots/presentation.py` composes the diagonal light/dark image at the top of the
+README. The new images are committed to `docs/public/screenshots` only when they changed.
+
+To add a screen, add it to `SCREENS` in `capture.py` and reference it with
+`<Screenshot name="…" alt="…" />` in a page. To reproduce locally (needs Docker):
+
+```sh
+npm run desktop
+scripts/gpui-docker.sh python3 scripts/screenshots/capture.py --output /tmp/computy-screens
+```
+
+The separate pixel-comparison harness (`npm run visual:capture && npm run visual:compare`) checks
+the interface against the pre-migration baseline; see [Validation](../project/validation).
+
+## Documentation
+
+```sh
+npm --prefix docs ci
+npm --prefix docs run dev      # http://localhost:5173/computy/
+```
+
+Project documentation is maintained in English. User-facing changes go in the root
+`CHANGELOG.md` (Keep a Changelog), which this site includes as its [changelog](../changelog).
+
+## Translations
+
+See [Languages and themes](../guide/languages#generating-missing-translations) for the catalogs
+and the offline generator.
+
+## Releasing
+
+See [Installation and updates](../guide/installation#github-downloads): bump the versions,
+add a dated changelog section, then publish a GitHub release with the matching tag.

@@ -134,7 +134,7 @@ try {
       assert.ok(text.includes('COMPUTY'));
       await monitor(qmp, image);
       await writeFile(
-        `docs/screenshots/boot-engine-${firmware}.png`,
+        `docs/public/screenshots/boot-engine-${firmware}.png`,
         pngFromPpm(await readFile(image)),
       );
       results.push({
@@ -152,7 +152,10 @@ try {
       }
     }
   }
-  await writeFile('docs/screenshots/boot-results.json', JSON.stringify(results, null, 2) + '\n');
+  await writeFile(
+    'docs/project/results/boot-results.json',
+    JSON.stringify(results, null, 2) + '\n',
+  );
   console.log(
     'Computy boot engine verified in BIOS and UEFI VMs; selected real test passes completed.',
   );
