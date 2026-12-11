@@ -4,7 +4,7 @@ use std::{
     collections::HashMap,
     sync::{Arc, RwLock},
 };
-use zbus::zvariant::Value;
+use zbus::Variant;
 #[derive(Clone, Default, PartialEq)]
 pub struct Row {
     pub id: i32,
@@ -15,25 +15,29 @@ pub struct Row {
     pub separator: bool,
 }
 impl Row {
-    pub fn properties(&self) -> HashMap<String, Value<'static>> {
+    pub fn properties(&self) -> HashMap<String, Variant<'static>> {
         let mut props = HashMap::from([
-            ("label".into(), Value::new(self.label.clone())),
-            ("enabled".into(), Value::new(!self.action.is_empty())),
-            ("visible".into(), Value::new(true)),
+            ("label".into(), Variant::new(self.label.clone())),
+            ("enabled".into(), Variant::new(!self.action.is_empty())),
+            ("visible".into(), Variant::new(true)),
         ]);
         if self.separator {
-            props.insert("type".into(), Value::new("separator"));
+            props.insert("type".into(), Variant::new("separator"));
         }
         if !self.icon.is_empty() {
-            props.insert("icon-name".into(), Value::new(self.icon.clone()));
+            props.insert("icon-name".into(), Variant::new(self.icon.clone()));
         }
         if !self.png.is_empty() {
-            props.insert("icon-data".into(), Value::new(self.png.clone()));
+            props.insert("icon-data".into(), Variant::new(self.png.clone()));
         }
         props
     }
 }
-type Layout = (i32, HashMap<String, Value<'static>>, Vec<Value<'static>>);
+type Layout = (
+    i32,
+    HashMap<String, Variant<'static>>,
+    Vec<Variant<'static>>,
+);
 pub struct Menu {
     pub data: Arc<RwLock<ItemData>>,
     pub activate: Activation,
@@ -77,14 +81,14 @@ impl Menu {
         } else {
             data.menu
                 .iter()
-                .map(|row| Value::new((row.id, row.properties(), Vec::<Value<'static>>::new())))
+                .map(|row| Variant::new((row.id, row.properties(), Vec::<Variant<'static>>::new())))
                 .collect()
         };
         (
             data.revision,
             (
                 0,
-                HashMap::from([("children-display".into(), Value::new("submenu"))]),
+                HashMap::from([("children-display".into(), Variant::new("submenu"))]),
                 children,
             ),
         )
@@ -93,7 +97,7 @@ impl Menu {
         &self,
         ids: Vec<i32>,
         _property_names: Vec<String>,
-    ) -> Vec<(i32, HashMap<String, Value<'static>>)> {
+    ) -> Vec<(i32, HashMap<String, Variant<'static>>)> {
         self.data
             .read()
             .unwrap_or_else(|e| e.into_inner())
@@ -103,7 +107,7 @@ impl Menu {
             .map(|r| (r.id, r.properties()))
             .collect()
     }
-    fn event(&self, id: i32, event_id: &str, _data: Value<'_>, _timestamp: u32) {
+    fn event(&self, id: i32, event_id: &str, _data: Variant<'_>, _timestamp: u32) {
         if event_id != "clicked" {
             return;
         }
@@ -115,7 +119,7 @@ impl Menu {
             (self.activate)(row.action.clone(), data.metric, data.volume, -1, -1);
         }
     }
-    fn event_group(&self, events: Vec<(i32, String, Value<'_>, u32)>) -> Vec<i32> {
+    fn event_group(&self, events: Vec<(i32, String, Variant<'_>, u32)>) -> Vec<i32> {
         for (id, event, data, time) in events {
             self.event(id, &event, data, time);
         }

@@ -499,7 +499,7 @@ pub struct Reader {
     samples: Vec<PeripheralSample>,
     read_at: Option<Instant>,
     #[cfg(target_os = "linux")]
-    connection: Option<zbus::blocking::Connection>,
+    connection: Option<zbus::Connection>,
 }
 
 impl Reader {
@@ -613,31 +613,36 @@ fn read_windows() -> Vec<PeripheralSample> {
 #[cfg(target_os = "linux")]
 mod linux {
     use super::{BluezDevice, PeripheralSample, UpowerDevice};
+    use futures_core::Stream;
     use std::{
         collections::HashMap,
+        future::poll_fn,
+        pin::Pin,
         sync::{
             Once,
             atomic::{AtomicBool, Ordering},
         },
         time::Duration,
     };
-    use zbus::{
-        blocking::Connection,
-        zvariant::{OwnedObjectPath, OwnedValue},
-    };
+    use zbus::{Connection, MessageStream, OwnedObjectPath, OwnedVariant, Variant, block_on};
 
-    type Properties = HashMap<String, OwnedValue>;
+    type Properties = HashMap<String, OwnedVariant>;
 
     static CHANGED: AtomicBool = AtomicBool::new(true);
     static WATCHING: AtomicBool = AtomicBool::new(false);
     static START: Once = Once::new();
 
-    pub fn connect() -> Option<Connection> {
-        zbus::blocking::connection::Builder::system()
-            .ok()?
+    async fn system() -> zbus::Result<Connection> {
+        zbus::connection::Builder::system()
             .method_timeout(Duration::from_secs(2))
             .build()
-            .ok()
+            .await
+    }
+
+    /// zbus's own runtime serves the connection; each blocking call below
+    /// drives it from the calling thread until the reply arrives.
+    pub fn connect() -> Option<Connection> {
+        block_on(system()).ok()
     }
 
     /// Start the change listener once; report and clear pending changes.
@@ -645,7 +650,7 @@ mod linux {
         START.call_once(|| {
             let _ = std::thread::Builder::new()
                 .name("computy-peripherals".into())
-                .spawn(listen);
+                .spawn(|| block_on(listen()));
         });
         CHANGED.swap(false, Ordering::Relaxed)
     }
@@ -656,8 +661,10 @@ mod linux {
 
     /// Any UPower or BlueZ signal marks the cache stale. Reading happens later,
     /// on the sampling thread, so bursts of signals cost a single read.
-    fn listen() {
-        let Some(connection) = connect() else { return };
+    async fn listen() {
+        let Ok(connection) = system().await else {
+            return;
+        };
         for rule in [
             "type='signal',sender='org.freedesktop.UPower'",
             "type='signal',sender='org.bluez'",
@@ -670,13 +677,15 @@ mod linux {
                     "AddMatch",
                     &(rule,),
                 )
+                .await
                 .is_err()
             {
                 return;
             }
         }
         WATCHING.store(true, Ordering::Relaxed);
-        for message in zbus::blocking::MessageIterator::from(&connection) {
+        let mut messages = MessageStream::from(&connection);
+        while let Some(message) = poll_fn(|cx| Pin::new(&mut messages).poll_next(cx)).await {
             let Ok(message) = message else { break };
             if message.message_type() == zbus::message::Type::Signal {
                 CHANGED.store(true, Ordering::Relaxed);
@@ -687,8 +696,8 @@ mod linux {
 
     fn get<'a, T>(properties: &'a Properties, key: &str) -> Option<T>
     where
-        T: TryFrom<&'a zbus::zvariant::Value<'a>>,
-        <T as TryFrom<&'a zbus::zvariant::Value<'a>>>::Error: Into<zbus::zvariant::Error>,
+        T: TryFrom<&'a Variant<'a>>,
+        <T as TryFrom<&'a Variant<'a>>>::Error: Into<zbus::Error>,
     {
         properties.get(key)?.downcast_ref::<T>().ok()
     }
@@ -697,57 +706,66 @@ mod linux {
         get::<&str>(properties, key).unwrap_or_default().to_owned()
     }
 
-    fn upower(connection: &Connection) -> Vec<UpowerDevice> {
-        let Ok(reply) = connection.call_method(
-            Some("org.freedesktop.UPower"),
-            "/org/freedesktop/UPower",
-            Some("org.freedesktop.UPower"),
-            "EnumerateDevices",
-            &(),
-        ) else {
+    async fn upower(connection: &Connection) -> Vec<UpowerDevice> {
+        let Ok(reply) = connection
+            .call_method(
+                Some("org.freedesktop.UPower"),
+                "/org/freedesktop/UPower",
+                Some("org.freedesktop.UPower"),
+                "EnumerateDevices",
+                &(),
+            )
+            .await
+        else {
             return vec![];
         };
         let Ok(paths) = reply.body().deserialize::<Vec<OwnedObjectPath>>() else {
             return vec![];
         };
-        paths
-            .iter()
-            .take(64)
-            .filter_map(|path| {
-                let reply = connection
-                    .call_method(
-                        Some("org.freedesktop.UPower"),
-                        path.as_str(),
-                        Some("org.freedesktop.DBus.Properties"),
-                        "GetAll",
-                        &("org.freedesktop.UPower.Device",),
-                    )
-                    .ok()?;
-                let p: Properties = reply.body().deserialize().ok()?;
-                Some(UpowerDevice {
-                    native_path: text(&p, "NativePath"),
-                    serial: text(&p, "Serial"),
-                    model: text(&p, "Model"),
-                    kind: get(&p, "Type").unwrap_or(0),
-                    power_supply: get(&p, "PowerSupply").unwrap_or(true),
-                    present: get(&p, "IsPresent").unwrap_or(true),
-                    percentage: get(&p, "Percentage").unwrap_or(f64::NAN),
-                    level: get(&p, "BatteryLevel").unwrap_or(0),
-                    state: get(&p, "State").unwrap_or(0),
-                    voltage: get(&p, "Voltage").unwrap_or(0.0),
-                })
-            })
-            .collect()
+        let mut devices = vec![];
+        for path in paths.iter().take(64) {
+            let Ok(reply) = connection
+                .call_method(
+                    Some("org.freedesktop.UPower"),
+                    path.as_str(),
+                    Some("org.freedesktop.DBus.Properties"),
+                    "GetAll",
+                    &("org.freedesktop.UPower.Device",),
+                )
+                .await
+            else {
+                continue;
+            };
+            let Ok(p) = reply.body().deserialize::<Properties>() else {
+                continue;
+            };
+            devices.push(UpowerDevice {
+                native_path: text(&p, "NativePath"),
+                serial: text(&p, "Serial"),
+                model: text(&p, "Model"),
+                kind: get(&p, "Type").unwrap_or(0),
+                power_supply: get(&p, "PowerSupply").unwrap_or(true),
+                present: get(&p, "IsPresent").unwrap_or(true),
+                percentage: get(&p, "Percentage").unwrap_or(f64::NAN),
+                level: get(&p, "BatteryLevel").unwrap_or(0),
+                state: get(&p, "State").unwrap_or(0),
+                voltage: get(&p, "Voltage").unwrap_or(0.0),
+            });
+        }
+        devices
     }
 
-    fn bluez(connection: &Connection) -> Vec<BluezDevice> {
-        let Ok(reply) = connection.call_method(
-            Some("org.bluez"),
-            "/",
-            Some("org.freedesktop.DBus.ObjectManager"),
-            "GetManagedObjects",
-            &(),
-        ) else {
+    async fn bluez(connection: &Connection) -> Vec<BluezDevice> {
+        let Ok(reply) = connection
+            .call_method(
+                Some("org.bluez"),
+                "/",
+                Some("org.freedesktop.DBus.ObjectManager"),
+                "GetManagedObjects",
+                &(),
+            )
+            .await
+        else {
             return vec![];
         };
         let Ok(objects) = reply
@@ -779,6 +797,11 @@ mod linux {
 
     pub fn read(connection: &Connection) -> Result<Vec<PeripheralSample>, ()> {
         // Neither service is mandatory: a desktop without Bluetooth still has UPower.
-        Ok(super::merge(&upower(connection), &bluez(connection)))
+        block_on(async {
+            Ok(super::merge(
+                &upower(connection).await,
+                &bluez(connection).await,
+            ))
+        })
     }
 }
