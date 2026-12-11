@@ -495,10 +495,9 @@ pub fn render(app: &mut Computy, window: &mut Window, cx: &mut Context<Computy>)
                 notice(
                     NoticeTone::Warn,
                     vec![
-                        format!(
-                            "{}{}",
-                            tn(app.unreadable as f64),
-                            tx(" history.unreadable_altered_file_have_been")
+                        tp(
+                            "history.unreadable_files_set_aside",
+                            &[("number", (app.unreadable as f64).into())],
                         )
                         .into_any_element(),
                     ],

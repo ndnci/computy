@@ -435,7 +435,7 @@ pub fn render(app: &mut Computy, _window: &mut Window, cx: &mut Context<Computy>
                         .justify_between()
                         .gap(px(20.))
                         .child(if index == 0 {
-                            badge(Tone::Good, Some("pin"), tx("common.reference"))
+                            badge(Tone::Good, Some("pin"), tx("compare.reference_report"))
                                 .into_any_element()
                         } else {
                             badge(

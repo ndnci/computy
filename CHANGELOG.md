@@ -54,6 +54,13 @@ commits and locally built packages, not from previously published store releases
   destination, and the engine error for an inaccessible test folder. A single
   pass now reads "1 pass", and the memory page says "No module identified by
   the firmware." instead of "None module(s)".
+- The memory module part number was called "Reference", and in Japanese,
+  Korean, Russian, Ukrainian and Chinese "Baseline". It now reads "Part
+  number" in every language, the comparison row reads "Module part numbers",
+  and the badge of the first report reads "Reference report".
+- The notice about unreadable history files reads correctly in every language
+  whatever the number of files, instead of "file(s)" or a plural that was wrong
+  for a single file in Polish and other languages.
 - The descriptions of the two additional storage checks wrap instead of being
   cut off at the edge of their card.
 - Temperatures, memory speeds in the comparison and the number of verified

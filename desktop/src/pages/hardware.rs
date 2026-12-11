@@ -274,7 +274,7 @@ fn memory(app: &Computy) -> Vec<AnyElement> {
                             .flex()
                             .flex_col()
                             .child(spec_row(
-                                tx("common.reference"),
+                                tx("hardware.part_number"),
                                 (if module.part_number.is_empty() {
                                     tx("common.not_reported_feminine")
                                 } else {
