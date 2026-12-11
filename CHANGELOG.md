@@ -48,6 +48,12 @@ commits and locally built packages, not from previously published store releases
   meters".
 - The Linux launcher entry and package description are in English, with the
   French launcher description kept as a translation.
+- French left in every language: "64 Mio · 1 passe" and "512 Mio · 4 passes"
+  on the diagnostic profiles, "Source : …" above the memory modules, the space
+  before the colon of the history results count and of the verified pre-boot
+  destination, and the engine error for an inaccessible test folder. A single
+  pass now reads "1 pass", and the memory page says "No module identified by
+  the firmware." instead of "None module(s)".
 
 ## [0.4.0] - 2026-11-17
 

@@ -304,7 +304,6 @@ fn memory(app: &Computy) -> Vec<AnyElement> {
             }))
             .into_any_element()
     };
-    let none = tx("hardware.none");
     let apple = inventory.os.to_lowercase().contains("mac") && inventory.arch == "aarch64";
     vec![
         div()
@@ -334,17 +333,14 @@ fn memory(app: &Computy) -> Vec<AnyElement> {
                     || not_given("common.not_reported_plural"),
                     |s| s.to_string(),
                 ),
-                tp(
-                    "hardware.module_identified_firmware",
-                    &[(
-                        "v0",
-                        if memory.modules.is_empty() {
-                            none.as_str().into()
-                        } else {
-                            (memory.modules.len() as f64).into()
-                        },
-                    )],
-                ),
+                if memory.modules.is_empty() {
+                    t("hardware.no_module_identified_firmware")
+                } else {
+                    tp(
+                        "hardware.module_identified_firmware",
+                        &[("v0", (memory.modules.len() as f64).into())],
+                    )
+                },
             ))
             .into_any_element(),
         panel()
@@ -353,14 +349,19 @@ fn memory(app: &Computy) -> Vec<AnyElement> {
             .flex_col()
             .child(components::panel_header(
                 "hardware.memory_modules",
-                Some(tx(&format!(
-                    "Source : {}",
-                    if memory.source.is_empty() {
-                        "hardware.operating_system"
-                    } else {
-                        &memory.source
-                    }
-                ))),
+                Some(tp(
+                    "hardware.memory_source",
+                    &[(
+                        "source",
+                        if memory.source.is_empty() {
+                            t("hardware.operating_system")
+                        } else {
+                            tx(&memory.source)
+                        }
+                        .as_str()
+                        .into(),
+                    )],
+                )),
                 None,
             ))
             .child(modules)

@@ -413,31 +413,35 @@ fn component_option(
         }))
 }
 
+/// "256 MiB · 2 passes", with its own message for a single pass.
+fn memory_and_passes(memory_mib: f64, passes: f64) -> String {
+    let key = if passes == 1.0 {
+        "diagnostics.mio_single_pass"
+    } else {
+        "diagnostics.mio_passes"
+    };
+    tp(key, &[("v0", memory_mib.into()), ("v1", passes.into())])
+}
+
 fn profile_card(app: &Computy, id: &'static str, cx: &mut Context<Computy>) -> impl IntoElement {
     let p = &app.preferences;
     let (name, icon_name, detail, tag) = match id {
         "quick" => (
             "diagnostics.quick_check",
             "zap",
-            tx("64 Mio · 1 passe"),
+            memory_and_passes(64.0, 1.0),
             "diagnostics.light_badge",
         ),
         "standard" => (
             "diagnostics.essentials",
             "scan-line",
-            tp(
-                "diagnostics.mio_passes",
-                &[
-                    ("v0", (p.memory_mib as f64).into()),
-                    ("v1", (p.passes as f64).into()),
-                ],
-            ),
+            memory_and_passes(p.memory_mib as f64, p.passes as f64),
             "diagnostics.recommended_badge",
         ),
         _ => (
             "diagnostics.thorough_session",
             "check-check",
-            tx("512 Mio · 4 passes"),
+            memory_and_passes(512.0, 4.0),
             "diagnostics.thorough_badge",
         ),
     };

@@ -51,7 +51,7 @@ pub fn run(root: &Path, mib: usize, cancel: &AtomicBool, progress: &dyn Fn(f64, 
         return check;
     }
     if let Err(error) = std::fs::create_dir_all(root) {
-        check.message = format!("Dossier de test inaccessible : {error}");
+        check.message = format!("Test folder not accessible: {error}");
         return check;
     }
     let (scratch, mut file) =
