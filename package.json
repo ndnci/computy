@@ -2,7 +2,7 @@
   "name": "computy",
   "version": "0.4.0",
   "private": true,
-  "description": "Comprendre, tester et suivre la santé de son ordinateur.",
+  "description": "Understand, test and track your computer's health.",
   "type": "module",
   "scripts": {
     "build:engine": "cargo build --release --manifest-path native/Cargo.toml",
@@ -19,7 +19,9 @@
     "benchmark": "python3 scripts/benchmark-desktop.py",
     "docker:test": "docker compose run --build --rm verify",
     "format": "prettier --write scripts/*.mjs scripts/*.cjs scripts/visual/*.mjs tests/*.mjs",
-    "format:check": "prettier --check scripts/*.mjs scripts/*.cjs scripts/visual/*.mjs tests/*.mjs"
+    "format:check": "prettier --check scripts/*.mjs scripts/*.cjs scripts/visual/*.mjs tests/*.mjs",
+    "spellcheck": "sh .github/scripts/spellcheck.sh",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

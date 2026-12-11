@@ -1,3 +1,5 @@
+// The localized desktop-entry sample is French on purpose.
+// cspell:ignore Exemple
 #[test]
 fn desktop_fields_do_not_confuse_localized_names_or_actions_with_the_main_entry() {
     let fields = computy_engine::applications::desktop_fields(

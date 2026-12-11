@@ -45,6 +45,7 @@ npm test                 # Node contracts, catalogs, CLI/MCP integration
 npm run test:native      # Engine tests
 npm run test:desktop     # Desktop tests in the GPUI container
 npm run check:privacy    # No home paths, host names or private terms in tracked files
+npm run spellcheck       # English everywhere except the translation catalogs (CSpell)
 npm run format:check
 
 # Everything in one container
@@ -60,12 +61,27 @@ need testing on physical machines.
 | Workflow | Runs on | Does |
 | --- | --- | --- |
 | **Computy checks and packages** (`checks.yml`) | Pull requests and pushes to `main` that touch code | Format, clippy, tests and packages on Linux, Windows, Intel Mac and Apple Silicon |
+| **PR title** (`pr-title.yml`) | Pull requests | Checks that the title, which becomes the squash commit on `main`, follows Conventional Commits and is spelled in English |
 | **Release downloads** (`release.yml`) | A published GitHub release | Validates versions and changelog, builds every platform and attaches the installers |
 | **Screenshots** (`screenshots.yml`) and **Publish screenshots** (`screenshots-publish.yml`) | Pull requests and pushes to `main` that touch the interface, its translations or the demo data | Capture every screen, light and dark; preview the changed ones in the pull request; update the README and site images |
 | **Documentation site** (`docs.yml`) | Pushes to `main` that touch `docs/` or the changelog; manual runs | Builds this site and publishes it to GitHub Pages |
 
 Pull requests must pass the **CI ok** check before they can be merged; documentation-only
-changes skip the four-platform Rust build, so their check completes in seconds.
+changes skip the four-platform Rust build, so their check completes in seconds. The same
+**CI ok** check also waits for the **Spelling** job.
+
+## Language and commits
+
+Code, identifiers, comments, documentation, commit messages and pull request titles are written
+in English; only the translation catalogs in `locales/` hold other languages. `npm run
+spellcheck` runs [CSpell](https://cspell.org) with `cspell.json`. A technical term it does not
+know goes into `.cspell/project-words.txt`; text that is in another language on purpose gets a
+`cspell:ignore` comment at the top of its file.
+
+Commit messages and pull request titles follow
+[Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`, for
+example `fix(tray): keep the popover on the active screen`. `npm install` enables the hooks in
+`.githooks/`: `commit-msg` checks the message and `pre-commit` runs the privacy check.
 
 ## Screenshots
 

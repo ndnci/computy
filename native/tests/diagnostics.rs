@@ -83,7 +83,7 @@ fn history_roundtrip_rename_and_tamper_detection() {
         source: "computy_live".into(),
         schema_version: 1,
         id: id.clone(),
-        label: "Avant remplacement".into(),
+        label: "Before replacement".into(),
         created_at: 1234,
         duration_ms: 5,
         completed: true,
@@ -93,16 +93,16 @@ fn history_roundtrip_rename_and_tamper_detection() {
         summary: summarize(&[]),
     };
     repository.save(&report).unwrap();
-    assert_eq!(repository.get(&id).unwrap()["label"], "Avant remplacement");
-    repository.rename(&id, "Après remplacement").unwrap();
+    assert_eq!(repository.get(&id).unwrap()["label"], "Before replacement");
+    repository.rename(&id, "After replacement").unwrap();
     assert_eq!(
         repository.list().unwrap().reports[0].label,
-        "Après remplacement"
+        "After replacement"
     );
     let path = root.join(format!("{id}.json"));
     let content = std::fs::read_to_string(&path)
         .unwrap()
-        .replace("Après remplacement", "Données modifiées");
+        .replace("After replacement", "Tampered data");
     std::fs::write(path, content).unwrap();
     assert!(repository.get(&id).is_err());
     assert_eq!(repository.list().unwrap().unreadable, 1);

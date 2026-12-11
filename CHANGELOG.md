@@ -26,6 +26,13 @@ commits and locally built packages, not from previously published store releases
   details moved to the documentation site.
 - Documentation-only changes no longer start the four-platform build.
 
+### Fixed
+
+- English text garbled by machine translation: the comparison and overview
+  headings, the thorough diagnostic badge and an About sentence.
+- The Linux launcher entry and package description are in English, with the
+  French launcher description kept as a translation.
+
 ## [0.4.0] - 2026-11-17
 
 ### Added
