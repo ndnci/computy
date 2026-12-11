@@ -1,6 +1,8 @@
 [Desktop Entry]
 Categories=Utility;
-Comment=Comprenez, testez et suivez votre matériel.
+Comment=Understand, test and track your hardware.
+# cspell:ignore Comprenez testez suivez votre matériel
+Comment[fr]=Comprenez, testez et suivez votre matériel.
 Exec=computy
 StartupWMClass=computy
 Icon=computy

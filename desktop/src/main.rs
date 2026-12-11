@@ -44,7 +44,7 @@ impl Global for AppWindows {}
 
 static REQUESTED_METRIC: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
 
-/// Metric the processes page should sort by on its next opening (tray « Voir tout »).
+/// Metric the processes page should sort by on its next opening (the tray's "See all").
 pub fn set_requested_metric(metric: String, _cx: &mut App) {
     *REQUESTED_METRIC.lock().unwrap_or_else(|e| e.into_inner()) = Some(metric);
 }

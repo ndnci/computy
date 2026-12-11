@@ -51,7 +51,7 @@ Recommends: mesa-vulkan-drivers | vulkan-icd, grub2-common
 Section: utils
 Priority: optional
 Homepage: https://www.ndnci.com
-Description: Comprenez, testez et suivez votre matériel.
+Description: Understand, test and track your hardware.
  Native hardware diagnostics, live monitoring and local history.
 CONTROL
 install -m755 packaging/postinst "$stage/DEBIAN/postinst"

@@ -1,6 +1,8 @@
 // Captures the React/Tauri interface as the visual baseline. The Tauri bridge is
 // simulated in the page so the desktop variant renders with the frozen fixture.
 // Usage: node scripts/visual/capture-react.mjs [output-dir] [scenario-filter]
+// Its selectors match the French labels of that archived interface.
+// cspell:ignore Comparer bilans Analyser supprimer Vérifier nettoyer Terminé
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
