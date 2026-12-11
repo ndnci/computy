@@ -90,6 +90,12 @@ fn state(app: &mut Computy) -> &mut OfflineState {
     })
 }
 
+/// Capture action: choose the route that prepares a USB drive.
+pub fn capture_usb(app: &mut Computy, cx: &mut Context<Computy>) {
+    state(app).usb = true;
+    cx.notify();
+}
+
 fn refresh(
     app: &mut Computy,
     cx: &mut Context<Computy>,

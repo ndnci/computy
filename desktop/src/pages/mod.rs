@@ -97,6 +97,11 @@ pub fn capture_action(
             app.selected_ids = app.reports.iter().take(2).map(|r| r.id.clone()).collect();
             cx.notify();
         }
+        "boot-usb" => {
+            app.diagnostic_mode = crate::app::DiagnosticMode::Boot;
+            offline::capture_usb(app, cx);
+        }
+        "tray-settings" => settings::capture_tray(app, cx),
         "open-compare" => app.navigate(Page::Compare, window, cx),
         "open-latest-report" => {
             app.report = app.reports.first().cloned();
