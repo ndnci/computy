@@ -15,7 +15,9 @@ commits and locally built packages, not from previously published store releases
   monitoring, cleanup, command line, MCP, security and the developer guide.
 - README and documentation screenshots are now taken by GitHub Actions from the
   current code, in English, light and dark, on a fictional demo machine, and
-  refreshed whenever the interface or its translations change.
+  refreshed whenever the interface or its translations change. Pull requests
+  that change the interface show the affected screens before and after, with a
+  pixel difference.
 
 ### Changed
 

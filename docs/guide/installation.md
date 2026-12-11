@@ -37,7 +37,7 @@ To publish a release:
 1. Update `package.json`/lockfile and the `native` and `desktop` Rust package
    versions/lockfiles to the same version (`scripts/check-release.mjs` checks them).
 2. Add a dated section to root `CHANGELOG.md`; keep future changes in `Unreleased`.
-3. Run the relevant checks and commit/push the version.
+3. Run the relevant checks and merge the version change through a pull request.
 4. In GitHub **Releases → Draft a new release**, choose the matching tag, for
    example `v0.2.0`, and the intended commit. Copy the corresponding changelog
    section into the release notes, then publish the release.

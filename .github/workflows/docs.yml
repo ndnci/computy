@@ -1,6 +1,5 @@
-# Publishes the documentation site (docs/, VitePress) to GitHub Pages from main.
-# The Screenshots workflow also starts it after committing new images, since
-# commits pushed with the workflow token do not trigger other workflows.
+# Publishes the documentation site (docs/, VitePress) to GitHub Pages from main, with the
+# screens of the `screenshots` branch. "Publish screenshots" starts it again when they change.
 name: Documentation site
 
 on:
@@ -32,6 +31,7 @@ jobs:
           cache: npm
           cache-dependency-path: docs/package-lock.json
       - run: npm ci --prefix docs
+      - run: sh scripts/screenshots/fetch.sh
       - run: npm --prefix docs run build
       - uses: actions/upload-pages-artifact@v3
         with:

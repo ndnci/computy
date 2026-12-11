@@ -134,7 +134,7 @@ try {
       assert.ok(text.includes('COMPUTY'));
       await monitor(qmp, image);
       await writeFile(
-        `docs/public/screenshots/boot-engine-${firmware}.png`,
+        `docs/public/images/boot-engine-${firmware}.png`,
         pngFromPpm(await readFile(image)),
       );
       results.push({

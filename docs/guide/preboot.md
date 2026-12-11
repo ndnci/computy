@@ -6,7 +6,7 @@ The integrated component derives from Memtest86+ 9.00. Test algorithms remain un
 
 ## Linux without a USB drive
 
-<Screenshot name="boot-guide-internal" alt="The preboot wizard without a USB drive" />
+<Screenshot folder="images" name="boot-guide-internal" alt="The preboot wizard without a USB drive" />
 
 The wizard checks x86-64 architecture, firmware, Secure Boot, the installed component and GRUB. After confirmation in the application and PolicyKit authorization, a privileged Rust helper selects only the `computy-memory-test` entry for the next boot using `grub-reboot`. It verifies the selection before enabling the reboot button.
 
@@ -20,7 +20,7 @@ Preparation can be cancelled. Rebooting requires separate consent. Development t
 
 ## Linux with a USB drive
 
-<Screenshot name="boot-guide-usb" alt="The preboot wizard with a USB drive" />
+<Screenshot folder="images" name="boot-guide-usb" alt="The preboot wizard with a USB drive" />
 
 The wizard lists **mounted FAT32 USB volumes**. It excludes disks containing system mount points, asks the user to select a drive, and requires confirmation of the destination. The identifier includes the UUID to distinguish unplugged and reconnected drives.
 
@@ -38,7 +38,7 @@ On Windows, Computy opens the system memory diagnostic and imports a recent resu
 
 The engine actually booted in two QEMU VMs, BIOS and UEFI, without access to the PC's disks. Tests 0, 1 and 2 ran for boot validation; this does not certify all algorithms or physical hardware. The manifest is [`boot-results.json`](https://github.com/ndnci/computy/blob/main/docs/project/results/boot-results.json).
 
-![The integrated memory test running in a QEMU UEFI virtual machine](/screenshots/boot-engine-uefi.png)
+![The integrated memory test running in a QEMU UEFI virtual machine](/images/boot-engine-uefi.png)
 
 Rust tests cover rejection of Secure Boot, unsupported GRUB configurations, another boot selection, unconfirmed requests, and USB drives containing a system or an existing loader. UI tests verify separate consent steps. Real GRUB mutation has not been executed on the host machine.
 

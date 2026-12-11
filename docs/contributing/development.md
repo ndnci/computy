@@ -61,20 +61,33 @@ need testing on physical machines.
 | --- | --- | --- |
 | **Computy checks and packages** (`checks.yml`) | Pull requests and pushes to `main` that touch code | Format, clippy, tests and packages on Linux, Windows, Intel Mac and Apple Silicon |
 | **Release downloads** (`release.yml`) | A published GitHub release | Validates versions and changelog, builds every platform and attaches the installers |
-| **Screenshots** (`screenshots.yml`) | Pushes to `main` that touch the interface, its translations or the demo data; manual runs | Captures every screen, light and dark, and commits them |
+| **Screenshots** (`screenshots.yml`) and **Publish screenshots** (`screenshots-publish.yml`) | Pull requests and pushes to `main` that touch the interface, its translations or the demo data | Capture every screen, light and dark; preview the changed ones in the pull request; update the README and site images |
 | **Documentation site** (`docs.yml`) | Pushes to `main` that touch `docs/` or the changelog; manual runs | Builds this site and publishes it to GitHub Pages |
 
-Documentation-only changes never start the four-platform Rust build.
+Pull requests must pass the **CI ok** check before they can be merged; documentation-only
+changes skip the four-platform Rust build, so their check completes in seconds.
 
 ## Screenshots
 
-The images in the README and on this site are never taken on a contributor's computer. The
-**Screenshots** workflow builds the desktop application in the GPUI container, starts it in its
-deterministic capture mode on a headless Wayland compositor, and loads
-`scripts/screenshots/demo-fixture.json` — a fictional machine with no personal data. Every screen
-is captured in English, light and dark, by `scripts/screenshots/capture.py`;
-`scripts/screenshots/presentation.py` composes the diagonal light/dark image at the top of the
-README. The new images are committed to `docs/public/screenshots` only when they changed.
+The images in the README and on this site are never taken on a contributor's computer, and
+never committed to `main`.
+
+- **Screenshots** builds the desktop application in the GPUI container, starts it in its
+  deterministic capture mode on a headless Wayland compositor and loads
+  `scripts/screenshots/demo-fixture.json` — a fictional machine with no personal data. Every
+  screen is captured in English, light and dark, by `scripts/screenshots/capture.py`. It runs
+  without write access (safe for forks) and uploads the images as an artifact.
+- **Publish screenshots** stores them on the orphan `screenshots` branch, rewritten as a single
+  commit so that it never grows:
+  - `current/` holds the screens of `main`, plus the light/dark presentation image composed by
+    `scripts/screenshots/presentation.py`. The README links to these files and the
+    documentation workflow copies them into the site.
+  - `pr-<n>/` holds the previews of pull request `<n>`. Its description gets a section listing
+    only the screens that are new or changed, as before / after / pixel difference
+    (`scripts/screenshots/publish.py`, with a tolerance for anti-aliasing noise). The previews
+    are removed when the pull request is merged or closed.
+- After a merge, if `main` has exactly the tree the pull request was captured from, its images
+  are reused instead of building again.
 
 To add a screen, add it to `SCREENS` in `capture.py` and reference it with
 `<Screenshot name="…" alt="…" />` in a page. To reproduce locally (needs Docker):
@@ -91,7 +104,8 @@ the interface against the pre-migration baseline; see [Validation](../project/va
 
 ```sh
 npm --prefix docs ci
-npm --prefix docs run dev      # http://localhost:5173/computy/
+sh scripts/screenshots/fetch.sh  # the current screens, from the screenshots branch
+npm --prefix docs run dev        # http://localhost:5173/computy/
 ```
 
 Project documentation is maintained in English. User-facing changes go in the root

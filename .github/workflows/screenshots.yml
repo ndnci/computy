@@ -1,13 +1,25 @@
-# Takes the screenshots shown in the README and the documentation site: the desktop
-# application in its deterministic capture mode on a headless Wayland compositor, in
-# English, light and dark, over a fictional demo machine (scripts/screenshots/demo-fixture.json).
-# Whenever the interface, its translations or the demo data change on main, the new images
-# are committed to docs/public/screenshots, so the README always shows the current version.
-# Documentation-only changes do not start it, and its own commit does not start it again.
+# Captures the screens of the desktop application, in English, light and dark, from the
+# fictional demo machine (scripts/screenshots/demo-fixture.json). Runs only when the interface,
+# its translations, the demo data or the capture scripts change: on pull requests (previews in
+# the PR description) and after a merge to main (the README and documentation images).
+#
+# This workflow has no write access, so it is safe for pull requests from forks: it uploads the
+# images as an artifact and "Publish screenshots" (screenshots-publish.yml) stores them on the
+# `screenshots` branch. Nothing is ever committed to main.
 name: Screenshots
 
 on:
-  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - 'native/**'
+      - 'locales/**'
+      - 'vendor/**'
+      - 'Dockerfile'
+      - 'scripts/gpui-docker.sh'
+      - 'scripts/screenshots/**'
+      - 'scripts/visual/capture-gpui.py'
+      - '.github/workflows/screenshots*.yml'
   push:
     branches: [main]
     paths:
@@ -19,64 +31,65 @@ on:
       - 'scripts/gpui-docker.sh'
       - 'scripts/screenshots/**'
       - 'scripts/visual/capture-gpui.py'
-      - '.github/workflows/screenshots.yml'
+      - '.github/workflows/screenshots*.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: screenshots
+  group: screenshots-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   capture:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    permissions:
-      contents: write
-      actions: write
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      # After a merge, the pull request's preview already shows this exact tree when the branch
+      # was up to date: reuse it instead of building again.
+      - name: Reuse the pull request's captures
+        id: reuse
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/captures"
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty' || true)
+          [ -n "$pr" ] && git fetch -q --depth 1 origin screenshots || exit 0
+          # Only previews captured from a branch of this repository are reused, never a fork's.
+          tree=$(git show "FETCH_HEAD:pr-$pr/meta.json" 2>/dev/null |
+            python3 -c 'import json, sys; m = json.load(sys.stdin); print(m["tree"] if m.get("trusted") else "")' || true)
+          if [ -n "$tree" ] && [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then
+            git archive FETCH_HEAD "pr-$pr/after" | tar -x -C "$RUNNER_TEMP"
+            mv "$RUNNER_TEMP/pr-$pr/after/"*.png "$RUNNER_TEMP/captures/"
+            echo "Reusing the captures of #$pr."
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/cache@v4
+        if: steps.reuse.outputs.done != 'true'
         with:
           path: desktop/target
           key: screenshots-${{ hashFiles('desktop/Cargo.lock', 'native/Cargo.lock', 'Dockerfile') }}
           restore-keys: screenshots-
       - name: Build the desktop application in the GPUI toolchain container
+        if: steps.reuse.outputs.done != 'true'
         run: scripts/gpui-docker.sh cargo build --locked --release --manifest-path desktop/Cargo.toml
       - name: Capture the screens
-        run: scripts/gpui-docker.sh python3 scripts/screenshots/capture.py --binary desktop/target/release/computy --output desktop/target/screenshots
-      - name: Compose the presentation image
+        if: steps.reuse.outputs.done != 'true'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-pil
-          python3 scripts/screenshots/presentation.py \
-            desktop/target/screenshots/overview-light.png desktop/target/screenshots/overview-dark.png \
-            desktop/target/screenshots/presentation.png
+          scripts/gpui-docker.sh python3 scripts/screenshots/capture.py \
+            --binary desktop/target/release/computy --output desktop/target/screenshots
+          mkdir -p "$RUNNER_TEMP/captures"
+          cp desktop/target/screenshots/*.png "$RUNNER_TEMP/captures/"
+      - name: Describe the capture
+        run: |
+          printf '{"tree": "%s"}\n' "$(git rev-parse 'HEAD^{tree}')" > "$RUNNER_TEMP/captures/meta.json"
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: screenshots
-          path: desktop/target/screenshots
-          if-no-files-found: ignore
-      - name: Commit the new images and republish the documentation
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp desktop/target/screenshots/*.png docs/public/screenshots/
-          git add docs/public/screenshots
-          if git diff --cached --quiet; then
-            echo "The screenshots did not change."
-            exit 0
-          fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "docs(screenshots): update from ${GITHUB_SHA::7}"
-          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          # main may have moved during the capture: the images go on top of it.
-          git fetch -q "$remote" main
-          git rebase -q FETCH_HEAD
-          git push -q "$remote" HEAD:main
-          gh workflow run docs.yml --ref main
+          path: ${{ runner.temp }}/captures
+          retention-days: 7

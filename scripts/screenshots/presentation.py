@@ -42,8 +42,7 @@ def spaced(draw, xy, text, fnt, fill, spacing=3.2, anchor_right=False):
     return total
 
 
-def main() -> None:
-    light_path, dark_path, out_path = sys.argv[1:4]
+def compose(light_path: str, dark_path: str, out_path: str) -> None:
     canvas = Image.new("RGB", (W, H), BACKGROUND)
     # A soft wash of the brand colour in the top right corner.
     glow = Image.new("L", (W, H), 0)
@@ -114,4 +113,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    compose(*sys.argv[1:4])

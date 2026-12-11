@@ -1,5 +1,7 @@
 name: Computy checks and packages
-# Documentation, README and screenshot changes do not need the four-platform Rust build.
+# Pull requests always run this workflow, so that its required "CI ok" check always reports;
+# the "changes" job skips the four-platform build when only documentation, README or screenshot
+# files changed. Pushes to main skip it for those files as well.
 on:
   push:
     branches: [main]
@@ -8,14 +10,8 @@ on:
       - '**.md'
       - 'scripts/screenshots/**'
       - '.github/workflows/docs.yml'
-      - '.github/workflows/screenshots.yml'
+      - '.github/workflows/screenshots*.yml'
   pull_request:
-    paths-ignore:
-      - 'docs/**'
-      - '**.md'
-      - 'scripts/screenshots/**'
-      - '.github/workflows/docs.yml'
-      - '.github/workflows/screenshots.yml'
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -24,8 +20,31 @@ concurrency:
   group: computy-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
+          if grep -Ev '^(docs/|scripts/screenshots/|\.github/workflows/(docs|screenshots[^/]*)\.yml$)|\.md$' files.txt; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Only documentation and screenshot files changed."
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
   native-and-desktop:
     name: ${{ matrix.platform }}
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -80,3 +99,15 @@ jobs:
           path: release-assets/*
           if-no-files-found: error
           retention-days: 1
+  ok:
+    name: CI ok
+    needs: [changes, native-and-desktop]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Every needed job succeeded or was skipped
+        run: |
+          if [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = true ]; then
+            echo "A required job failed or was cancelled."
+            exit 1
+          fi
