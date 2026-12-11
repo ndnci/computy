@@ -42,7 +42,7 @@ auto-launch = { version = "0.5", optional = true }
 windows-sys = { version = "0.61", features = ["Win32_System_Memory", "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Power"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-zbus = "5.9"
+zbus = "6.6"
 
 [profile.release]
 lto = true
