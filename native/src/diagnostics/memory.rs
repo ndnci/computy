@@ -49,7 +49,7 @@ impl ResidentBuffer {
         let mut words = Vec::new();
         words
             .try_reserve_exact(bytes / 8)
-            .map_err(|_| "Allocation mémoire refusée.")?;
+            .map_err(|_| "Memory allocation refused.")?;
         words.resize(bytes / 8, 0);
         #[cfg(unix)]
         // SAFETY: pointer and length describe the live, initialized allocation.
@@ -92,11 +92,11 @@ pub fn run(mib: usize, passes: usize, cancel: &AtomicBool, progress: &dyn Fn(f64
     let started = Instant::now();
     let mut check = Check::new("memory-patterns", Status::Unavailable, "");
     check.component = "memory".into();
-    check.name = "Intégrité mémoire · motifs & inversions".into();
+    check.name = "Memory integrity · patterns & inversions".into();
     check.limitations = vec![
-        "Test en espace utilisateur : seule l’allocation indiquée est vérifiée, pas toute la RAM physique.".into(),
-        "Les caches CPU restent actifs ; ce contrôle ne remplace pas un test autonome au démarrage.".into(),
-        "Une erreur peut aussi provenir du contrôleur mémoire, du CPU ou de ses réglages.".into(),
+        "User-space test: only the requested allocation is checked, not all physical RAM.".into(),
+        "CPU caches stay active; this check does not replace a standalone test at startup.".into(),
+        "An error can also come from the memory controller, the CPU or its settings.".into(),
     ];
     let mut buffer = match ResidentBuffer::new(mib * 1024 * 1024) {
         Ok(buffer) => buffer,
@@ -106,16 +106,16 @@ pub fn run(mib: usize, passes: usize, cancel: &AtomicBool, progress: &dyn Fn(f64
         }
     };
     if !buffer.locked {
-        check.limitations.push(
-            "Verrouillage physique refusé : certaines pages peuvent passer par le swap.".into(),
-        );
+        check
+            .limitations
+            .push("Physical locking refused: some pages may be swapped out.".into());
     }
     let names = [
-        "Adresses virtuelles",
-        "Inversions · zéros / uns",
-        "Inversions · damier",
-        "Motifs pseudo-aléatoires",
-        "Bits mobiles",
+        "Virtual addresses",
+        "Inversions · zeros / ones",
+        "Inversions · checkerboard",
+        "Pseudo-random patterns",
+        "Walking bits",
     ];
     let mut result = Verification::default();
     let mut patterns = 0;
@@ -174,18 +174,18 @@ pub fn run(mib: usize, passes: usize, cancel: &AtomicBool, progress: &dyn Fn(f64
         Status::Cancelled
     };
     check.message = if result.errors > 0 {
-        format!("{} incohérence(s) détectée(s).", result.errors)
+        format!("{} inconsistency(ies) detected.", result.errors)
     } else if complete {
-        "Aucune incohérence dans la zone testée.".into()
+        "No inconsistency in the tested area.".into()
     } else {
-        "Test interrompu ; contrôle incomplet.".into()
+        "Test interrupted; incomplete check.".into()
     };
     check.duration_ms = started.elapsed().as_millis() as u64;
     check.metrics = json!({"allocated_bytes":buffer.words.len()*8,"verified_bytes":verified_words*8,
         "errors":result.errors,"first_error":result.first_error,"patterns_completed":patterns,
         "patterns_planned":passes*names.len(),"passes_completed":patterns/names.len(),"locked":buffer.locked});
     if complete {
-        progress(1.0, "Mémoire vérifiée");
+        progress(1.0, "Memory checked");
     }
     check
 }

@@ -96,13 +96,8 @@ pub fn command(program: &str, args: &[&str], timeout: Duration) -> Result<Comman
         use std::os::windows::process::CommandExt;
         cmd.creation_flags(0x08000000);
     }
-    let mut child = cmd
-        .spawn()
-        .map_err(|_| format!("{program} indisponible."))?;
-    let stdout = child
-        .stdout
-        .take()
-        .ok_or("Sortie de commande indisponible.")?;
+    let mut child = cmd.spawn().map_err(|_| format!("{program} unavailable."))?;
+    let stdout = child.stdout.take().ok_or("Command output unavailable.")?;
     let reader = thread::spawn(move || {
         let mut data = Vec::new();
         stdout
@@ -118,13 +113,13 @@ pub fn command(program: &str, args: &[&str], timeout: Duration) -> Result<Comman
             _ => {
                 let _ = child.kill();
                 let _ = child.wait();
-                break Err(format!("{program} : délai dépassé."));
+                break Err(format!("{program}: timed out."));
             }
         }
     };
     let bytes = reader
         .join()
-        .map_err(|_| "Erreur de lecture de commande.")?
+        .map_err(|_| "Could not read the command output.")?
         .map_err(|e| e.to_string())?;
     Ok(CommandOutput {
         code: status?,
@@ -207,7 +202,14 @@ pub fn parse_dmidecode(text: &str) -> MemoryInventory {
 fn platform_memory() -> MemoryInventory {
     let mut memory = match command("dmidecode", &["--type", "16,17"], Duration::from_secs(3)) {
         Ok(output) if output.code == 0 => parse_dmidecode(&output.stdout),
-        _ => MemoryInventory { source: "OS Linux".into(), notes: vec!["Détails SMBIOS non accessibles : dmidecode requiert généralement des droits administrateur.".into()], ..Default::default() },
+        _ => MemoryInventory {
+            source: "Linux OS".into(),
+            notes: vec![
+                "SMBIOS details not accessible: dmidecode usually requires administrator rights."
+                    .into(),
+            ],
+            ..Default::default()
+        },
     };
     let counters = std::fs::read_dir("/sys/devices/system/edac/mc")
         .ok()
@@ -262,8 +264,8 @@ fn platform_memory() -> MemoryInventory {
     {
         Some(value) => parse_windows_memory(&value),
         None => MemoryInventory {
-            source: "OS Windows".into(),
-            notes: vec!["Les détails CIM/SMBIOS ne sont pas accessibles.".into()],
+            source: "Windows OS".into(),
+            notes: vec!["CIM/SMBIOS details are not accessible.".into()],
             ..Default::default()
         },
     }
@@ -311,7 +313,7 @@ pub fn parse_windows_memory(value: &Value) -> MemoryInventory {
                 Some(30) => "LPDDR4",
                 Some(34) => "DDR5",
                 Some(35) => "LPDDR5",
-                _ => "Inconnu",
+                _ => "Unknown",
             };
             memory.modules.push(MemoryModule {
                 locator: text("DeviceLocator"),
@@ -377,7 +379,7 @@ fn platform_memory() -> MemoryInventory {
         visit(&value, &mut memory.modules);
     }
     #[cfg(target_arch = "aarch64")]
-    memory.notes.push("Apple Silicon : mémoire unifiée intégrée, non remplaçable. La capacité maximale dépend du modèle ; elle n’est pas déduite de la capacité installée.".into());
+    memory.notes.push("Apple Silicon: integrated unified memory, not replaceable. The maximum capacity depends on the model; it is not inferred from the installed capacity.".into());
     memory
 }
 
@@ -398,9 +400,9 @@ pub fn collect() -> Inventory {
         memory.available_bytes,
         system.cgroup_limits().map(|limits| limits.free_memory),
     );
-    memory.notes.push("Capacité maximale : déclaration du firmware, à confirmer avec la documentation du fabricant.".into());
-    memory.notes.push("La vitesse nominale d’une barrette ne prouve pas la vitesse maximale prise en charge par la carte mère et le CPU. Les débits DDR sont exprimés en MT/s.".into());
-    memory.notes.push("Le format DIMM / SODIMM indique un module généralement remplaçable ; confirmez l’accès physique dans le manuel du modèle.".into());
+    memory.notes.push("Maximum capacity: declared by the firmware, to be confirmed with the manufacturer's documentation.".into());
+    memory.notes.push("A module's rated speed does not prove the maximum speed supported by the motherboard and the CPU. DDR transfer rates are given in MT/s.".into());
+    memory.notes.push("The DIMM / SODIMM form factor usually means a replaceable module; confirm physical access in the model's manual.".into());
     let cpu = system.cpus().first();
     let cpu = CpuInventory {
         name: cpu.map(|c| c.brand().into()).unwrap_or_default(),
@@ -469,7 +471,7 @@ pub fn collect() -> Inventory {
             String::new()
         }
     };
-    let host_name = System::host_name().unwrap_or_else(|| "Cet ordinateur".into());
+    let host_name = System::host_name().unwrap_or_else(|| "This computer".into());
     let machine_id = format!(
         "{:x}",
         Sha256::digest(format!("{host_name}|{model}|{}", cpu.name).as_bytes())
@@ -486,5 +488,5 @@ pub fn collect() -> Inventory {
     Inventory { runtime, captured_at: crate::domain::timestamp_ms(), machine_id, host_name, model, os: System::name().unwrap_or_default(), os_version: System::os_version().unwrap_or_default(),
         arch: std::env::consts::ARCH.into(), kernel: System::kernel_version().unwrap_or_default(), uptime_seconds: System::uptime(), memory, cpu, disks, temperatures,
         smart_available: command("smartctl", &["--version"], Duration::from_secs(2)).is_ok_and(|o| o.code == 0),
-        notes: vec!["Les informations décrivent la machine qui exécute le moteur natif. Dans une VM ou un conteneur, le matériel visible peut être virtuel.".into()] }
+        notes: vec!["This information describes the machine that runs the native engine. In a VM or a container, the visible hardware may be virtual.".into()] }
 }

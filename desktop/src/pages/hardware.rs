@@ -5,7 +5,7 @@ use crate::{
         self, ButtonKind, NoticeTone, button, check_card, component_summary, empty, neutral_badge,
         notice, notice_bold, rich, score, spinner, text_button,
     },
-    i18n::{tn, tp, tx},
+    i18n::{t, tn, tp, tx},
     intl,
     theme::{self, c, hex},
     ui::{icon, one_line, panel, spaced, text},
@@ -569,7 +569,11 @@ fn storage(app: &Computy) -> Vec<AnyElement> {
                                         format!(
                                             "{}{}",
                                             tx(&disk.file_system.to_uppercase()),
-                                            tx(if disk.removable { " · Amovible" } else { "" })
+                                            if disk.removable {
+                                                format!(" · {}", t("hardware.removable"))
+                                            } else {
+                                                String::new()
+                                            }
                                         ),
                                         11.,
                                         400.,

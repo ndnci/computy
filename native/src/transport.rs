@@ -5,7 +5,7 @@ pub fn dispatch(service: &Arc<AppService>, method: &str, params: &Value) -> Resu
     let id = || {
         params["id"]
             .as_str()
-            .ok_or_else(|| "Identifiant requis.".to_owned())
+            .ok_or_else(|| "Identifier required.".to_owned())
     };
     match method {
         "clean_sources" => Ok(crate::clean::sources()),
@@ -75,10 +75,10 @@ pub fn dispatch(service: &Arc<AppService>, method: &str, params: &Value) -> Resu
                 cpu_seconds: preferences.cpu_seconds,
                 ..RunOptions::default()
             });
-            let requested = params.as_object().ok_or("Options invalides.")?;
+            let requested = params.as_object().ok_or("Invalid options.")?;
             effective.as_object_mut().unwrap().extend(requested.clone());
-            let options: RunOptions = serde_json::from_value(effective)
-                .map_err(|e| format!("Options invalides : {e}"))?;
+            let options: RunOptions =
+                serde_json::from_value(effective).map_err(|e| format!("Invalid options: {e}"))?;
             Ok(json!({"id":service.start(options)?}))
         }
         "job" => Ok(json!(service.job(id()?)?)),
@@ -90,7 +90,7 @@ pub fn dispatch(service: &Arc<AppService>, method: &str, params: &Value) -> Resu
         "rename" => {
             service
                 .repository
-                .rename(id()?, params["label"].as_str().ok_or("Nom requis.")?)?;
+                .rename(id()?, params["label"].as_str().ok_or("Name required.")?)?;
             Ok(json!(true))
         }
         "delete" => {
@@ -103,15 +103,15 @@ pub fn dispatch(service: &Arc<AppService>, method: &str, params: &Value) -> Resu
         "preferences" => Ok(json!(crate::preferences::load(&service.data_root())?)),
         "save_preferences" => {
             let preferences = serde_json::from_value(params.clone())
-                .map_err(|e| format!("Préférences invalides : {e}"))?;
+                .map_err(|e| format!("Invalid preferences: {e}"))?;
             crate::preferences::save(&service.data_root(), &preferences)?;
             Ok(json!(preferences))
         }
         "compare" => {
             let ids: Vec<String> = serde_json::from_value(params["ids"].clone())
-                .map_err(|_| "Liste d’identifiants requise.".to_owned())?;
+                .map_err(|_| "List of identifiers required.".to_owned())?;
             crate::comparison::compare(service.repository.as_ref(), &ids)
         }
-        _ => Err("Commande non autorisée.".into()),
+        _ => Err("Command not allowed.".into()),
     }
 }

@@ -25,11 +25,20 @@ commits and locally built packages, not from previously published store releases
   presentation image and screenshots that follow the GitHub theme, with the
   details moved to the documentation site.
 - Documentation-only changes no longer start the four-platform build.
+- The engine, command line, MCP server and new reports write English text.
+  The interface still shows it in the selected language, and reports saved by
+  earlier versions keep displaying as before.
 
 ### Fixed
 
+- About sixty engine messages were shown in French whatever the language:
+  errors, preferences, report comparison and the Windows memory diagnostic.
+  They are now translated in every language, like the "Removable" disk label
+  and the "Report 2" column badge of the comparison.
 - English text garbled by machine translation: the comparison and overview
-  headings, the thorough diagnostic badge and an About sentence.
+  headings, the thorough diagnostic badge, an About sentence and the diagnostic
+  texts, such as "Byte-by-byte byte byte byte", "Writing Reasons" or "CCC
+  meters".
 - The Linux launcher entry and package description are in English, with the
   French launcher description kept as a translation.
 

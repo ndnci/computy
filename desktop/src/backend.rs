@@ -56,7 +56,7 @@ impl Backend {
             .len()
             > limit
         {
-            return Err("Requête trop volumineuse.".into());
+            return Err("Request too large.".into());
         }
         match self {
             Self::Live(service) => transport::dispatch(service, method, &params),
@@ -94,7 +94,7 @@ impl Fixture {
                 .reports
                 .get(params["id"].as_str().unwrap_or_default())
                 .cloned()
-                .ok_or_else(|| "Rapport introuvable.".into()),
+                .ok_or_else(|| "Report not found.".into()),
             "job" | "active" => Ok(self.job.clone().unwrap_or(Value::Null)),
             "save_preferences" => Ok(params.clone()),
             "start" => Ok(json!({"id": "visual-job"})),

@@ -39,7 +39,7 @@ class NativeBridge {
     this.closed = false;
   }
   start() {
-    if (this.closed) throw new Error('Le moteur est arrêté.');
+    if (this.closed) throw new Error('The engine is stopped.');
     if (this.child) return;
     const root = path.resolve(__dirname, '..');
     const binary = process.platform === 'win32' ? 'computy-cli.exe' : 'computy-cli';
@@ -52,9 +52,7 @@ class NativeBridge {
           ];
     const executable = candidates.find(existsSync);
     if (!executable)
-      throw new Error(
-        'Moteur Rust introuvable. Exécutez « npm run build:engine » puis relancez Computy.',
-      );
+      throw new Error('Rust engine not found. Run "npm run build:engine", then restart Computy.');
     const dataDir =
       this.options.dataDir || process.env.COMPUTY_DATA_DIR || path.join(root, '.computy');
     this.child = spawn(executable, ['--data-dir', dataDir, 'rpc'], {
@@ -74,16 +72,16 @@ class NativeBridge {
           ? request.reject(new Error(response.error))
           : request.resolve(response.result);
       } catch {
-        this.fail(new Error('Réponse du moteur invalide.'));
+        this.fail(new Error('Invalid engine response.'));
       }
     });
     child.stderr.on('data', (data) => {
       if (process.env.COMPUTY_DEBUG) process.stderr.write(data);
     });
-    child.on('error', (error) => this.fail(new Error(`Moteur inaccessible : ${error.message}`)));
+    child.on('error', (error) => this.fail(new Error(`Engine unreachable: ${error.message}`)));
     child.on('exit', () => {
       if (this.child === child) this.child = null;
-      this.fail(new Error('Le moteur natif s’est arrêté.'));
+      this.fail(new Error('The native engine stopped.'));
     });
   }
   fail(error) {
@@ -94,7 +92,7 @@ class NativeBridge {
     this.pending.clear();
   }
   call(method, params = {}) {
-    if (!METHODS.has(method)) return Promise.reject(new Error('Commande non autorisée.'));
+    if (!METHODS.has(method)) return Promise.reject(new Error('Command not allowed.'));
     try {
       this.start();
     } catch (error) {
@@ -104,7 +102,7 @@ class NativeBridge {
       const id = String(++this.sequence);
       const timeout = setTimeout(() => {
         this.pending.delete(id);
-        reject(new Error('Le moteur n’a pas répondu à temps.'));
+        reject(new Error('The engine did not respond in time.'));
       }, 60000);
       this.pending.set(id, { resolve, reject, timeout });
       this.child.stdin.write(JSON.stringify({ id, method, params }) + '\n', (error) => {
@@ -119,7 +117,7 @@ class NativeBridge {
   close() {
     this.closed = true;
     this.child?.stdin.end();
-    this.fail(new Error('Computy se ferme.'));
+    this.fail(new Error('Computy is closing.'));
   }
 }
 module.exports = { NativeBridge, METHODS };

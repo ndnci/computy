@@ -195,7 +195,7 @@ pub fn install(cx: &mut App) {
                     } else {
                         let updates = cx.global_mut::<Updates>();
                         updates.phase = Phase::Idle;
-                        updates.error = Some("Mise à jour installée : redémarrez Computy.".into());
+                        updates.error = Some("Update installed: restart Computy.".into());
                         cx.refresh_windows();
                     }
                 });

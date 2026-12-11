@@ -65,7 +65,7 @@ pub fn load(root: &Path) -> Result<Preferences, String> {
     }
     let metadata = std::fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
     if metadata.len() > 8192 || metadata.file_type().is_symlink() {
-        return Err("Préférences invalides.".into());
+        return Err("Invalid preferences.".into());
     }
     let preferences: Preferences =
         serde_json::from_slice(&std::fs::read(path).map_err(|e| e.to_string())?)
@@ -75,14 +75,14 @@ pub fn load(root: &Path) -> Result<Preferences, String> {
 }
 pub fn validate(preferences: &Preferences) -> Result<(), String> {
     if !["icon_text", "ring", "fill"].contains(&preferences.tray_style.as_str()) {
-        return Err("Style d’indicateur invalide.".into());
+        return Err("Invalid indicator style.".into());
     }
     if serde_json::to_vec(preferences)
         .map_err(|e| e.to_string())?
         .len()
         > 8192
     {
-        return Err("Préférences invalides.".into());
+        return Err("Invalid preferences.".into());
     }
     if preferences.tray_components.len() > 3
         || preferences
@@ -101,7 +101,7 @@ pub fn validate(preferences: &Preferences) -> Result<(), String> {
                 || preferences.tray_disks[..i].contains(item)
         })
     {
-        return Err("Indicateurs de la barre système invalides.".into());
+        return Err("Invalid system tray indicators.".into());
     }
     if preferences.battery_devices.len() > 16
         || preferences
@@ -121,7 +121,7 @@ pub fn validate(preferences: &Preferences) -> Result<(), String> {
                         .any(|d| d.id == device.id)
             })
     {
-        return Err("Appareils sans fil invalides.".into());
+        return Err("Invalid wireless devices.".into());
     }
     crate::domain::validate_options(&crate::domain::RunOptions {
         memory_mib: preferences.memory_mib,
@@ -131,7 +131,7 @@ pub fn validate(preferences: &Preferences) -> Result<(), String> {
         ..Default::default()
     })?;
     if !["system", "light", "dark"].contains(&preferences.theme.as_str()) {
-        return Err("Thème invalide.".into());
+        return Err("Invalid theme.".into());
     }
     if ![
         "system", "en", "fr", "es", "pt-BR", "de", "it", "nl", "pl", "ru", "uk", "tr", "ar", "hi",
@@ -139,7 +139,7 @@ pub fn validate(preferences: &Preferences) -> Result<(), String> {
     ]
     .contains(&preferences.language.as_str())
     {
-        return Err("Langue non prise en charge.".into());
+        return Err("Unsupported language.".into());
     }
     Ok(())
 }

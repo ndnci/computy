@@ -103,7 +103,7 @@ impl AppService {
             .as_ref()
             .filter(|j| j.id == id)
             .cloned()
-            .ok_or_else(|| "Diagnostic introuvable.".into())
+            .ok_or_else(|| "Diagnostic not found.".into())
     }
     pub fn active_job(&self) -> Option<Job> {
         self.job.lock().unwrap_or_else(|e| e.into_inner()).clone()
@@ -123,17 +123,17 @@ impl AppService {
         let job = guard
             .as_mut()
             .filter(|j| j.id == id && j.running)
-            .ok_or("Aucun diagnostic actif.")?;
+            .ok_or("No active diagnostic.")?;
         self.cancel.store(true, Ordering::Relaxed);
         job.cancel_requested = true;
-        job.phase = "Arrêt en cours…".into();
+        job.phase = "Stopping…".into();
         Ok(())
     }
     pub fn start(self: &Arc<Self>, options: RunOptions) -> Result<String, String> {
         validate_options(&options)?;
         let mut guard = self.job.lock().unwrap_or_else(|e| e.into_inner());
         if guard.as_ref().is_some_and(|j| j.running) {
-            return Err("Un diagnostic est déjà en cours.".into());
+            return Err("A diagnostic is already running.".into());
         }
         if let Some(previous) = self.worker.lock().unwrap_or_else(|e| e.into_inner()).take() {
             let _ = previous.join();
@@ -143,7 +143,7 @@ impl AppService {
             id: id.clone(),
             running: true,
             progress: 0.0,
-            phase: "Lecture du matériel…".into(),
+            phase: "Reading the hardware…".into(),
             component: "system".into(),
             checks: vec![],
             report: None,
@@ -160,8 +160,7 @@ impl AppService {
                 service.update(|job| {
                     job.running = false;
                     job.error = Some(
-                        "Le moteur a interrompu le diagnostic. Aucun succès n’a été enregistré."
-                            .into(),
+                        "The engine interrupted the diagnostic. No success was recorded.".into(),
                     );
                 });
             }
@@ -189,7 +188,7 @@ impl AppService {
         }) {
             Ok(file) => file,
             Err(_) => {
-                self.update(|job|{job.running=false;job.error=Some("Un autre processus Computy utilise déjà le moteur, ou son verrou est inaccessible.".into());});
+                self.update(|job|{job.running=false;job.error=Some("Another Computy process is already using the engine, or its lock is inaccessible.".into());});
                 return;
             }
         };
@@ -219,7 +218,7 @@ impl AppService {
                 let mut check = Check::new(
                     &format!("{component}-skipped-{stage}"),
                     Status::Cancelled,
-                    "Contrôle non exécuté après l’annulation.",
+                    "Check not run after the cancellation.",
                 );
                 check.component = component.into();
                 checks.push(check);
@@ -234,10 +233,10 @@ impl AppService {
                     let mut check = Check::new(
                         "memory-patterns",
                         Status::Unavailable,
-                        "Mémoire disponible insuffisante pour l’allocation demandée. Réduisez la taille du test.",
+                        "Not enough available memory for the requested allocation. Reduce the test size.",
                     );
                     check.component = "memory".into();
-                    check.name = "Intégrité mémoire".into();
+                    check.name = "Memory integrity".into();
                     vec![check]
                 } else {
                     vec![crate::diagnostics::memory::run(
@@ -252,10 +251,10 @@ impl AppService {
                 let mut check = Check::new(
                     "memory-ecc",
                     Status::Unavailable,
-                    "Compteurs ECC non exposés par ce système.",
+                    "ECC counters are not exposed by this system.",
                 );
                 check.component = "memory".into();
-                check.name = "Compteurs d’erreurs ECC".into();
+                check.name = "ECC error counters".into();
                 let corrected = inventory.memory.ecc_corrected;
                 let uncorrected = inventory.memory.ecc_uncorrected;
                 check.metrics = json!({"corrected":corrected,"uncorrected":uncorrected});
@@ -276,12 +275,14 @@ impl AppService {
                     let uncorrected = uncorrected
                         .map(|count| count.to_string())
                         .unwrap_or_else(|| "—".into());
-                    check.message = format!(
-                        "{corrected} erreur(s) corrigée(s), {uncorrected} non corrigée(s)."
-                    );
+                    check.message =
+                        format!("{corrected} corrected error(s), {uncorrected} uncorrected.");
                 }
-                check.limitations = vec!["Compteurs EDAC depuis le démarrage du système, pas uniquement pendant ce diagnostic.".into()];
-                progress(1.0, "Compteurs ECC lus");
+                check.limitations = vec![
+                    "EDAC counters since the system started, not only during this diagnostic."
+                        .into(),
+                ];
+                progress(1.0, "ECC counters read");
                 vec![check]
             });
         }
@@ -301,7 +302,7 @@ impl AppService {
                     let mut check = Check::new(
                         "disk-roundtrip",
                         Status::Unavailable,
-                        "Espace libre insuffisant ; une réserve de 256 Mio est conservée.",
+                        "Not enough free space; a 256 MiB reserve is kept.",
                     );
                     check.component = "storage".into();
                     vec![check]
@@ -335,7 +336,7 @@ impl AppService {
             schema_version: 1,
             id: self.active_job().unwrap().id,
             label: if options.label.trim().is_empty() {
-                "Diagnostic de l’ordinateur".into()
+                "Computer diagnostics".into()
             } else {
                 options.label.trim().into()
             },
@@ -351,13 +352,13 @@ impl AppService {
             .repository
             .save(&report)
             .err()
-            .map(|error| format!("Rapport non sauvegardé : {error}"));
+            .map(|error| format!("Report not saved: {error}"));
         self.update(|job| {
             job.progress = if completed { 1.0 } else { job.progress };
             job.phase = if completed {
-                "Diagnostic terminé".into()
+                "Diagnostic complete".into()
             } else {
-                "Diagnostic interrompu".into()
+                "Diagnostic interrupted".into()
             };
             job.checks = report.checks.clone();
             job.report = Some(report);
@@ -369,12 +370,12 @@ impl AppService {
         let unavailable = |message: &str| {
             let mut c = Check::new("smart", Status::Unavailable, message);
             c.component = "storage".into();
-            c.name = "Télémétrie SMART / NVMe".into();
+            c.name = "SMART / NVMe telemetry".into();
             vec![c]
         };
         if !inventory.smart_available {
             return unavailable(
-                "smartctl absent : installez smartmontools pour lire les indicateurs des disques.",
+                "smartctl missing: install smartmontools to read the disk indicators.",
             );
         }
         let scan = inventory::command("smartctl", &["--scan", "--json"], Duration::from_secs(4))
@@ -386,7 +387,7 @@ impl AppService {
             .filter(|d| !d.is_empty())
         else {
             return unavailable(
-                "Aucun disque SMART accessible. Vérifiez les droits et le contrôleur de stockage.",
+                "No accessible SMART disk. Check the permissions and the storage controller.",
             );
         };
         let mut checks = vec![];
@@ -417,7 +418,7 @@ impl AppService {
                             json!(if output.code < 0 { 7 } else { output.code });
                         crate::diagnostics::smart::parse_smart(&value)
                     }
-                    Err(_) => unavailable("Sortie smartctl illisible.").remove(0),
+                    Err(_) => unavailable("Unreadable smartctl output.").remove(0),
                 },
                 Err(message) => unavailable(&message).remove(0),
             };
@@ -428,11 +429,11 @@ impl AppService {
         }
         if devices.len() > 16 {
             checks.extend(unavailable(
-                "Plus de 16 périphériques détectés ; seuls les 16 premiers ont été interrogés.",
+                "More than 16 devices detected; only the first 16 were queried.",
             ));
         }
         if checks.is_empty() {
-            unavailable("Lecture SMART interrompue ou périphériques indisponibles.")
+            unavailable("SMART reading interrupted or devices unavailable.")
         } else {
             checks
         }

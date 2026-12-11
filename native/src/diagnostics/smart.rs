@@ -2,13 +2,13 @@ use crate::domain::{Check, Status};
 use serde_json::{Value, json};
 
 pub fn parse_smart(value: &Value) -> Check {
-    let mut result = Check::new("smart", Status::Unavailable, "État SMART indisponible.");
+    let mut result = Check::new("smart", Status::Unavailable, "SMART status unavailable.");
     result.component = "storage".into();
-    result.name = "Télémétrie SMART / NVMe".into();
+    result.name = "SMART / NVMe telemetry".into();
     result.limitations = vec![
-        "SMART est un indicateur déclaré par le disque, pas une garantie contre une panne future."
+        "SMART is an indicator reported by the disk, not a guarantee against future failure."
             .into(),
-        "Les adaptateurs USB et contrôleurs RAID peuvent masquer la télémétrie.".into(),
+        "USB adapters and RAID controllers can hide the telemetry.".into(),
     ];
     let exit = value
         .pointer("/smartctl/exit_status")
@@ -54,25 +54,25 @@ pub fn parse_smart(value: &Value) -> Check {
     {
         result.status = Status::Failed;
         result.message =
-            "Le disque signale une anomalie : sauvegardez vos données et examinez le rapport."
-                .into();
+            "The disk reports a problem: back up your data and review the report.".into();
     } else if exit & 7 != 0 {
         result.message =
-            "Lecture SMART refusée ou incomplète ; vérifiez l’outil et les droits d’accès.".into();
+            "SMART reading refused or incomplete; check the tool and the access permissions."
+                .into();
     } else if exit & 0b11100000 != 0 || wear.is_some_and(|w| w >= 100) || reallocated > 0 {
         result.status = Status::Warning;
-        result.message = "SMART signale de l’usure ou un historique d’erreurs à examiner.".into();
+        result.message =
+            "SMART reports wear or a history of errors that needs a closer look.".into();
     } else if health == Some(true)
         || nvme.is_some_and(|n| n.get("critical_warning").and_then(Value::as_u64) == Some(0))
     {
         result.status = Status::Passed;
-        result.message = "Aucune alerte dans les indicateurs SMART disponibles.".into();
+        result.message = "No warning in the available SMART indicators.".into();
     }
     if exit & 7 != 0 {
-        result.limitations.push(
-            "Certaines commandes SMART ont échoué ; les données de télémétrie sont incomplètes."
-                .into(),
-        );
+        result
+            .limitations
+            .push("Some SMART commands failed; the telemetry data is incomplete.".into());
     }
     result
 }
