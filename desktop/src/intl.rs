@@ -217,7 +217,7 @@ pub fn duration(locale: &str, ms: f64) -> String {
 /// Binary byte quantities; French uses octets (o, Kio…).
 pub fn bytes(locale: &str, value: Option<f64>, digits: usize) -> String {
     let Some(value) = value.filter(|v| v.is_finite()) else {
-        return crate::i18n::t("Non communiqué");
+        return crate::i18n::t("common.not_reported");
     };
     let units: [&str; 5] = if locale == "fr" {
         ["o", "Kio", "Mio", "Gio", "Tio"]

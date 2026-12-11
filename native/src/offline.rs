@@ -35,15 +35,15 @@ pub fn parse_windows_event(event: &Value, since: u64) -> Option<Check> {
         "windows-boot-memory",
         status,
         match status {
-            Status::Passed => "Windows ne signale aucune erreur dans ce diagnostic au démarrage.",
-            Status::Failed => "Le diagnostic mémoire de Windows signale des erreurs matérielles.",
-            _ => "Le résultat Windows indique un diagnostic incomplet.",
+            Status::Passed => "Windows reports no error in this startup diagnostic.",
+            Status::Failed => "The Windows memory diagnostic reports hardware errors.",
+            _ => "The Windows result indicates an incomplete diagnostic.",
         },
     );
     check.component = "memory".into();
-    check.name = "Diagnostic mémoire Windows · au démarrage".into();
+    check.name = "Windows Memory Diagnostic · at startup".into();
     check.metrics = event.clone();
-    check.limitations=vec!["Résultat importé du journal système Windows, distinct du moteur de motifs Computy.".into(),"L’événement doit être postérieur à la demande. Sa couverture physique n’est pas déduite du seul code de réussite.".into(),"Le matériel est inventorié au retour dans l’OS ; il n’est pas mesuré par Computy pendant le test autonome.".into()];
+    check.limitations=vec!["Result imported from the Windows system log, separate from Computy's pattern engine.".into(),"The event must come after the request. Its physical coverage is not inferred from the success code alone.".into(),"The hardware is inventoried on return to the OS; Computy does not measure it during the standalone test.".into()];
     Some(check)
 }
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -63,10 +63,10 @@ fn read(root: &Path) -> Result<State, String> {
     }
     let metadata = std::fs::symlink_metadata(&path).map_err(|e| e.to_string())?;
     if metadata.len() > 65536 || metadata.file_type().is_symlink() {
-        return Err("État du diagnostic au démarrage invalide.".into());
+        return Err("Invalid startup diagnostic state.".into());
     }
     serde_json::from_slice(&std::fs::read(path).map_err(|e| e.to_string())?)
-        .map_err(|_| "État du diagnostic au démarrage illisible.".into())
+        .map_err(|_| "Unreadable startup diagnostic state.".into())
 }
 fn write(root: &Path, state: &State) -> Result<(), String> {
     std::fs::create_dir_all(root).map_err(|e| e.to_string())?;
@@ -111,9 +111,7 @@ pub fn prepare(service: &Arc<AppService>) -> Result<(), String> {
     #[cfg(target_os = "linux")]
     {
         if service.active_job().is_some_and(|job| job.running) {
-            return Err(
-                "Terminez le diagnostic en cours avant de préparer un test au démarrage.".into(),
-            );
+            return Err("Finish the running diagnostic before preparing a startup test.".into());
         }
         crate::linux_boot::request("schedule").map(|_| ())
     }
@@ -121,14 +119,11 @@ pub fn prepare(service: &Arc<AppService>) -> Result<(), String> {
     {
         if !cfg!(target_os = "windows") {
             return Err(
-                "La planification via le diagnostic système n’est disponible que sous Windows."
-                    .into(),
+                "Scheduling through the system diagnostic is only available on Windows.".into(),
             );
         }
         if service.active_job().is_some_and(|j| j.running) {
-            return Err(
-                "Terminez le diagnostic en cours avant de préparer un test au démarrage.".into(),
-            );
+            return Err("Finish the running diagnostic before preparing a startup test.".into());
         }
         let root = service.data_root();
         let mut state = read(&root)?;
@@ -147,7 +142,7 @@ pub fn collect(service: &Arc<AppService>) -> Result<Value, String> {
     {
         let _ = service;
         Ok(
-            json!({"imported":false,"reason":"Résultats système automatiques disponibles sous Windows uniquement."}),
+            json!({"imported":false,"reason":"Automatic system results are only available on Windows."}),
         )
     }
     #[cfg(target_os = "windows")]
@@ -159,7 +154,7 @@ pub fn collect(service: &Arc<AppService>) -> Result<Value, String> {
             return Ok(json!({"imported":false}));
         };
         if service.active_job().is_some_and(|j| j.running) {
-            return Ok(json!({"imported":false,"reason":"Un diagnostic est en cours."}));
+            return Ok(json!({"imported":false,"reason":"A diagnostic is running."}));
         }
         let script = r#"[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new(); $items=@(Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Microsoft-Windows-MemoryDiagnostics-Results'} -MaxEvents 32 -ErrorAction Stop | ForEach-Object { $x=[xml]$_.ToXml();$d=@{};foreach($n in $x.Event.EventData.Data){if($n.Name){$d[$n.Name]=[string]$n.'#text'}};[pscustomobject]@{provider=$_.ProviderName;event_id=$_.Id;record_id=$_.RecordId;created_at=([DateTimeOffset]$_.TimeCreated).ToUnixTimeMilliseconds();completion_type=[string]$x.Event.UserData.Results.CompletionType;num_bad_pages=$d['NumBadPages'];message=$_.Message;xml=$_.ToXml()} });ConvertTo-Json -InputObject $items -Depth 6 -Compress"#;
         let output = crate::inventory::command(
@@ -175,11 +170,11 @@ pub fn collect(service: &Arc<AppService>) -> Result<Value, String> {
         )?;
         if output.code != 0 {
             return Ok(
-                json!({"imported":false,"reason":"Journal système absent ou accès refusé. Aucun résultat n’est déduit."}),
+                json!({"imported":false,"reason":"System log missing or access denied. No result is inferred."}),
             );
         }
         let events: Vec<Value> =
-            serde_json::from_str(&output.stdout).map_err(|_| "Journal Windows illisible.")?;
+            serde_json::from_str(&output.stdout).map_err(|_| "Unreadable Windows log.")?;
         let candidate = events
             .iter()
             .filter(|event| {
@@ -191,22 +186,24 @@ pub fn collect(service: &Arc<AppService>) -> Result<Value, String> {
             });
         let Some((event, check)) = candidate else {
             return Ok(
-                json!({"imported":false,"reason":"En attente d’un événement Windows postérieur à votre demande."}),
+                json!({"imported":false,"reason":"Waiting for a Windows event after your request."}),
             );
         };
         let inventory = service.inventory(true);
         if inventory.machine_id != pending.machine_id {
-            return Err("L’identité de la machine a changé. Le résultat n’a pas été associé automatiquement.".into());
+            return Err(
+                "The machine identity changed. The result was not linked automatically.".into(),
+            );
         }
-        let timestamp = event["created_at"].as_u64().ok_or("Horodatage absent.")?;
+        let timestamp = event["created_at"].as_u64().ok_or("Timestamp missing.")?;
         let record = event["record_id"]
             .as_u64()
-            .ok_or("Identifiant d’événement absent.")?;
+            .ok_or("Event identifier missing.")?;
         let report = Report {
             source: "windows_memory_diagnostic".into(),
             schema_version: 1,
             id: format!("{timestamp}-0-{record}"),
-            label: "Mémoire · test Windows au démarrage".into(),
+            label: "Memory · Windows startup test".into(),
             created_at: timestamp,
             duration_ms: 0,
             completed: check.status != Status::Unavailable,
@@ -216,7 +213,7 @@ pub fn collect(service: &Arc<AppService>) -> Result<Value, String> {
                 passes: 0,
                 disk_mib: 0,
                 cpu_seconds: 0,
-                label: "Diagnostic mémoire Windows".into(),
+                label: "Windows Memory Diagnostic".into(),
             },
             inventory,
             summary: summarize(std::slice::from_ref(&check)),

@@ -10,15 +10,11 @@ use std::{
 
 pub fn run(seconds: u64, cancel: &AtomicBool, progress: &dyn Fn(f64, &str)) -> Check {
     let started = Instant::now();
-    let mut check = Check::new(
-        "cpu-known-answers",
-        Status::Cancelled,
-        "Contrôle interrompu.",
-    );
+    let mut check = Check::new("cpu-known-answers", Status::Cancelled, "Check interrupted.");
     check.component = "cpu".into();
-    check.name = "Calculs vérifiés · SHA-256 & entiers".into();
-    check.limitations = vec!["Contrôle de calcul borné : ne couvre pas toutes les instructions, le GPU ou la stabilité thermique prolongée.".into(),
-        "Un résultat correct pendant ce test ne certifie pas l’absence de défaut matériel.".into()];
+    check.name = "Verified calculations · SHA-256 & integers".into();
+    check.limitations = vec!["Bounded calculation check: it does not cover every instruction, the GPU or long-term thermal stability.".into(),
+        "A correct result during this test does not prove that the hardware is free of defects.".into()];
     if cancel.load(Ordering::Relaxed) {
         return check;
     }
@@ -57,7 +53,7 @@ pub fn run(seconds: u64, cancel: &AtomicBool, progress: &dyn Fn(f64, &str)) -> C
         while Instant::now() < deadline && !cancel.load(Ordering::Relaxed) {
             progress(
                 (started.elapsed().as_secs_f64() / seconds as f64).min(1.0),
-                "Calculs parallèles et comparaison des résultats",
+                "Parallel calculations and result comparison",
             );
             thread::sleep(Duration::from_millis(80));
         }
@@ -74,12 +70,12 @@ pub fn run(seconds: u64, cancel: &AtomicBool, progress: &dyn Fn(f64, &str)) -> C
         Status::Passed
     };
     check.message = match check.status {
-        Status::Passed => "Tous les calculs vérifiés correspondent aux valeurs attendues.".into(),
-        Status::Failed => format!("{errors} erreur(s) de calcul détectée(s)."),
-        Status::Unavailable => "Aucun calcul terminé ; résultat indisponible.".into(),
-        _ => "Contrôle interrompu ; résultat incomplet.".into(),
+        Status::Passed => "Every verified calculation matches the expected values.".into(),
+        Status::Failed => format!("{errors} calculation error(s) detected."),
+        Status::Unavailable => "No calculation completed; result unavailable.".into(),
+        _ => "Check interrupted; incomplete result.".into(),
     };
     check.duration_ms = started.elapsed().as_millis() as u64;
-    check.metrics = json!({"workers":workers,"iterations":iterations,"errors":errors,"hashed_bytes":iterations*1_000_000,"algorithm":"SHA-256 KAT million-a + somme entière 0..9999"});
+    check.metrics = json!({"workers":workers,"iterations":iterations,"errors":errors,"hashed_bytes":iterations*1_000_000,"algorithm":"SHA-256 KAT million-a + integer sum 0..9999"});
     check
 }

@@ -1750,7 +1750,7 @@ pub fn modal(
                                 Maintenance::Erase => {
                                     if service.active_job().is_some_and(|j| j.running) {
                                         return Err(
-                                            "Arrêtez le diagnostic avant de continuer.".to_owned()
+                                            "Stop the diagnostic before continuing.".to_owned()
                                         );
                                     }
                                     service.erase_data(true)

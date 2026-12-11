@@ -76,14 +76,14 @@ fn job(
     if kind == "running" {
         return json!({
             "id": "visual-job", "running": true, "progress": 0.42,
-            "phase": "Mémoire vive · motif 3 sur 8", "component": "memory",
+            "phase": "Pseudo-random patterns", "component": "memory",
             "checks": checks.as_array().map(|c| c.iter().take(1).cloned().collect::<Vec<_>>()).unwrap_or_default(),
             "report": null, "error": null, "cancel_requested": false
         });
     }
     json!({
         "id": report.as_ref().map(|r| r["id"].clone()).unwrap_or(json!("visual-job")),
-        "running": false, "progress": 1, "phase": "Terminé", "component": "",
+        "running": false, "progress": 1, "phase": "Diagnostic complete", "component": "",
         "checks": checks, "report": report, "error": null, "cancel_requested": false
     })
 }

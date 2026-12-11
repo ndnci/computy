@@ -10,9 +10,9 @@ Preferences are persisted by the Rust engine and shared with the CLI. The theme 
 
 Each language has one file, `locales/<language>.json`, mapping semantic English keys to text, for example `"settings.save_preferences": "Save preferences"`. Keys are named `section.name`: the section is the page or module that uses the message (`overview`, `settings`, `common` for shared labels, `engine.<module>` for engine messages). The interface calls `t`/`tp`/`tx` with these keys; a missing translation falls back to English, then to the key itself.
 
-`locales/fr.json` is the source catalog. The engine, its CLI, MCP and saved reports keep producing French text, so `tx` also translates French engine messages: exact messages through a reverse lookup of `fr.json`, and messages with `{name}` placeholders through templates built from the same file. Reports saved by earlier versions therefore still display in the selected language.
+`locales/fr.json` is the source catalog. The engine, its CLI, MCP and saved reports produce English text, so `tx` also translates engine messages: exact messages through a reverse lookup of `en.json`, and messages with `{name}` placeholders through templates built from the same file. Versions up to 0.4 wrote French text; `fr.json` is searched the same way, so reports they saved still display in the selected language.
 
-To add a message, add the key and French text to `locales/fr.json`, use the key in `desktop/src`, then add the other languages by hand or generate them (below).
+To add a message, add the key and French text to `locales/fr.json`, use the key in `desktop/src`, then add the other languages by hand or generate them (below). A message written by the engine is used as is in `native/src`: its text there must be exactly its `en.json` text.
 
 Translations start from local machine translation using open [Argos Translate](https://github.com/argosopentech/argos-translate) models, [CTranslate2](https://opennmt.net/CTranslate2/) and their tokenizers. Traditional Chinese is derived from Simplified Chinese with OpenCC. Model versions and hashes are recorded in `scripts/locales-models.lock.json`.
 

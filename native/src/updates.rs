@@ -104,11 +104,11 @@ pub fn checksum_for(manifest: &str, name: &str) -> Option<String> {
 /// installer exists for `platform`, the checksum manifest URL to fetch.
 pub fn parse_release(json: &str, platform: &str) -> Result<(Release, Option<String>), String> {
     let value: serde_json::Value =
-        serde_json::from_str(json).map_err(|_| "Données de version invalides.".to_owned())?;
+        serde_json::from_str(json).map_err(|_| "Invalid release data.".to_owned())?;
     let tag = value["tag_name"].as_str().unwrap_or_default();
     let version = tag.trim_start_matches('v').to_owned();
     if parse_version(&version).is_none() || value["draft"] == true || value["prerelease"] == true {
-        return Err("Aucune version publiée pour le moment.".into());
+        return Err("No release has been published yet.".into());
     }
     let assets = value["assets"].as_array().cloned().unwrap_or_default();
     let find = |name: &str| {
@@ -161,11 +161,11 @@ fn get_text(agent: &ureq::Agent, url: &str, limit: u64) -> Result<String, String
         .timeout(Duration::from_secs(20))
         .call()
         .map_err(|e| match e {
-            ureq::Error::Status(404, _) => "Aucune version publiée pour le moment.".to_owned(),
+            ureq::Error::Status(404, _) => "No release has been published yet.".to_owned(),
             ureq::Error::Status(code, _) => {
-                format!("Erreur du serveur de mises à jour (HTTP {code}).")
+                format!("Update server error (HTTP {code}).")
             }
-            ureq::Error::Transport(_) => "Serveur de mises à jour injoignable.".to_owned(),
+            ureq::Error::Transport(_) => "Update server unreachable.".to_owned(),
         })?;
     let mut text = String::new();
     response
@@ -178,7 +178,7 @@ fn get_text(agent: &ureq::Agent, url: &str, limit: u64) -> Result<String, String
 
 /// Query the latest release. Network only; nothing is downloaded or saved.
 pub fn latest() -> Result<Release, String> {
-    let platform = platform().ok_or("Mises à jour indisponibles pour cette plateforme.")?;
+    let platform = platform().ok_or("Updates are not available for this platform.")?;
     let agent = agent();
     let json = get_text(
         &agent,
@@ -248,21 +248,21 @@ pub fn download(asset: &Asset, directory: &Path) -> Result<PathBuf, String> {
         .file_name()
         .and_then(|n| n.to_str())
         .filter(|n| *n == asset.name && !n.starts_with('.'))
-        .ok_or("Nom d’installateur invalide.")?;
+        .ok_or("Invalid installer name.")?;
     if !asset.url.starts_with(&format!(
         "https://github.com/{REPOSITORY}/releases/download/"
     )) {
-        return Err("Emplacement de téléchargement inattendu.".into());
+        return Err("Unexpected download location.".into());
     }
     if asset.sha256.len() != 64 {
-        return Err("Somme de contrôle de l’installateur manquante.".into());
+        return Err("Missing installer checksum.".into());
     }
     std::fs::create_dir_all(directory).map_err(|e| e.to_string())?;
     let path = directory.join(name);
     let response = agent()
         .get(&asset.url)
         .call()
-        .map_err(|_| "Téléchargement échoué.".to_owned())?;
+        .map_err(|_| "Download failed.".to_owned())?;
     let mut reader = response.into_reader().take(MAX_INSTALLER + 1);
     let mut hasher = Sha256::new();
     let mut file = std::fs::File::create(&path).map_err(|e| e.to_string())?;
@@ -276,7 +276,7 @@ pub fn download(asset: &Asset, directory: &Path) -> Result<PathBuf, String> {
         total += read as u64;
         if total > MAX_INSTALLER {
             let _ = std::fs::remove_file(&path);
-            return Err("Installateur trop volumineux.".into());
+            return Err("Installer too large.".into());
         }
         hasher.update(&buffer[..read]);
         std::io::Write::write_all(&mut file, &buffer[..read]).map_err(|e| e.to_string())?;
@@ -289,7 +289,7 @@ pub fn download(asset: &Asset, directory: &Path) -> Result<PathBuf, String> {
         .collect();
     if digest != asset.sha256 {
         let _ = std::fs::remove_file(&path);
-        return Err("Somme de contrôle incorrecte : le téléchargement a été supprimé.".into());
+        return Err("Checksum mismatch: the download was deleted.".into());
     }
     Ok(path)
 }

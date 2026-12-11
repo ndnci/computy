@@ -109,25 +109,23 @@ pub fn validate_options(options: &RunOptions) -> Result<(), String> {
             .iter()
             .any(|c| !["memory", "storage", "cpu"].contains(&c.as_str()))
     {
-        return Err("Sélectionnez au moins un composant valide.".into());
+        return Err("Select at least one valid component.".into());
     }
     let mut unique = options.components.clone();
     unique.sort();
     unique.dedup();
     if unique.len() != options.components.len() {
-        return Err("Composants en double.".into());
+        return Err("Duplicate components.".into());
     }
     if !(16..=2048).contains(&options.memory_mib)
         || !(1..=8).contains(&options.passes)
         || !(16..=512).contains(&options.disk_mib)
         || !(1..=60).contains(&options.cpu_seconds)
     {
-        return Err(
-            "Limites : RAM 16–2048 Mio, 1–8 passes, fichier 16–512 Mio, CPU 1–60 s.".into(),
-        );
+        return Err("Limits: RAM 16–2048 MiB, 1–8 passes, file 16–512 MiB, CPU 1–60 s.".into());
     }
     if options.label.chars().count() > 100 {
-        return Err("Le nom doit contenir au maximum 100 caractères.".into());
+        return Err("The name must contain at most 100 characters.".into());
     }
     Ok(())
 }

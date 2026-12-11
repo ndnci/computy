@@ -42,12 +42,12 @@ pub fn run(root: &Path, mib: usize, cancel: &AtomicBool, progress: &dyn Fn(f64, 
     let started = Instant::now();
     let mut check = Check::new("disk-roundtrip", Status::Unavailable, "");
     check.component = "storage".into();
-    check.name = "Intégrité du fichier temporaire".into();
-    check.limitations = vec!["Vérifie uniquement un fichier sur le volume des données de Computy, pas tous les secteurs ni tous les disques.".into(),
-        "Les caches de l’OS et du contrôleur peuvent influencer les mesures. Ce contrôle n’est pas un benchmark matériel.".into()];
+    check.name = "Temporary file integrity".into();
+    check.limitations = vec!["Checks only one file on the volume that holds Computy's data, not every sector or every disk.".into(),
+        "OS and controller caches can influence the measurements. This check is not a hardware benchmark.".into()];
     if cancel.load(Ordering::Relaxed) {
         check.status = Status::Cancelled;
-        check.message = "Test interrompu.".into();
+        check.message = "Test interrupted.".into();
         return check;
     }
     if let Err(error) = std::fs::create_dir_all(root) {
@@ -58,7 +58,7 @@ pub fn run(root: &Path, mib: usize, cancel: &AtomicBool, progress: &dyn Fn(f64, 
         match ScratchFile::create(root.join(format!("computy-{}.scratch", new_id()))) {
             Ok(created) => created,
             Err(error) => {
-                check.message = format!("Test non conclu : {error}");
+                check.message = format!("Test inconclusive: {error}");
                 check.duration_ms = started.elapsed().as_millis() as u64;
                 return check;
             }
@@ -80,7 +80,10 @@ pub fn run(root: &Path, mib: usize, cancel: &AtomicBool, progress: &dyn Fn(f64, 
             }
             pattern(&mut expected, block);
             file.write_all(&expected).map_err(|e| e.to_string())?;
-            progress((block + 1) as f64 / (2 * mib) as f64, "Écriture des motifs");
+            progress(
+                (block + 1) as f64 / (2 * mib) as f64,
+                "Writing the patterns",
+            );
         }
         file.sync_all().map_err(|e| e.to_string())?;
         write_ms = write_start.elapsed().as_millis();
@@ -106,7 +109,7 @@ pub fn run(root: &Path, mib: usize, cancel: &AtomicBool, progress: &dyn Fn(f64, 
             verified_bytes += actual.len() as u64;
             progress(
                 0.5 + (block + 1) as f64 / (2 * mib) as f64,
-                "Relecture et comparaison octet par octet",
+                "Read back and compare byte by byte",
             );
         }
         read_ms = read_start.elapsed().as_millis();
@@ -119,13 +122,11 @@ pub fn run(root: &Path, mib: usize, cancel: &AtomicBool, progress: &dyn Fn(f64, 
         Err(_) => Status::Unavailable,
     };
     check.message = match result {
-        Ok(true) if mismatches == 0 => {
-            "Tous les octets relus correspondent aux motifs écrits.".into()
-        }
-        Ok(_) if mismatches > 0 => format!("{mismatches} octet(s) divergent(s) détecté(s)."),
-        Ok(false) => "Test interrompu ; fichier temporaire supprimé.".into(),
-        Err(error) => format!("Test non conclu : {error}"),
-        _ => "Test incomplet.".into(),
+        Ok(true) if mismatches == 0 => "Every byte read back matches the written patterns.".into(),
+        Ok(_) if mismatches > 0 => format!("{mismatches} mismatched byte(s) detected."),
+        Ok(false) => "Test interrupted; temporary file deleted.".into(),
+        Err(error) => format!("Test inconclusive: {error}"),
+        _ => "Incomplete test.".into(),
     };
     if let Err(error) = std::fs::remove_file(&scratch.0)
         && scratch.0.exists()
@@ -134,7 +135,7 @@ pub fn run(root: &Path, mib: usize, cancel: &AtomicBool, progress: &dyn Fn(f64, 
             check.status = Status::Warning;
         }
         check.limitations.push(format!(
-            "Fichier temporaire à supprimer manuellement : {} ({error})",
+            "Temporary file to delete manually: {} ({error})",
             scratch.0.display()
         ));
     }

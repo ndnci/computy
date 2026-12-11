@@ -1,11 +1,14 @@
 AABBCCDDEEFF
+Adwaita
 airpods
 appindicator
 APPL
 argosmodel
 autojunk
+autolaunch
 Ayatana
 bgimg
+BGRA
 blockdevices
 Bluez
 bootx
@@ -26,10 +29,13 @@ dbusmenu
 devicelocator
 DEVPKEY
 DIMM
+DONTNEED
 dosfstools
 EDAC
 editenv
 efivars
+FADV
+fadvise
 fakeroot
 Flathub
 formfactor
@@ -39,6 +45,7 @@ getrandom
 gfxpayload
 gpui
 grubenv
+Hashtable
 hexdigit
 hidpp
 Hijri
@@ -49,6 +56,7 @@ IDAT
 IEND
 IHDR
 imagegen
+imageops
 insmod
 inspectable
 ioreg
@@ -92,6 +100,7 @@ mokutil
 mountpoints
 MSIX
 mtools
+munlock
 ndnci
 networkidle
 ngram
@@ -144,6 +153,7 @@ SODIMM
 Solaar
 spmemorydatatype
 statusnotifier
+svgz
 swaymsg
 SWAYSOCK
 sysconf
@@ -169,5 +179,6 @@ winget
 wordmark
 xattr
 xorriso
+Yaru
 zbus
 zvariant
