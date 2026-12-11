@@ -3,7 +3,7 @@ FROM node:22-bookworm-slim AS node
 
 # Native GPUI desktop toolchain. Xvfb, sway (headless) and Mesa's software
 # Vulkan driver (lavapipe) render the interface for visual regression captures.
-FROM rust:1.100.0-bookworm AS gpui
+FROM rust:1.100.1-bookworm AS gpui
 COPY --from=node /usr/local/ /usr/local/
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential pkg-config libssl-dev libfontconfig1-dev libfreetype6-dev libasound2-dev \
