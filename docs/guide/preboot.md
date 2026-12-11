@@ -6,7 +6,7 @@ The integrated component derives from Memtest86+ 9.00. Test algorithms remain un
 
 ## Linux without a USB drive
 
-<Screenshot folder="images" name="boot-guide-internal" alt="The preboot wizard without a USB drive" />
+<Screenshot name="boot-guide-internal" alt="The preboot wizard without a USB drive" />
 
 The wizard checks x86-64 architecture, firmware, Secure Boot, the installed component and GRUB. After confirmation in the application and PolicyKit authorization, a privileged Rust helper selects only the `computy-memory-test` entry for the next boot using `grub-reboot`. It verifies the selection before enabling the reboot button.
 
@@ -20,7 +20,7 @@ Preparation can be cancelled. Rebooting requires separate consent. Development t
 
 ## Linux with a USB drive
 
-<Screenshot folder="images" name="boot-guide-usb" alt="The preboot wizard with a USB drive" />
+<Screenshot name="boot-guide-usb" alt="The preboot wizard with a USB drive" />
 
 The wizard lists **mounted FAT32 USB volumes**. It excludes disks containing system mount points, asks the user to select a drive, and requires confirmation of the destination. The identifier includes the UUID to distinguish unplugged and reconnected drives.
 

@@ -4,7 +4,7 @@ Computy provides RAM, CPU and GPU indicators enabled by default. In **Preference
 
 **Keep running in the background when closed** is enabled by default: closing the window leaves Computy and its indicators running, and the indicator menu or Ctrl+Q quits. When it is disabled, or when no indicator is shown, closing the window quits Computy.
 
-<Screenshot folder="images" name="tray-styles" alt="Tray indicator styles" />
+<Screenshot name="tray-styles" alt="Tray indicator styles" />
 
 Three styles are available: **icon + percentage** by default, the previous **ring** design, and an **icon filled** according to usage. Colors are blue below 65%, yellow from 65% to 89%, and red from 90%. Unknown values remain gray and never become 0%.
 

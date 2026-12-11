@@ -15,7 +15,7 @@ use crate::{
 };
 use gpui::{prelude::FluentBuilder, *};
 use serde_json::json;
-use std::time::Duration;
+use std::{cell::Cell, rc::Rc, time::Duration};
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum Maintenance {
@@ -35,7 +35,19 @@ pub struct SettingsState {
     pub action: Option<Maintenance>,
     confirmed: bool,
     busy: bool,
+    /// Window position of the tray monitor panel's top edge, set while painting.
+    tray_top: Rc<Cell<Option<f32>>>,
     _poll: Task<()>,
+}
+
+/// Capture action: scroll the page so the tray monitor panel sits at the top.
+pub fn capture_tray(app: &mut Computy, cx: &mut Context<Computy>) {
+    let Some(top) = app.pages.settings.as_ref().and_then(|s| s.tray_top.get()) else {
+        return;
+    };
+    let offset = -f32::from(app.scroll.offset().y) + top - 24.;
+    app.scroll.set_offset(point(px(0.), px(-offset.max(0.))));
+    cx.notify();
 }
 
 fn state(app: &mut Computy) -> &mut SettingsState {
@@ -132,6 +144,7 @@ impl SettingsState {
             action: None,
             confirmed: false,
             busy: false,
+            tray_top: Rc::default(),
             _poll: poll,
         }
     }
@@ -522,10 +535,27 @@ fn monitor_settings(app: &Computy, cx: &mut Context<Computy>) -> impl IntoElemen
         }
     }
     let enabled = draft.tray_enabled;
+    let tray_top = app
+        .pages
+        .settings
+        .as_ref()
+        .map(|s| s.tray_top.clone())
+        .unwrap_or_default();
     panel()
+        .relative()
         .mb(px(20.))
         .flex()
         .flex_col()
+        .child(
+            canvas(
+                move |bounds, _, _| tray_top.set(Some(f32::from(bounds.origin.y))),
+                |_, _, _, _| {},
+            )
+            .absolute()
+            .top_0()
+            .left_0()
+            .size_0(),
+        )
         .child(components::panel_header(
             "settings.system_tray_monitor",
             Some(tx("settings.live_system_tray")),

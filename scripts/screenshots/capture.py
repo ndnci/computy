@@ -40,6 +40,9 @@ SCREENS = [
     ("clean", "clean", ["clean-preview"], {}, None),
     ("applications", "applications", [], {}, None),
     ("settings", "settings", [], {}, None),
+    ("tray-styles", "settings", ["tray-settings"], {}, None),
+    ("boot-guide-internal", "diagnostics", ["boot-mode"], {}, None),
+    ("boot-guide-usb", "diagnostics", ["boot-usb"], {}, None),
     ("tray-panel", "overview", [], {}, "memory"),
 ]
 
