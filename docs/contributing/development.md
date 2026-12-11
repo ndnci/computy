@@ -84,8 +84,8 @@ never committed to `main`.
     documentation workflow copies them into the site.
   - `pr-<n>/` holds the previews of pull request `<n>`. Its description gets a section listing
     only the screens that are new or changed, as before / after / pixel difference
-    (`scripts/screenshots/publish.py`, with a tolerance for anti-aliasing noise). The previews
-    are removed when the pull request is merged or closed.
+    (`scripts/screenshots/publish.py`, with a tolerance for anti-aliasing noise). Once the pull
+    request is merged or closed, the next publish removes its previews.
 - After a merge, if `main` has exactly the tree the pull request was captured from, its images
   are reused instead of building again.
 
