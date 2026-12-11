@@ -5,7 +5,7 @@ The branch holds `current/` (the screens of main) and `pr-<n>/` (pull request
 previews: `after/` every capture, `before/` and `diff/` for the changed ones).
 Screens are compared with a tolerance, so anti-aliasing noise is not a change.
 
-    publish.py current CAPTURES BRANCH_DIR --sha SHA --tree TREE [--presentation SCRIPT]
+    publish.py current CAPTURES BRANCH_DIR --sha SHA --tree TREE [--presentation SCRIPT --screen NAME]
     publish.py pr N CAPTURES BRANCH_DIR --repo OWNER/NAME --sha SHA --tree TREE --summary OUT.md [--trusted]
     publish.py remove N BRANCH_DIR
 
@@ -79,7 +79,7 @@ def publish_current(args) -> bool:
         print(f"removed {name}", file=sys.stderr)
     presentation = current / "presentation.png"
     if args.presentation and (changed or not presentation.exists()):
-        light, dark = current / "overview-light.png", current / "overview-dark.png"
+        light, dark = current / f"{args.screen}-light.png", current / f"{args.screen}-dark.png"
         if light.exists() and dark.exists():
             spec = importlib.util.spec_from_file_location("presentation", args.presentation)
             module = importlib.util.module_from_spec(spec)
@@ -162,7 +162,8 @@ def main():
     current.add_argument("branch_dir")
     current.add_argument("--sha", required=True)
     current.add_argument("--tree", required=True)
-    current.add_argument("--presentation")
+    current.add_argument("--presentation", help="script whose compose(light, dark, out) draws presentation.png")
+    current.add_argument("--screen", default="overview", help="the screen shown in the presentation image")
     pr = sub.add_parser("pr")
     pr.add_argument("number")
     pr.add_argument("captures")
