@@ -28,7 +28,7 @@ sha2 = "0.10"
 libc = "0.2"
 fs2 = "0.4"
 regex = "1"
-infer = "0.19"
+infer = "0.22"
 ureq = { version = "2.12", default-features = false, features = ["tls"] }
 clap = { version = "4.6", features = ["derive"], optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "signal", "sync"], optional = true }
