@@ -129,6 +129,11 @@ docker compose run --build --rm verify   # engine, desktop and catalog checks
 
 See the [developer guide](https://ndnci.github.io/computy/contributing/development) for host builds, tests, CI and releases.
 
+## Sponsor
+
+Computy is made by [NDNCI](https://www.ndnci.com). To support its development, give once or
+every month through [GitHub Sponsors](https://github.com/sponsors/ndnci).
+
 ## Licence
 
 Computy's original code is licensed under the [GNU GPLv3](LICENSE). The separately executed
