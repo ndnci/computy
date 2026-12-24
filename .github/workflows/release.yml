@@ -18,8 +18,12 @@ jobs:
   build:
     needs: validate
     uses: ./.github/workflows/checks.yml
+    # A called workflow gets at most what its caller grants: the `changes` job of checks.yml
+    # asks for pull-requests: read and its `CI ok` job for actions: read.
     permissions:
       contents: read
+      pull-requests: read
+      actions: read
   publish:
     needs: build
     runs-on: ubuntu-24.04

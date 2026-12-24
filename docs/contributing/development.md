@@ -66,9 +66,16 @@ need testing on physical machines.
 | **Screenshots** (`screenshots.yml`) and **Publish screenshots** (`screenshots-publish.yml`) | Pull requests and pushes to `main` that touch the interface, its translations or the demo data | Capture every screen, light and dark; preview the changed ones in the pull request; update the README and site images |
 | **Documentation site** (`docs.yml`) | Pushes to `main` that touch `docs/` or the changelog; manual runs | Builds this site and publishes it to GitHub Pages |
 
-Pull requests must pass the **CI ok** check before they can be merged; documentation-only
-changes skip the four-platform Rust build, so their check completes in seconds. The same
-**CI ok** check also waits for the **Spelling** job.
+Pull requests must pass the **CI ok** check before they can be merged. A pull request that
+changes only text skips the four-platform Rust build, so its check completes in seconds, and
+its merge builds nothing on `main` but this site, when `docs/` or the changelog changed. Text
+means Markdown, `docs/`, `.github/FUNDING.yml`, the spelling dictionaries, and the screenshot
+and commit-message tooling. Markdown under `vendor/` and `third_party/` is code: `vendor/gpui`
+compiles its README into the crate. The **Spelling** and **Privacy** jobs read text too, so
+**CI ok** waits for them on every pull request.
+
+That list is written twice in `checks.yml`, for pushes (`paths-ignore`) and for pull requests
+(the `changes` job): change both together.
 
 ## Language and commits
 
