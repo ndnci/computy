@@ -758,7 +758,9 @@ mod icons {
 
 #[cfg(all(test, target_os = "macos"))]
 mod login_item_tests {
-    use super::*;
+    // Not `super::*`: it brings the `test` attribute of GPUI.
+    use super::remove_login_items;
+    use std::process::Command;
 
     fn system_events(command: &str) -> String {
         let output = Command::new("/usr/bin/osascript")
