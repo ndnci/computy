@@ -9,13 +9,18 @@ on:
       - 'docs/**'
       - 'CHANGELOG.md'
       - '.github/workflows/docs.yml'
+  # A pull request only builds the site: an update of its tools must not break it on main.
+  pull_request:
+    paths:
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -33,11 +38,13 @@ jobs:
       - run: npm ci --prefix docs
       - run: sh scripts/screenshots/fetch.sh
       - run: npm --prefix docs run build
-      - uses: actions/upload-pages-artifact@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/.vitepress/dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     environment:
