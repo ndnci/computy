@@ -175,6 +175,9 @@ fn main() {
         let _ = CAPTURE.set(scenario);
     }
     let background = computy_engine::startup::is_background(&arguments);
+    // Read before anything creates the folder: false on a new installation.
+    #[cfg(target_os = "macos")]
+    let had_data = data_root().exists();
     let backend = match CAPTURE.get() {
         Some(scenario) => capture::backend(scenario),
         None => {
@@ -233,6 +236,8 @@ fn main() {
                 if let Some(service) = backend.service().cloned() {
                     platform::start_housekeeping(service.clone());
                     platform::sync_login_startup(&service);
+                    #[cfg(target_os = "macos")]
+                    platform::retire_login_item(&service, had_data);
                     tray::start(service.clone(), cx);
                     updater::start(service, cx);
                 }

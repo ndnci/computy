@@ -144,6 +144,10 @@ fn autolaunch() -> Result<auto_launch::AutoLaunch, String> {
     auto_launch::AutoLaunchBuilder::new()
         .set_app_name("Computy")
         .set_app_path(&exe.to_string_lossy())
+        // The same entries as `computy-cli startup`: on Windows, never for every account
+        // of the computer, even when Computy runs as an administrator.
+        .set_macos_launch_mode(auto_launch::MacOSLaunchMode::LaunchAgent)
+        .set_windows_enable_mode(auto_launch::WindowsEnableMode::CurrentUser)
         .set_args(&[computy_engine::startup::BACKGROUND_ARGUMENT])
         .build()
         .map_err(|e| e.to_string())
@@ -158,6 +162,63 @@ pub fn sync_login_startup(service: &AppService) {
         && let Err(error) = autolaunch().and_then(|a| a.enable().map_err(|e| e.to_string()))
     {
         eprintln!("Computy login startup: {error}");
+    }
+}
+
+/// Version 0.4.0 started at login through a macOS login item. The launch agent used since
+/// does not replace it, so both would start Computy: the login item is removed once.
+/// macOS may ask the person to allow it, so it is not tried on a new installation.
+#[cfg(target_os = "macos")]
+pub fn retire_login_item(service: &AppService, had_data: bool) {
+    if cfg!(debug_assertions) {
+        return;
+    }
+    let done = service.data_root().join("login-item-retired.state");
+    if done.exists() {
+        return;
+    }
+    // In its own thread: the answer of the person can take minutes.
+    std::thread::Builder::new()
+        .name("computy-login-item".into())
+        .spawn(move || {
+            let removed = if had_data {
+                remove_login_items("/Computy.app/Contents/MacOS/computy")
+            } else {
+                Ok(())
+            };
+            if let Err(error) =
+                removed.and_then(|()| std::fs::write(&done, "true").map_err(|e| e.to_string()))
+            {
+                eprintln!("Computy former login item: {error}");
+            }
+        })
+        .ok();
+}
+
+/// Removes the login items whose path ends with `suffix`. Version 0.4.0 registered the
+/// program inside the application; an item that the person added points to the application.
+#[cfg(target_os = "macos")]
+fn remove_login_items(suffix: &str) -> Result<(), String> {
+    const SCRIPT: &str = r#"on run argv
+    set formerPath to item 1 of argv
+    tell application "System Events"
+        repeat with n from (count of login items) to 1 by -1
+            set itemPath to ""
+            try
+                set itemPath to (path of login item n) as text
+            end try
+            if itemPath ends with formerPath then delete login item n
+        end repeat
+    end tell
+end run"#;
+    let output = Command::new("/usr/bin/osascript")
+        .args(["-e", SCRIPT, "--", suffix])
+        .output()
+        .map_err(|e| e.to_string())?;
+    if output.status.success() {
+        Ok(())
+    } else {
+        Err(String::from_utf8_lossy(&output.stderr).trim().to_owned())
     }
 }
 
@@ -692,5 +753,59 @@ mod icons {
         ));
         std::fs::write(&path, bytes).ok()?;
         Some(path)
+    }
+}
+
+#[cfg(all(test, target_os = "macos"))]
+mod login_item_tests {
+    // Not `super::*`: it brings the `test` attribute of GPUI.
+    use super::remove_login_items;
+    use std::process::Command;
+
+    fn system_events(command: &str) -> String {
+        let output = Command::new("/usr/bin/osascript")
+            .args([
+                "-e",
+                &format!("tell application \"System Events\" to {command}"),
+            ])
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{command}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        String::from_utf8_lossy(&output.stdout).trim().to_owned()
+    }
+
+    /// It changes the login items of the account, so only CI runs it (`--ignored`).
+    #[test]
+    #[ignore = "changes the login items of the account"]
+    fn only_the_login_item_of_the_former_version_is_removed() {
+        let root = std::env::temp_dir().join(format!("computy-login-item-{}", std::process::id()));
+        let application = root.join("Computy.app");
+        let program = application.join("Contents/MacOS/computy");
+        std::fs::create_dir_all(program.parent().unwrap()).unwrap();
+        std::fs::copy("/usr/bin/true", &program).unwrap();
+        let other = "/System/Applications/Calculator.app";
+        // The first command is the one of version 0.4.0.
+        for (name, path) in [
+            ("computy", program.to_str().unwrap()),
+            ("Calculator", other),
+        ] {
+            system_events(&format!(
+                "make login item at end with properties {{name:\"{name}\",path:\"{path}\",hidden:false}}"
+            ));
+        }
+        let before = system_events("get the path of every login item");
+        assert!(before.contains("Contents/MacOS/computy"), "{before}");
+
+        remove_login_items("/Computy.app/Contents/MacOS/computy").unwrap();
+
+        let after = system_events("get the path of every login item");
+        system_events("delete login item \"Calculator\"");
+        std::fs::remove_dir_all(&root).unwrap();
+        assert!(!after.contains("Contents/MacOS/computy"), "{after}");
+        assert!(after.contains(other), "{after}");
     }
 }

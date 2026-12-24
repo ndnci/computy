@@ -26,6 +26,7 @@ cat > "$app/Info.plist" <<PLIST
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>11.0</string>
 <key>NSHighResolutionCapable</key><true/>
+<key>NSAppleEventsUsageDescription</key><string>Computy removes the login item of its previous version, so that it does not start twice.</string>
 </dict></plist>
 PLIST
 # Ad-hoc signature for local testing; not Developer ID signing.
