@@ -486,7 +486,12 @@ fn decode_icon(path: &Path, edge: u32) -> Option<image::RgbaImage> {
         .and_then(|e| e.to_str())
         .is_some_and(|e| e.eq_ignore_ascii_case("svg") || e.eq_ignore_ascii_case("svgz"));
     let mut rgba = if is_svg {
-        let tree = resvg::usvg::Tree::from_data(&bytes, &resvg::usvg::Options::default()).ok()?;
+        let tree = resvg::usvg::Tree::from_data(
+            &bytes,
+            &resvg::usvg::Options::default(),
+            &resvg::usvg::Resolvers::default(),
+        )
+        .ok()?;
         let size = tree.size();
         let scale = edge as f32 / size.width().max(size.height()).max(1.);
         let mut pixmap = resvg::tiny_skia::Pixmap::new(edge, edge)?;

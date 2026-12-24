@@ -100,8 +100,12 @@ fn mask(name: &str, filled: bool, width: u32, height: u32) -> Vec<u8> {
     };
     let mask = crate::assets::embedded(&path)
         .and_then(|bytes| {
-            let tree =
-                resvg::usvg::Tree::from_data(bytes, &resvg::usvg::Options::default()).ok()?;
+            let tree = resvg::usvg::Tree::from_data(
+                bytes,
+                &resvg::usvg::Options::default(),
+                &resvg::usvg::Resolvers::default(),
+            )
+            .ok()?;
             let size = tree.size();
             let scale = (width as f32 / size.width()).min(height as f32 / size.height());
             let mut pixmap = resvg::tiny_skia::Pixmap::new(width, height)?;

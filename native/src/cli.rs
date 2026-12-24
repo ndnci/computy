@@ -746,7 +746,9 @@ pub fn run(cli: Cli) -> Result<i32, String> {
             let entry = auto_launch::AutoLaunchBuilder::new()
                 .set_app_name("Computy")
                 .set_app_path(&executable.to_string_lossy())
-                .set_use_launch_agent(true)
+                .set_macos_launch_mode(auto_launch::MacOSLaunchMode::LaunchAgent)
+                // Never for every account of the computer, even from an elevated prompt.
+                .set_windows_enable_mode(auto_launch::WindowsEnableMode::CurrentUser)
                 .set_args(&[crate::startup::BACKGROUND_ARGUMENT])
                 .build()
                 .map_err(|e| e.to_string())?;

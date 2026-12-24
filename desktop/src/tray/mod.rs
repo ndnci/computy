@@ -599,7 +599,7 @@ mod native {
                 }
             }));
             let forward = sender.clone();
-            MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
+            MenuEvent::set_event_handler(Some(std::sync::Arc::new(move |event: MenuEvent| {
                 let id = event.id.0;
                 if let Some((indicator, action)) = id.rsplit_once(':') {
                     let (metric, volume) = parse_id(indicator);
@@ -610,7 +610,7 @@ mod native {
                         position: None,
                     });
                 }
-            }));
+            })));
             Self {
                 items: BTreeMap::new(),
                 sender,
