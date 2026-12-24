@@ -66,6 +66,10 @@ commits and locally built packages, not from previously published store releases
 - Temperatures, memory speeds in the comparison and the number of verified
   processor calculations used French number formatting (a decimal comma) in
   every language.
+- On macOS, starting at login opened the Computy window instead of showing only
+  the enabled indicators. The login item created by version 0.4.0 is removed at
+  the first launch, so that Computy does not start twice; macOS may ask you to
+  allow Computy to control System Events for that.
 
 ## [0.4.0] - 2026-11-17
 
